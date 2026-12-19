@@ -1,5 +1,13 @@
 name: gsi-boot-test
 
+# v8 (2026-12-19): FALSE-SUCCESS fix + adb transport variable. Run 50506840212
+# "success" never flashed the image: boot pass died on adb offline 6s after
+# base-vm-boot_completed and the serial gate grepped sys.boot_completed=1
+# anywhere, so the BASE boot satisfied it. Gate now requires the
+# image-boot_completed milestone. Adb prop reads in the cloned harness are
+# guarded (set -euo pipefail killed the pass silently). One coupled variable:
+# INSECURE_ADB=on + SELINUX_MODE=permissive (insecure adbd aborts on the
+# dyntransition denial under enforcing; off/enforcing never started adbd).
 # v7 (2026-12-19): merge of the two concurrent v6 pushes — serial gate
 # verdict step (c88bc636) + 900s budgets/enforcing/evidence-write
 # (4e98486f). Ins verdict 50503251221: permissive wrong, INSECURE_ADB=off
@@ -98,6 +106,10 @@ jobs:
           echo "harness commit: $(git -C harness rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
           # Cross-check the pins this workflow carries against the harness's own.
           grep -E '^(GSI_ASSET_SHA256|GSI_RAW_SHA256|VM_SHA256)=' harness/scripts/pins.env
+          # Guard adb prop reads: under set -euo pipefail an offline adb in a
+          # command substitution kills run-pass.sh silently (run 50506840212).
+          sed -i -E 's/^([[:space:]]*)(VM_RELEASE|VM_SDK|VM_LINEAGE)=\$\((.*)\)$/\1\2=$(\3 || true)/' harness/scripts/run-pass.sh
+          grep -nE '(VM_RELEASE|VM_SDK|VM_LINEAGE)=' harness/scripts/run-pass.sh
 
       - name: Download the GSI and verify both checksums
         run: |
@@ -152,8 +164,8 @@ jobs:
         continue-on-error: true
         env:
           ROM_WORK: /mnt/romtest
-          INSECURE_ADB: "off"
-          SELINUX_MODE: enforcing
+          INSECURE_ADB: "on"
+          SELINUX_MODE: permissive
           STAGE_BASE_BOOT: "900"
           STAGE_IMAGE_BOOT: "900"
           FSTAB_MODE: patch
@@ -164,15 +176,16 @@ jobs:
           cd harness
           ./scripts/run-pass.sh control /mnt/romtest/gsi.img full 2>&1 | tee /mnt/romtest/pass.log
 
-      - name: Serial gate verdict (boot_completed from serial.log)
+      - name: Image gate verdict (image-boot_completed milestone required)
         if: always()
         run: |
           OUT=/mnt/romtest/out-control
-          if grep -aq "sys.boot_completed=1" "$OUT/serial.log" 2>/dev/null; then
-            echo "SERIAL_GATE_PASS boot_completed reached"
-            grep -a "sys.boot_completed=1" "$OUT/serial.log" | head -3
+          echo "last milestones:"; tail -5 "$OUT/milestones.txt" 2>/dev/null || echo "no milestones.txt"
+          if grep -aq "image-boot_completed" "$OUT/milestones.txt" 2>/dev/null; then
+            echo "IMAGE_GATE_PASS image sys.boot_completed=1 reached"
+            grep -a "image-boot_completed" "$OUT/milestones.txt"
           else
-            echo "SERIAL_GATE_FAIL boot_completed not in serial.log"
+            echo "IMAGE_GATE_FAIL image never reached boot_completed (base boot does not count)"
             exit 1
           fi
       - name: Serial evidence into the run summary
