@@ -1,5 +1,6 @@
 name: gsi-boot-test
 
+# v19 (2026-12-20): race win evidence — Settings>About screencap watcher.
 # v14 (2026-12-19): each run's evidence commits to its own branch
 # logs/run-<run_id> (Muhammad's order 22:35 EET), never main.
 # v11 (2026-12-19): parallel variant lanes (Muhammad's order 21:05 EET).
@@ -382,8 +383,30 @@ jobs:
           SCREEN: "off"
         run: |
           set -o pipefail
+          # Win evidence (Muhammad race terms 2026-12-20): on image
+          # boot_completed, guest-side adb screencap of Settings > About
+          # phone (ROM version visible), concurrent with the pass so the
+          # capture races VM teardown.
+          cat > /tmp/win-capture.sh <<'EOS'
+          OUT=/mnt/romtest/out-control
+          for i in $(seq 1 240); do
+            grep -aq "image-boot_completed" "$OUT/milestones.txt" 2>/dev/null && break
+            sleep 5
+          done
+          grep -aq "image-boot_completed" "$OUT/milestones.txt" 2>/dev/null || exit 0
+          for ep in 127.0.0.1:5555 127.0.0.1:5554 emulator-5554; do adb connect "$ep" >/dev/null 2>&1 || true; done
+          adb wait-for-device
+          adb shell 'am start -a android.settings.DEVICE_INFO_SETTINGS' || adb shell 'am start -n com.android.settings/.Settings\$MyDeviceInfoActivity' || true
+          sleep 8
+          adb shell screencap -p /sdcard/settings-about.png
+          adb pull /sdcard/settings-about.png "$OUT/settings-about.png"
+          adb shell 'getprop ro.build.version.release; getprop ro.lineage.version; getprop sys.boot_completed' > "$OUT/win-props.txt" 2>&1 || true
+          echo "win-capture done: $(ls -l "$OUT/settings-about.png" 2>/dev/null)"
+          EOS
+          nohup bash /tmp/win-capture.sh > /tmp/win-capture.log 2>&1 &
           cd harness
           ./scripts/run-pass.sh control /mnt/romtest/gsi.img full 2>&1 | tee /mnt/romtest/pass.log
+          sleep 20; cat /tmp/win-capture.log || true
 
       - name: Image gate verdict (image-boot_completed milestone required)
         if: always()
@@ -445,6 +468,8 @@ jobs:
             /mnt/romtest/out-control/device-props.txt
             /mnt/romtest/out-control/logcat.txt
             /mnt/romtest/out-control/logcat-full.txt
+            /mnt/romtest/out-control/settings-about.png
+            /mnt/romtest/out-control/win-props.txt
           if-no-files-found: ignore
           retention-days: 30
 
@@ -476,10 +501,12 @@ jobs:
           git clone --depth 1 "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" /tmp/evidence-repo
           mkdir -p /tmp/evidence-repo/evidence
           cp "evidence/run-${{ github.run_id }}.md" /tmp/evidence-repo/evidence/
+          cp "$OUT/settings-about.png" /tmp/evidence-repo/evidence/ 2>/dev/null || echo "no settings-about.png (win evidence absent)"
+          cp "$OUT/win-props.txt" /tmp/evidence-repo/evidence/ 2>/dev/null || true
           cd /tmp/evidence-repo
           git config user.name "moos-sherbo"
           git config user.email "moos@sherbeeny.com"
-          git add "evidence/run-${{ github.run_id }}.md"
+          git add "evidence/run-${{ github.run_id }}.md" evidence/settings-about.png evidence/win-props.txt 2>/dev/null || git add "evidence/run-${{ github.run_id }}.md"
           git commit -m "Evidence for run ${{ github.run_id }} ($VARIANT) [skip ci]" || echo "nothing to commit"
           # v14 (Muhammad 2026-12-19): each run's evidence lands on its own
           # log branch logs/run-<run_id>, never main. Branch is unique per
