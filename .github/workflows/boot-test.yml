@@ -1,5 +1,12 @@
 name: gsi-boot-test
 
+# v9 (2026-12-19): fail-fast shutdown kill fix. Run 50519188088: base boot
+# 485s via adb root (INSECURE_ADB=on+permissive works), then harness
+# fail-fast.sh matched a benign shutdown SIGABRT at reboot-to-fastbootd
+# (fatal milestone 17:57:46Z) and TERM-killed the pass before flash.
+# Patch cloned harness: pause fail-fast across the reboot transition,
+# restart it after fastbootd-up watching only new serial lines
+# (seen=current line count, restart-safe). Evidence now includes fatal.txt.
 # v8 (2026-12-19): FALSE-SUCCESS fix + adb transport variable. Run 50506840212
 # "success" never flashed the image: boot pass died on adb offline 6s after
 # base-vm-boot_completed and the serial gate grepped sys.boot_completed=1
@@ -110,6 +117,29 @@ jobs:
           # command substitution kills run-pass.sh silently (run 50506840212).
           sed -i -E 's/^([[:space:]]*)(VM_RELEASE|VM_SDK|VM_LINEAGE)=\$\((.*)\)$/\1\2=$(\3 || true)/' harness/scripts/run-pass.sh
           grep -nE '(VM_RELEASE|VM_SDK|VM_LINEAGE)=' harness/scripts/run-pass.sh
+          # v9: fail-fast must not kill the pass on shutdown noise, and a
+          # restarted watcher must not rescan old serial lines.
+          sed -i 's/^seen=0$/seen=$(wc -l < "$LOG" 2>\/dev\/null || echo 0)/' harness/scripts/fail-fast.sh
+          grep -n '^seen=' harness/scripts/fail-fast.sh
+          python3 - <<'PYEOF'
+          import pathlib
+          p = pathlib.Path('harness/scripts/run-pass.sh'); t = p.read_text()
+          old = 'milestone "$OUT" reboot-to-fastbootd "budget ${STAGE_FASTBOOT}s"'
+          new = ('kill "$(cat "$OUT/fail-fast.pid" 2>/dev/null)" 2>/dev/null || true\n'
+                 'milestone "$OUT" fail-fast-paused "shutdown SIGABRT must not kill the pass (run 50519188088)"\n' + old)
+          assert old in t, 'reboot milestone not found'
+          t = t.replace(old, new, 1)
+          old2 = 'milestone "$OUT" fastbootd-up'
+          new2 = (old2 + '\nnohup ./fail-fast.sh "$OUT" "$OUT/serial.log" "$$" > "$OUT/fail-fast2.log" 2>&1 &\n'
+                  'echo $! > "$OUT/fail-fast.pid"\n'
+                  'milestone "$OUT" fail-fast-restarted "watching image boot only"')
+          assert old2 in t, 'fastbootd-up milestone not found'
+          t = t.replace(old2, new2, 1)
+          p.write_text(t)
+          print('harness fail-fast patch applied')
+          PYEOF
+          grep -n "fail-fast-paused\|fail-fast-restarted" harness/scripts/run-pass.sh
+          bash -n harness/scripts/run-pass.sh harness/scripts/fail-fast.sh
 
       - name: Download the GSI and verify both checksums
         run: |
@@ -249,7 +279,7 @@ jobs:
           {
             echo "# Run ${{ github.run_id }} evidence"
             echo "commit: ${{ github.sha }}"
-            for f in milestones.txt image-boot-verdict.txt results.json device-props.txt; do
+            for f in milestones.txt fatal.txt image-boot-verdict.txt results.json device-props.txt; do
               echo; echo "## $f"; cat "$OUT/$f" 2>/dev/null || echo "absent"
             done
             echo; echo "## Key serial markers"
