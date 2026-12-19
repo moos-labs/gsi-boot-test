@@ -191,5 +191,5 @@ jobs:
           git config user.name "moos-sherbo"
           git config user.email "moos@sherbeeny.com"
           git add "evidence/run-${{ github.run_id }}.md"
-          git commit -m "Evidence for run ${{ github.run_id }}" || echo "nothing to commit"
+          git commit -m "Evidence for run ${{ github.run_id }} [skip ci]" || echo "nothing to commit"
           git push "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" HEAD:main || echo "evidence push failed"
