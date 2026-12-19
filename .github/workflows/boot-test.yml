@@ -1,5 +1,10 @@
 name: gsi-boot-test
 
+# v22 (2026-12-20): win-capture-in-guest variant — vendor init service
+# on sys.boot_completed=1 opens Settings>About, screencaps, base64-chunks
+# PNG to /dev/ttyAMA0 (WINCAP: lines); evidence step decodes last dump to
+# settings-about.png. No adb (offline image phase, 3 boots missed).
+# Winning config unchanged: odsign-ldpath + ro.vndk.version=34 prop.
 # v21 (2026-12-20): win-capture polls adb from flash-done, captures on
 # boot_completed=1 before teardown (run 50548709204 booted, v19 watcher
 # missed: device offline). v19: race win evidence — Settings>About screencap watcher.
@@ -67,7 +72,7 @@ on:
         description: "Lane name (evidence tag)"
         type: choice
         default: baseline
-        options: [baseline, odsign-disable, enforcing-off, postfs-diagnostic, long-budget, odsign-probe, odsign-override, odsign-wrapper, odsign-ldpath, odsign-stop, ldpath-all, ldpath-core, ldpath-min, ldpath-sr, ldpath-si, ldpath-minvf, odsign-setenv, odsign-setenv-wide]
+        options: [baseline, odsign-disable, enforcing-off, postfs-diagnostic, long-budget, odsign-probe, odsign-override, odsign-wrapper, odsign-ldpath, odsign-stop, ldpath-all, ldpath-core, ldpath-min, ldpath-sr, ldpath-si, ldpath-minvf, odsign-setenv, odsign-setenv-wide, win-capture-in-guest]
       selinux_mode:
         description: "SELINUX_MODE for boot pass"
         type: choice
@@ -331,6 +336,45 @@ jobs:
             printf '%s\n' '' 'service odsign /system/bin/odsign' '    class core' '    user root' '    group system' '    capabilities SYS_NICE' '    disabled' '    override' '    setenv LD_LIBRARY_PATH /apex/com.android.os.statsd/lib64:/apex/com.android.runtime/lib64:/apex/com.android.i18n/lib64:/apex/com.android.art/lib64' >> "$rc"
             tail -9 "$rc"
           fi
+          # v22: in-guest win capture (see header). Winning ldpath export
+          # + vendor service triggered on boot_completed; script pushed
+          # with harness-vendor files (run-pass push list patched).
+          if [ "$VARIANT" = "win-capture-in-guest" ]; then
+            rc=harness/scripts/harness-vendor/zz-harness-serial.rc
+            printf '%s\n' '' 'on init' '    export LD_LIBRARY_PATH /apex/com.android.os.statsd/lib64' '' 'service win-capture /system/bin/sh /vendor/etc/win-capture.sh' '    class late_start' '    user root' '    group root system' '    oneshot' '    disabled' '' 'on property:sys.boot_completed=1' '    start win-capture' >> "$rc"
+            cat > harness/scripts/harness-vendor/win-capture.sh <<'WCEOF'
+          #!/system/bin/sh
+          # v22 in-guest win capture: Settings>About screencap, base64 to serial.
+          # Base boot fires too: arm-marker on /vendor (persists) means only
+          # the SECOND boot (the flashed image) captures. If marker write
+          # fails, capture anyway; evidence assembly takes the LAST dump.
+          exec > /dev/ttyAMA0 2>&1
+          echo "WIN-CAPTURE-START boot_completed=$(getprop sys.boot_completed) fingerprint=$(getprop ro.system.build.fingerprint)"
+          if [ ! -f /vendor/etc/win-capture-armed ]; then
+            mount -o rw,remount /vendor 2>/dev/null
+            echo armed > /vendor/etc/win-capture-armed 2>/dev/null
+            sync
+            if [ -f /vendor/etc/win-capture-armed ]; then
+              echo "WIN-CAPTURE-ARMED base boot, skipping capture"
+              exit 0
+            fi
+            echo "WIN-CAPTURE-ARM-FAILED capturing anyway"
+          fi
+          sleep 20
+          wm dismiss-keyguard 2>/dev/null
+          input keyevent 82 2>/dev/null
+          am start -a android.settings.DEVICE_INFO_SETTINGS 2>&1 | head -5
+          sleep 15
+          screencap -p /data/local/tmp/settings-about.png 2>&1
+          ls -l /data/local/tmp/settings-about.png
+          echo "WIN-CAPTURE-BEGIN size=$(stat -c %s /data/local/tmp/settings-about.png 2>/dev/null) sha256=$(sha256sum /data/local/tmp/settings-about.png 2>/dev/null | cut -d' ' -f1) lineage=$(getprop ro.lineage.version) release=$(getprop ro.build.version.release) fingerprint=$(getprop ro.system.build.fingerprint)"
+          base64 /data/local/tmp/settings-about.png 2>/dev/null | tr -d '\n' | fold -w 1000 | sed 's/^/WINCAP:/'
+          echo "WIN-CAPTURE-END"
+          WCEOF
+            sed -i 's/for f in zz-harness-serial.rc harness-evidence.sh harness-dump.sh harness-console.sh apexd-watch.sh; do/for f in zz-harness-serial.rc harness-evidence.sh harness-dump.sh harness-console.sh apexd-watch.sh win-capture.sh; do/' harness/scripts/run-pass.sh
+            sed -i 's|chmod 0755 /vendor/etc/harness-evidence.sh|chmod 0755 /vendor/etc/win-capture.sh /vendor/etc/harness-evidence.sh|' harness/scripts/run-pass.sh
+            grep -n "win-capture" harness/scripts/run-pass.sh "$rc" | head
+          fi
           bash -n harness/scripts/run-pass.sh harness/scripts/fail-fast.sh
 
       - name: Download the GSI and verify both checksums
@@ -436,7 +480,7 @@ jobs:
           nohup bash /tmp/win-capture.sh > /tmp/win-capture.log 2>&1 &
           cd harness
           ./scripts/run-pass.sh control /mnt/romtest/gsi.img full 2>&1 | tee /mnt/romtest/pass.log
-          for i in $(seq 1 24); do [ -s /mnt/romtest/out-control/settings-about.png ] && break; grep -aq image-boot_completed /mnt/romtest/out-control/milestones.txt 2>/dev/null || break; sleep 5; done; cat /tmp/win-capture.log || true
+          for i in $(seq 1 48); do [ -s /mnt/romtest/out-control/settings-about.png ] && break; grep -aq WIN-CAPTURE-END /mnt/romtest/out-control/serial.log 2>/dev/null && break; grep -aq image-boot_completed /mnt/romtest/out-control/milestones.txt 2>/dev/null || break; sleep 5; done; cat /tmp/win-capture.log || true; grep -a WIN-CAPTURE /mnt/romtest/out-control/serial.log 2>/dev/null | head -5 || true
 
       - name: Image gate verdict (image-boot_completed milestone required)
         if: always()
@@ -531,7 +575,26 @@ jobs:
           git clone --depth 1 "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" /tmp/evidence-repo
           mkdir -p /tmp/evidence-repo/evidence
           cp "evidence/run-${{ github.run_id }}.md" /tmp/evidence-repo/evidence/
-          cp "$OUT/settings-about.png" /tmp/evidence-repo/evidence/ 2>/dev/null || echo "no settings-about.png (win evidence absent)"
+          if [ ! -s "$OUT/settings-about.png" ]; then
+            python3 - "$OUT/serial.log" "$OUT/settings-about.png" <<'PYEOF9'
+          import base64, hashlib, re, sys
+          data = open(sys.argv[1], 'rb').read().decode('utf-8', 'replace')
+          dumps = re.findall(r'WIN-CAPTURE-BEGIN size=(\d+) sha256=([0-9a-f]+).*?\n(.*?)WIN-CAPTURE-END', data, re.S)
+          print(f'win-capture dumps in serial: {len(dumps)}')
+          for size, sha, body in reversed(dumps):
+              chunks = re.findall(r'WINCAP:([A-Za-z0-9+/=]+)', body)
+              try:
+                  png = base64.b64decode(''.join(chunks), validate=True)
+              except Exception as e:
+                  print('decode failed', e); continue
+              ok = png[:8] == b'\x89PNG\r\n\x1a\n' and len(png) == int(size) and hashlib.sha256(png).hexdigest() == sha
+              print(f'dump size={len(png)} expected={size} sha_ok={hashlib.sha256(png).hexdigest()==sha} png={png[:8]}')
+              if ok:
+                  open(sys.argv[2], 'wb').write(png); print('settings-about.png assembled from serial'); break
+          PYEOF9
+          fi
+          ls -l "$OUT/settings-about.png" 2>/dev/null || echo "no settings-about.png (win evidence absent)"
+          cp "$OUT/settings-about.png" /tmp/evidence-repo/evidence/ 2>/dev/null || echo "no settings-about.png to commit"
           cp "$OUT/win-props.txt" /tmp/evidence-repo/evidence/ 2>/dev/null || true
           cd /tmp/evidence-repo
           git config user.name "moos-sherbo"
