@@ -62,7 +62,7 @@ on:
         description: "Lane name (evidence tag)"
         type: choice
         default: baseline
-        options: [baseline, odsign-disable, enforcing-off, postfs-diagnostic, long-budget, odsign-probe]
+        options: [baseline, odsign-disable, enforcing-off, postfs-diagnostic, long-budget, odsign-probe, odsign-override]
       selinux_mode:
         description: "SELINUX_MODE for boot pass"
         type: choice
@@ -251,6 +251,12 @@ jobs:
               'echo "=== ODSIGN-PROBE-END ===" > /dev/ttyAMA0' 
               >> "$ev"
             tail -25 "$ev"
+          fi
+          # v13: odsign service override lane (one variable; GSI untouched)
+          if [ "$VARIANT" = "odsign-override" ]; then
+            rc=harness/scripts/harness-vendor/zz-harness-serial.rc
+            printf '%s\n' '' 'service odsign /system/bin/true' '    class core' '    user root' '    oneshot' '    disabled' '    override' >> "$rc"
+            tail -8 "$rc"
           fi
           bash -n harness/scripts/run-pass.sh harness/scripts/fail-fast.sh
 
