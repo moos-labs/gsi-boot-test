@@ -64,7 +64,7 @@ on:
         description: "Lane name (evidence tag)"
         type: choice
         default: baseline
-        options: [baseline, odsign-disable, enforcing-off, postfs-diagnostic, long-budget, odsign-probe, odsign-override, odsign-wrapper, odsign-ldpath, odsign-stop, ldpath-all, ldpath-core, ldpath-min]
+        options: [baseline, odsign-disable, enforcing-off, postfs-diagnostic, long-budget, odsign-probe, odsign-override, odsign-wrapper, odsign-ldpath, odsign-stop, ldpath-all, ldpath-core, ldpath-min, ldpath-sr, ldpath-si, ldpath-minvf]
       selinux_mode:
         description: "SELINUX_MODE for boot pass"
         type: choice
@@ -299,6 +299,22 @@ jobs:
           if [ "$VARIANT" = "ldpath-min" ]; then
             rc=harness/scripts/harness-vendor/zz-harness-serial.rc
             printf '%s\n' '' 'on init' '    export LD_LIBRARY_PATH /apex/com.android.os.statsd/lib64:/apex/com.android.runtime/lib64:/apex/com.android.i18n/lib64:/apex/com.android.art/lib64:/apex/com.android.conscrypt/lib64' >> "$rc"
+            tail -4 "$rc"
+          fi
+          # v18: isolate vendor-namespace poisoner (min/all loop keymint libbase; statsd-only passed odsign)
+          if [ "$VARIANT" = "ldpath-sr" ]; then
+            rc=harness/scripts/harness-vendor/zz-harness-serial.rc
+            printf '%s\n' '' 'on init' '    export LD_LIBRARY_PATH /apex/com.android.os.statsd/lib64:/apex/com.android.runtime/lib64' >> "$rc"
+            tail -4 "$rc"
+          fi
+          if [ "$VARIANT" = "ldpath-si" ]; then
+            rc=harness/scripts/harness-vendor/zz-harness-serial.rc
+            printf '%s\n' '' 'on init' '    export LD_LIBRARY_PATH /apex/com.android.os.statsd/lib64:/apex/com.android.i18n/lib64' >> "$rc"
+            tail -4 "$rc"
+          fi
+          if [ "$VARIANT" = "ldpath-minvf" ]; then
+            rc=harness/scripts/harness-vendor/zz-harness-serial.rc
+            printf '%s\n' '' 'on init' '    export LD_LIBRARY_PATH /vendor/lib64:/system/lib64:/system_ext/lib64:/apex/com.android.os.statsd/lib64:/apex/com.android.runtime/lib64:/apex/com.android.i18n/lib64:/apex/com.android.art/lib64:/apex/com.android.conscrypt/lib64' >> "$rc"
             tail -4 "$rc"
           fi
           bash -n harness/scripts/run-pass.sh harness/scripts/fail-fast.sh
