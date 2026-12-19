@@ -62,7 +62,7 @@ on:
         description: "Lane name (evidence tag)"
         type: choice
         default: baseline
-        options: [baseline, odsign-disable, enforcing-off, postfs-diagnostic, long-budget]
+        options: [baseline, odsign-disable, enforcing-off, postfs-diagnostic, long-budget, odsign-probe]
       selinux_mode:
         description: "SELINUX_MODE for boot pass"
         type: choice
@@ -85,7 +85,7 @@ on:
         description: "Harness evidence trigger fix"
         type: choice
         default: none
-        options: [none, postfs]
+        options: [none, postfs, postfs-odsign-probe]
   push:
     branches: [main]
     paths:
@@ -224,11 +224,33 @@ jobs:
           fi
           # v11: post-fs evidence trigger diagnostic (class core never starts
           # while init stalls in post-fs-data; staged fix, GSI untouched)
-          if [ "$EVIDENCE_TRIGGER" = "postfs" ]; then
+          if [ "$EVIDENCE_TRIGGER" = "postfs" ] || [ "$EVIDENCE_TRIGGER" = "postfs-odsign-probe" ]; then
             rc=harness/scripts/harness-vendor/zz-harness-serial.rc
             ls -l "$rc"
             printf '\non post-fs\n    start harness-evidence\n    start harness-console\n' >> "$rc"
             tail -6 "$rc"
+          fi
+          # v12: manual odsign discriminator (stderr to serial via evidence dump)
+          if [ "$EVIDENCE_TRIGGER" = "postfs-odsign-probe" ]; then
+            ev=harness/scripts/harness-vendor/harness-evidence.sh
+            printf '%s\n' \
+              'echo "=== ODSIGN-PROBE-BEGIN ===" > /dev/ttyAMA0' \
+              '{' \
+              'echo "svc keystore2=$(getprop init.svc.keystore2) apexd=$(getprop init.svc.apexd) odsign=$(getprop init.svc.odsign)"' \
+              'echo "odsign.verification.done=$(getprop odsign.verification.done) ro.apex.updatable=$(getprop ro.apex.updatable)"' \
+              'ls -ld /data/misc/odsign /data/apex/active 2>&1' \
+              'ls -l /data/misc/odsign 2>&1 | head -20' \
+              'ls -l /apex/com.android.art/bin/odsign 2>&1' \
+              'echo "--- odsign --help ---"' \
+              '/apex/com.android.art/bin/odsign --help 2>&1 | head -40; echo "help rc=$?"' \
+              'echo "--- odsign --verify-only ---"' \
+              '/apex/com.android.art/bin/odsign --verify-only 2>&1 | head -40; echo "verify rc=$?"' \
+              'echo "--- dmesg fs-verity/odsign ---"' \
+              'dmesg 2>/dev/null | grep -iE "fs-verity|odsign|apexd" | tail -20' \
+              '} > /dev/ttyAMA0 2>&1' \
+              'echo "=== ODSIGN-PROBE-END ===" > /dev/ttyAMA0' 
+              >> "$ev"
+            tail -25 "$ev"
           fi
           bash -n harness/scripts/run-pass.sh harness/scripts/fail-fast.sh
 
@@ -379,6 +401,9 @@ jobs:
             grep -aE "UEFI firmware|boot_completed|adbd|apexd|init_user0|Encryption failed|dyntransition|Kernel panic" "$OUT/serial.log" 2>/dev/null | tail -60 || echo "none found"
             echo; echo "## Serial tail (last 200 lines)"
             tail -200 "$OUT/serial.log" 2>/dev/null || echo "no serial.log"
+            echo; echo "## ODSIGN-PROBE / HARNESS-EVIDENCE blocks (audit stripped)"
+            grep -aA 120 "ODSIGN-PROBE-BEGIN\\|HARNESS-EVIDENCE-BEGIN" "$OUT/serial.log" 2>/dev/null | grep -av "avc:  denied" | head -250 || echo "no probe/evidence block in serial.log"
+            if [ -f "$OUT/serial-evidence.txt" ]; then echo; echo "## serial-evidence.txt (audit stripped, head 250)"; grep -av "avc:  denied" "$OUT/serial-evidence.txt" | head -250; fi
             echo; echo "## pass.log tail"
             tail -100 /mnt/romtest/pass.log 2>/dev/null || echo "no pass.log"
           } > "evidence/run-${{ github.run_id }}.md"
