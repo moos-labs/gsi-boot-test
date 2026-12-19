@@ -226,8 +226,13 @@ jobs:
             echo; echo "## pass.log tail"
             tail -100 /mnt/romtest/pass.log 2>/dev/null || echo "no pass.log"
           } > "evidence/run-${{ github.run_id }}.md"
+          rm -rf /tmp/evidence-repo
+          git clone --depth 1 "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" /tmp/evidence-repo
+          mkdir -p /tmp/evidence-repo/evidence
+          cp "evidence/run-${{ github.run_id }}.md" /tmp/evidence-repo/evidence/
+          cd /tmp/evidence-repo
           git config user.name "moos-sherbo"
           git config user.email "moos@sherbeeny.com"
           git add "evidence/run-${{ github.run_id }}.md"
           git commit -m "Evidence for run ${{ github.run_id }} [skip ci]" || echo "nothing to commit"
-          git push "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" HEAD:main || echo "evidence push failed"
+          git push origin HEAD:main || echo "evidence push failed"
