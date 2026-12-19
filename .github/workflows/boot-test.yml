@@ -1,5 +1,15 @@
 name: gsi-boot-test
 
+# v10 (2026-12-19): ONE variable vs v9 — ro.apex.updatable=false appended
+# to /vendor/build.prop during base boot (vendor rw post-remount, same hook
+# as fstab/zz-harness, guest sync, read-back milestone vendor-apex-prop).
+# v9 run 50520841866: base 452s, flash-done 18:15:57Z, then odsign exit-1
+# every ~5s to guest t=953, image timeout 900s, no image boot. Ramdisk
+# prop.default route killed pre-run: PropertyLoadBootDefaults map override
+# ramdisk < system < vendor < product, so vendor build.prop wins over
+# /system/build.prop ro.apex.updatable=true (prop only there, checked).
+# GSI byte-identical. Verdict discriminates: loop gone = updatable path
+# was trigger; loop unchanged = odsign runs regardless, next = its cause.
 # v9 (2026-12-19): fail-fast shutdown kill fix. Run 50519188088: base boot
 # 485s via adb root (INSECURE_ADB=on+permissive works), then harness
 # fail-fast.sh matched a benign shutdown SIGABRT at reboot-to-fastbootd
@@ -139,6 +149,20 @@ jobs:
           print('harness fail-fast patch applied')
           PYEOF
           grep -n "fail-fast-paused\|fail-fast-restarted" harness/scripts/run-pass.sh
+          # v10: ro.apex.updatable=false in /vendor/build.prop (see header)
+          python3 - <<'PYEOF2'
+          import pathlib
+          p = pathlib.Path('harness/scripts/run-pass.sh'); t = p.read_text()
+          assert 'ro.apex.updatable=false' not in t
+          anchor = '  milestone "$OUT" vendor-fstab-adb-attempt-done'
+          assert t.count(anchor) == 1
+          inject = ("  adb_ shell 'echo ro.apex.updatable=false >> /vendor/build.prop; grep -H ro.apex.updatable /vendor/build.prop /vendor/default.prop 2>/dev/null; sync' 2>/dev/null | tr -d '\\r' > \"$OUT/vendor-apex-prop.txt\" || true\n"
+                    "  milestone \"$OUT\" vendor-apex-prop \"$(tr '\\n' '|' < \"$OUT/vendor-apex-prop.txt\" | tr -s ' ' | cut -c1-300)\"\n")
+          t = t.replace(anchor, inject + anchor, 1)
+          p.write_text(t)
+          print('v10 vendor apex prop patch applied')
+          PYEOF2
+          grep -n "vendor-apex-prop" harness/scripts/run-pass.sh
           bash -n harness/scripts/run-pass.sh harness/scripts/fail-fast.sh
 
       - name: Download the GSI and verify both checksums
