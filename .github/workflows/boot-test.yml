@@ -1,5 +1,10 @@
 name: gsi-boot-test
 
+# v7 (2026-12-19): merge of the two concurrent v6 pushes — serial gate
+# verdict step (c88bc636) + 900s budgets/enforcing/evidence-write
+# (4e98486f). Ins verdict 50503251221: permissive wrong, INSECURE_ADB=off
+# + enforcing + harness serial gate 86cf027+ + 900s headroom.
+
 # v2 (2026-12-19): Ins's pinned firmware package (INS-ROMTEST-GSI-002, Slack
 # #تحسين thread 1797691907.738829), verified against the harness repo
 # ins-labs/nokia-3-2-lineageos-23-vanilla-stripped (scripts/pins.env, vm.sh,
@@ -28,7 +33,7 @@ on:
       - ".github/workflows/boot-test.yml"
 
 permissions:
-  contents: read
+  contents: write
 
 env:
   FIRMWARE_PIN: "2024.02-2ubuntu0.10"
@@ -148,6 +153,9 @@ jobs:
         env:
           ROM_WORK: /mnt/romtest
           INSECURE_ADB: "off"
+          SELINUX_MODE: enforcing
+          STAGE_BASE_BOOT: "900"
+          STAGE_IMAGE_BOOT: "900"
           FSTAB_MODE: patch
           USERDATA_MODE: erase
           SCREEN: "off"
@@ -247,4 +255,4 @@ jobs:
           git config user.email "moos@sherbeeny.com"
           git add "evidence/run-${{ github.run_id }}.md"
           git commit -m "Evidence for run ${{ github.run_id }} [skip ci]" || echo "nothing to commit"
-          git push origin HEAD:main || echo "evidence push failed"
+          git push origin HEAD:main
