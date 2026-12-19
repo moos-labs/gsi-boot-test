@@ -1,5 +1,10 @@
 name: gsi-boot-test
 
+# v11 (2026-12-19): parallel variant lanes (Muhammad's order 21:05 EET).
+# workflow_dispatch inputs select one variable per lane vs v10; push-to-main
+# defaults = v10 behaviour exactly. Evidence file variant-tagged, push
+# retries with rebase (parallel race). GSI sha256 gate untouched.
+
 # v10 (2026-12-19): ONE variable vs v9 — ro.apex.updatable=false appended
 # to /vendor/build.prop during base boot (vendor rw post-remount, same hook
 # as fstab/zz-harness, guest sync, read-back milestone vendor-apex-prop).
@@ -52,6 +57,35 @@ name: gsi-boot-test
 
 on:
   workflow_dispatch:
+    inputs:
+      variant:
+        description: "Lane name (evidence tag)"
+        type: choice
+        default: baseline
+        options: [baseline, odsign-disable, enforcing-off, postfs-diagnostic, long-budget]
+      selinux_mode:
+        description: "SELINUX_MODE for boot pass"
+        type: choice
+        default: permissive
+        options: [permissive, enforcing]
+      insecure_adb:
+        description: "INSECURE_ADB for boot pass"
+        type: choice
+        default: "on"
+        options: ["on", "off"]
+      stage_image_boot:
+        description: "STAGE_IMAGE_BOOT seconds"
+        type: string
+        default: "900"
+      extra_vendor_props:
+        description: "Extra props appended to /vendor/build.prop, semicolon-separated"
+        type: string
+        default: ""
+      evidence_trigger:
+        description: "Harness evidence trigger fix"
+        type: choice
+        default: none
+        options: [none, postfs]
   push:
     branches: [main]
     paths:
@@ -117,7 +151,13 @@ jobs:
           strings /usr/share/AAVMF/AAVMF_CODE.fd 2>/dev/null | grep -m1 -o 'UEFI firmware (version [^)]*)' || true
 
       - name: Fetch the harness (Ins's repo, public) and record its commit
+        env:
+          VARIANT: ${{ inputs.variant || 'push-main' }}
+          EXTRA_VENDOR_PROPS: ${{ inputs.extra_vendor_props || '' }}
+          EVIDENCE_TRIGGER: ${{ inputs.evidence_trigger || 'none' }}
         run: |
+          echo "variant=$VARIANT extra_vendor_props=$EXTRA_VENDOR_PROPS evidence_trigger=$EVIDENCE_TRIGGER"
+          echo "- variant: $VARIANT" >> "$GITHUB_STEP_SUMMARY"
           git clone --depth 1 "$HARNESS_REPO" harness
           git -C harness rev-parse HEAD
           echo "harness commit: $(git -C harness rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
@@ -163,6 +203,33 @@ jobs:
           print('v10 vendor apex prop patch applied')
           PYEOF2
           grep -n "vendor-apex-prop" harness/scripts/run-pass.sh
+          # v11: extra vendor props lane (semicolon-separated, same hook)
+          if [ -n "$EXTRA_VENDOR_PROPS" ]; then
+            python3 - <<'PYEOF3'
+          import os, pathlib
+          props = [x.strip() for x in os.environ['EXTRA_VENDOR_PROPS'].split(';') if x.strip()]
+          for prop in props:
+              assert '=' in prop and all(c.isalnum() or c in '._-=' for c in prop), prop
+          p = pathlib.Path('harness/scripts/run-pass.sh'); t = p.read_text()
+          anchor = '  milestone "$OUT" vendor-fstab-adb-attempt-done'
+          assert t.count(anchor) == 1
+          cmds = '; '.join(f'echo {prop} >> /vendor/build.prop' for prop in props)
+          inject = ("  adb_ shell '" + cmds + "; grep -H . /vendor/build.prop | tail -5; sync' 2>/dev/null | tr -d '\\r' > \"$OUT/vendor-extra-props.txt\" || true\n"
+                    "  milestone \"$OUT\" vendor-extra-props \"$(tr '\\n' '|' < \"$OUT/vendor-extra-props.txt\" | tr -s ' ' | cut -c1-300)\"\n")
+          t = t.replace(anchor, inject + anchor, 1)
+          p.write_text(t)
+          print('extra vendor props patch applied:', props)
+          PYEOF3
+            grep -n "vendor-extra-props" harness/scripts/run-pass.sh
+          fi
+          # v11: post-fs evidence trigger diagnostic (class core never starts
+          # while init stalls in post-fs-data; staged fix, GSI untouched)
+          if [ "$EVIDENCE_TRIGGER" = "postfs" ]; then
+            rc=harness/scripts/harness-vendor/zz-harness-serial.rc
+            ls -l "$rc"
+            printf '\non post-fs\n    start harness-evidence\n    start harness-console\n' >> "$rc"
+            tail -6 "$rc"
+          fi
           bash -n harness/scripts/run-pass.sh harness/scripts/fail-fast.sh
 
       - name: Download the GSI and verify both checksums
@@ -181,6 +248,7 @@ jobs:
           LOKI_PUSH_URL: ${{ secrets.LOKI_PUSH_URL }}
           LOKI_USER_ID: ${{ secrets.LOKI_USER_ID }}
           LOKI_TOKEN: ${{ secrets.LOKI_TOKEN }}
+          VARIANT: ${{ inputs.variant || 'push-main' }}
         run: |
           cat > /tmp/loki-stream.py <<'PY'
           import os, time, json, urllib.request, base64
@@ -195,7 +263,7 @@ jobs:
               if not lines: return
               now = time.time_ns()
               vals = [[str(now + i), ln[:2000]] for i, ln in enumerate(lines)]
-              body = json.dumps({"streams": [{"stream": {"job": "gsi-boot-test", "run_id": run_id, "log": stream}, "values": vals}]}).encode()
+              body = json.dumps({"streams": [{"stream": {"job": "gsi-boot-test", "run_id": run_id, "log": stream, "variant": os.environ.get('VARIANT','push-main')}, "values": vals}]}).encode()
               req = urllib.request.Request(url, data=body, headers={'Content-Type': 'application/json', 'Authorization': f'Basic {auth}'})
               try: urllib.request.urlopen(req, timeout=10).read()
               except Exception as e: print('loki push failed', stream, e, flush=True)
@@ -218,10 +286,10 @@ jobs:
         continue-on-error: true
         env:
           ROM_WORK: /mnt/romtest
-          INSECURE_ADB: "on"
-          SELINUX_MODE: permissive
+          INSECURE_ADB: ${{ inputs.insecure_adb || 'on' }}
+          SELINUX_MODE: ${{ inputs.selinux_mode || 'permissive' }}
           STAGE_BASE_BOOT: "900"
-          STAGE_IMAGE_BOOT: "900"
+          STAGE_IMAGE_BOOT: ${{ inputs.stage_image_boot || '900' }}
           FSTAB_MODE: patch
           USERDATA_MODE: erase
           SCREEN: "off"
@@ -279,7 +347,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: boot-evidence-control
+          name: boot-evidence-${{ inputs.variant || 'push-main' }}-${{ github.run_id }}
           path: |
             /mnt/romtest/pass.log
             /mnt/romtest/out-control/milestones.txt
@@ -297,11 +365,12 @@ jobs:
         if: always()
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VARIANT: ${{ inputs.variant || 'push-main' }}
         run: |
           OUT=/mnt/romtest/out-control
           mkdir -p evidence
           {
-            echo "# Run ${{ github.run_id }} evidence"
+            echo "# Run ${{ github.run_id }} evidence (variant: $VARIANT)"
             echo "commit: ${{ github.sha }}"
             for f in milestones.txt fatal.txt image-boot-verdict.txt results.json device-props.txt; do
               echo; echo "## $f"; cat "$OUT/$f" 2>/dev/null || echo "absent"
@@ -321,5 +390,11 @@ jobs:
           git config user.name "moos-sherbo"
           git config user.email "moos@sherbeeny.com"
           git add "evidence/run-${{ github.run_id }}.md"
-          git commit -m "Evidence for run ${{ github.run_id }} [skip ci]" || echo "nothing to commit"
-          git push origin HEAD:main
+          git commit -m "Evidence for run ${{ github.run_id }} ($VARIANT) [skip ci]" || echo "nothing to commit"
+          for i in 1 2 3 4 5 6; do
+            if git push origin HEAD:main; then echo "evidence pushed attempt $i"; break; fi
+            echo "push race, rebase attempt $i"; sleep $((i * 5))
+            git fetch origin main
+            git rebase origin/main || { git rebase --abort; git reset --soft origin/main; git add "evidence/run-${{ github.run_id }}.md"; git commit -m "Evidence for run ${{ github.run_id }} ($VARIANT) [skip ci]" || true; }
+          done
+          git log --oneline -3
