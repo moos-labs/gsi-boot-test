@@ -1,74 +1,169 @@
 name: gsi-boot-test
+
+# v2 (2026-12-19): Ins's pinned firmware package (INS-ROMTEST-GSI-002, Slack
+# #تحسين thread 1797691907.738829), verified against the harness repo
+# ins-labs/nokia-3-2-lineageos-23-vanilla-stripped (scripts/pins.env, vm.sh,
+# lib.sh, boot_fstab.py) before wiring.
+#
+# Lane: ubuntu-24.04 (x86_64, QEMU TCG) — the runner Ins proved boots this VM.
+# ubuntu-latest's edk2 2025.11 stalls at the firmware banner on this disk, so
+# the firmware package is pinned to 2024.02-2ubuntu0.10 and its AAVMF build
+# string is printed into the run summary.
+#
+# The boot itself runs the harness's own run-pass.sh in control mode: boot the
+# jqssun LineageOS 23.2 arm64 virtio VM (kernel/ramdisk/vendor_boot live on its
+# disk — ESP kernel, boot.img gpt6, vendor_boot gpt11; no vbmeta), strip
+# androidboot.insecure_adb=1 from the ESP grub.cfg (both places; the flag makes
+# adbd start as root, SELinux denies the dyntransition to su, adbd aborts),
+# strip the /data encryption flags from vendor_boot's first-stage
+# fstab.virtio, flash the untouched GSI as system, and wait for
+# sys.boot_completed=1 over adb. Serial evidence lands in the run summary and
+# the uploaded artifact either way.
+
 on:
   workflow_dispatch:
   push:
     branches: [main]
+    paths:
+      - ".github/workflows/boot-test.yml"
+
+permissions:
+  contents: read
+
+env:
+  FIRMWARE_PIN: "2024.02-2ubuntu0.10"
+  GSI_URL: "https://github.com/ins-labs/lineageos-23.2-gsi-libhwui-fix/releases/download/v2026.05.24-lineage23.2-libhwui1/LineageOS-23.2-20260524-VANILLA-EXT4-GSI-libhwui-fix.img.xz"
+  GSI_XZ_SIZE: "962242344"
+  GSI_XZ_SHA256: "521ca27155892dfee43e1a208241d9e6c71bc7d9fb437d8d5b7f48f86a48a2ca"
+  GSI_RAW_SIZE: "2733260800"
+  GSI_RAW_SHA256: "fe7bb7f633528ef93aaad7a7b23278960600422946910770593b00a1006fe7d1"
+  HARNESS_REPO: "https://github.com/ins-labs/nokia-3-2-lineageos-23-vanilla-stripped.git"
+
 jobs:
   boot:
-    strategy:
-      fail-fast: false
-      matrix:
-        runner: [ubuntu-24.04-arm, ubuntu-latest]
-    runs-on: ${{ matrix.runner }}
-    timeout-minutes: 50
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
     steps:
       - name: Environment evidence
         run: |
-          uname -a; nproc; free -g; ls -la /dev/kvm || echo "NO_KVM"
-      - name: Download GSI and verify checksums
+          uname -a; nproc; free -g; df -h /
+          ls -la /dev/kvm || echo "NO_KVM (expected: TCG lane)"
+
+      - name: Make room and pick a work volume
         run: |
-          curl -sL -o gsi.img.xz "https://github.com/ins-labs/lineageos-23.2-gsi-libhwui-fix/releases/download/v2026.05.24-lineage23.2-libhwui1/LineageOS-23.2-20260524-VANILLA-EXT4-GSI-libhwui-fix.img.xz"
-          echo "521ca27155892dfee43e1a208241d9e6c71bc7d9fb437d8d5b7f48f86a48a2ca  gsi.img.xz" | sha256sum -c -
-          xz -dk gsi.img.xz
-          echo "fe7bb7f633528ef93aaad7a7b23278960600422946910770593b00a1006fe7d1  gsi.img" | sha256sum -c -
-          file gsi.img
-      - name: Inspect fstab inside system image
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android /opt/hostedtoolcache /usr/local/share/boost /usr/local/.ghcup
+          sudo mkdir -p /mnt/romtest
+          sudo chown "$(id -u):$(id -g)" /mnt/romtest
+          df -h / /mnt
+
+      - name: Install QEMU, adb, fastboot and pin the UEFI firmware
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq e2fsprogs qemu-system-arm qemu-utils > /dev/null
-          debugfs -R "ls -l /system/etc" gsi.img 2>/dev/null | head -50 || true
-          for f in fstab.virtio fstab.default fstab.qcom; do
-            echo "== $f =="
-            debugfs -R "cat /system/etc/$f" gsi.img 2>/dev/null || echo "absent"
-          done
-      - name: Strip /data encryption options from fstab.virtio
+          sudo apt-get update
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+            qemu-system-arm qemu-efi-aarch64 qemu-utils e2fsprogs f2fs-tools \
+            android-sdk-libsparse-utils xz-utils lz4 unzip curl adb fastboot git
+          # The firmware line decides whether this VM boots at all: edk2
+          # 2024.02-2ubuntu0.10 boots through to init/apexd; 2025.11 never
+          # leaves the banner. Pin by version; if the pocket no longer carries
+          # it, take the .deb from the archive pool directly.
+          echo "pinning aarch64 firmware to $FIRMWARE_PIN"
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y --allow-downgrades \
+            "qemu-efi-aarch64=${FIRMWARE_PIN}" \
+            || {
+              url="http://archive.ubuntu.com/ubuntu/pool/main/e/edk2/qemu-efi-aarch64_${FIRMWARE_PIN}_all.deb"
+              echo "apt could not install the pin; trying $url"
+              curl -fL --retry 3 -o /tmp/fw.deb "$url"
+              ls -l /tmp/fw.deb; sha256sum /tmp/fw.deb
+              sudo dpkg -i /tmp/fw.deb
+            }
+          {
+            echo "## Firmware"
+            echo "- package: $(dpkg-query -W -f='${Package} ${Version}' qemu-efi-aarch64)"
+            echo "- AAVMF build: $(strings /usr/share/AAVMF/AAVMF_CODE.fd 2>/dev/null | grep -m1 -o 'UEFI firmware (version [^)]*)' || echo 'build string not found')"
+            echo "- qemu: $(qemu-system-aarch64 --version | head -1)"
+            echo "- runner: ubuntu-24.04, TCG (no /dev/kvm expected)"
+          } >> "$GITHUB_STEP_SUMMARY"
+          dpkg-query -W -f='firmware package ${Version}\n' qemu-efi-aarch64
+          strings /usr/share/AAVMF/AAVMF_CODE.fd 2>/dev/null | grep -m1 -o 'UEFI firmware (version [^)]*)' || true
+
+      - name: Fetch the harness (Ins's repo, public) and record its commit
         run: |
-          debugfs -R "dump /system/etc/fstab.virtio fstab.virtio" gsi.img 2>/dev/null || echo "no fstab.virtio in system image"
-          if [ -f fstab.virtio ]; then
-            cat fstab.virtio
-            sed -i -E 's/,fileencryption=[^,[:space:]]+//g; s/,keydirectory=[^,[:space:]]+//g; s/,checkpoint=[^,[:space:]]+//g; s/fileencryption=[^,[:space:]]+,//g; s/keydirectory=[^,[:space:]]+,//g; s/checkpoint=[^,[:space:]]+,//g' fstab.virtio
-            echo "--- after strip ---"; cat fstab.virtio
-            debugfs -w -R "rm /system/etc/fstab.virtio" gsi.img
-            debugfs -w -R "write fstab.virtio /system/etc/fstab.virtio" gsi.img
-            debugfs -R "cat /system/etc/fstab.virtio" gsi.img
-          fi
-      - name: Fetch arm64 GKI kernel and ramdisk (Cuttlefish prebuilts)
+          git clone --depth 1 "$HARNESS_REPO" harness
+          git -C harness rev-parse HEAD
+          echo "harness commit: $(git -C harness rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
+          # Cross-check the pins this workflow carries against the harness's own.
+          grep -E '^(GSI_ASSET_SHA256|GSI_RAW_SHA256|VM_SHA256)=' harness/scripts/pins.env
+
+      - name: Download the GSI and verify both checksums
         run: |
-          # Cuttlefish arm64 host package carries kernel + initrd used by launch_cvd
-          curl -sL -o cvd-host.tar.gz "https://github.com/google/android-cuttlefish/releases/download/v1.40.0/cvd-host_package.tar.gz" || echo "cvd download failed"
-          ls -la cvd-host.tar.gz || true
-          tar tzf cvd-host.tar.gz 2>/dev/null | grep -E "kernel|initrd|ramdisk" | head -20 || echo "no kernel in package listing"
-      - name: QEMU TCG boot attempt (bounded)
+          curl -fL --retry 6 --retry-delay 5 -o /mnt/romtest/gsi.img.xz "$GSI_URL"
+          [ "$(stat -c %s /mnt/romtest/gsi.img.xz)" = "$GSI_XZ_SIZE" ]
+          echo "$GSI_XZ_SHA256  /mnt/romtest/gsi.img.xz" | sha256sum -c -
+          xz -dc /mnt/romtest/gsi.img.xz > /mnt/romtest/gsi.img
+          rm -f /mnt/romtest/gsi.img.xz
+          [ "$(stat -c %s /mnt/romtest/gsi.img)" = "$GSI_RAW_SIZE" ]
+          echo "$GSI_RAW_SHA256  /mnt/romtest/gsi.img" | sha256sum -c -
+          file /mnt/romtest/gsi.img
+
+      - name: Boot pass — untouched GSI as system (harness run-pass.sh, control)
+        env:
+          ROM_WORK: /mnt/romtest
+          INSECURE_ADB: "off"
+          FSTAB_MODE: patch
+          USERDATA_MODE: erase
+          SCREEN: "off"
         run: |
-          mkdir -p cvd && tar xzf cvd-host.tar.gz -C cvd 2>/dev/null || true
-          KERNEL=$(find cvd -name "kernel*" -type f | head -1)
-          INITRD=$(find cvd -name "*initrd*" -o -name "*ramdisk*" | head -1)
-          echo "kernel=$KERNEL initrd=$INITRD"
-          qemu-img create -f raw userdata.img 4G
-          timeout 1500 qemu-system-aarch64 \
-            -machine virt -cpu cortex-a72 -smp 4 -m 4096 \
-            -kernel "$KERNEL" -initrd "$INITRD" \
-            -append "console=ttyAMA0 androidboot.hardware=virtio androidboot.selinux=permissive root=/dev/vda" \
-            -drive file=gsi.img,format=raw,if=virtio,readonly=off \
-            -drive file=userdata.img,format=raw,if=virtio \
-            -nographic -serial file:serial.log -monitor none || echo "qemu exited rc=$?"
-          echo "=== serial tail ==="; tail -100 serial.log || true
-          grep -c "boot_completed" serial.log || true
+          set -o pipefail
+          cd harness
+          ./scripts/run-pass.sh control /mnt/romtest/gsi.img full 2>&1 | tee /mnt/romtest/pass.log
+
+      - name: Serial evidence into the run summary
+        if: always()
+        run: |
+          OUT=/mnt/romtest/out-control
+          {
+            echo "## Verdict evidence"
+            if [ -f "$OUT/milestones.txt" ]; then
+              echo "### Milestones"
+              echo '```'
+              cat "$OUT/milestones.txt"
+              echo '```'
+            fi
+            if [ -f "$OUT/image-boot-verdict.txt" ]; then
+              echo "### Image boot verdict"
+              cat "$OUT/image-boot-verdict.txt"
+            fi
+            if [ -f "$OUT/results.json" ]; then
+              echo "### results.json"
+              echo '```json'
+              head -c 4000 "$OUT/results.json"
+              echo
+              echo '```'
+            fi
+            echo "### Serial tail (last 120 lines)"
+            echo '```'
+            tail -120 "$OUT/serial.log" 2>/dev/null || echo "no serial.log"
+            echo '```'
+            echo "### Key serial markers"
+            echo '```'
+            grep -aE "UEFI firmware|boot_completed|adbd|apexd|init_user0|Encryption failed|dyntransition" "$OUT/serial.log" 2>/dev/null | tail -40 || echo "none found"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
       - name: Upload evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: boot-evidence-${{ matrix.runner }}
+          name: boot-evidence-control
           path: |
-            serial.log
-            fstab.virtio
+            /mnt/romtest/pass.log
+            /mnt/romtest/out-control/milestones.txt
+            /mnt/romtest/out-control/serial.log
+            /mnt/romtest/out-control/guest-console.log
+            /mnt/romtest/out-control/results.json
+            /mnt/romtest/out-control/image-boot-verdict.txt
+            /mnt/romtest/out-control/device-props.txt
+            /mnt/romtest/out-control/logcat.txt
+            /mnt/romtest/out-control/logcat-full.txt
           if-no-files-found: ignore
+          retention-days: 30
