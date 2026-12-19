@@ -105,6 +105,44 @@ jobs:
           echo "$GSI_RAW_SHA256  /mnt/romtest/gsi.img" | sha256sum -c -
           file /mnt/romtest/gsi.img
 
+      - name: Start live log streaming to Grafana Loki
+        env:
+          LOKI_PUSH_URL: ${{ secrets.LOKI_PUSH_URL }}
+          LOKI_USER_ID: ${{ secrets.LOKI_USER_ID }}
+          LOKI_TOKEN: ${{ secrets.LOKI_TOKEN }}
+        run: |
+          cat > /tmp/loki-stream.py <<'PY'
+          import os, time, json, urllib.request, base64
+          url = os.environ['LOKI_PUSH_URL']
+          auth = base64.b64encode(f"{os.environ['LOKI_USER_ID']}:{os.environ['LOKI_TOKEN']}".encode()).decode()
+          run_id = os.environ.get('GITHUB_RUN_ID','local')
+          files = {'serial': '/mnt/romtest/out-control/serial.log',
+                   'guest-console': '/mnt/romtest/out-control/guest-console.log',
+                   'pass': '/mnt/romtest/pass.log'}
+          pos = {k: 0 for k in files}
+          def push(stream, lines):
+              if not lines: return
+              now = time.time_ns()
+              vals = [[str(now + i), ln[:2000]] for i, ln in enumerate(lines)]
+              body = json.dumps({"streams": [{"stream": {"job": "gsi-boot-test", "run_id": run_id, "log": stream}, "values": vals}]}).encode()
+              req = urllib.request.Request(url, data=body, headers={'Content-Type': 'application/json', 'Authorization': f'Basic {auth}'})
+              try: urllib.request.urlopen(req, timeout=10).read()
+              except Exception as e: print('loki push failed', stream, e, flush=True)
+          push('meta', [f'live streaming started run {run_id}'])
+          while True:
+              for name, path in files.items():
+                  try:
+                      with open(path, 'rb') as f:
+                          f.seek(pos[name]); data = f.read(); pos[name] = f.tell()
+                      if data:
+                          lines = data.decode(errors='replace').splitlines()
+                          for i in range(0, len(lines), 200): push(name, lines[i:i+200])
+                  except FileNotFoundError:
+                      pass
+              time.sleep(10)
+          PY
+          nohup python3 /tmp/loki-stream.py > /tmp/loki-stream.log 2>&1 &
+          echo "loki streamer pid $!"
       - name: Boot pass — untouched GSI as system (harness run-pass.sh, control)
         env:
           ROM_WORK: /mnt/romtest
