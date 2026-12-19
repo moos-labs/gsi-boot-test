@@ -1,5 +1,8 @@
 name: gsi-boot-test
 
+# v23 (2026-12-20): win-capture ALWAYS captures on boot_completed (base+image);
+# v22 arm-marker did not persist base->image (run 50554078690 image boot_completed
+# guest t646, WIN-CAPTURE-ARMED skipping, no png) — evidence decodes LAST dump.
 # v22 (2026-12-20): win-capture-in-guest variant — vendor init service
 # on sys.boot_completed=1 opens Settings>About, screencaps, base64-chunks
 # PNG to /dev/ttyAMA0 (WINCAP: lines); evidence step decodes last dump to
@@ -344,22 +347,12 @@ jobs:
             printf '%s\n' '' 'on init' '    export LD_LIBRARY_PATH /apex/com.android.os.statsd/lib64' '' 'service win-capture /system/bin/sh /vendor/etc/win-capture.sh' '    class late_start' '    user root' '    group root system' '    oneshot' '    disabled' '' 'on property:sys.boot_completed=1' '    start win-capture' >> "$rc"
             cat > harness/scripts/harness-vendor/win-capture.sh <<'WCEOF'
           #!/system/bin/sh
-          # v22 in-guest win capture: Settings>About screencap, base64 to serial.
-          # Base boot fires too: arm-marker on /vendor (persists) means only
-          # the SECOND boot (the flashed image) captures. If marker write
-          # fails, capture anyway; evidence assembly takes the LAST dump.
+          # v23 in-guest win capture: Settings>About screencap, base64 to serial.
+          # Capture on EVERY boot_completed (base and image): v22 arm-marker
+          # did not persist base->image, image boot skipped capture
+          # (50554078690). Evidence assembly takes the LAST dump = image.
           exec > /dev/ttyAMA0 2>&1
           echo "WIN-CAPTURE-START boot_completed=$(getprop sys.boot_completed) fingerprint=$(getprop ro.system.build.fingerprint)"
-          if [ ! -f /vendor/etc/win-capture-armed ]; then
-            mount -o rw,remount /vendor 2>/dev/null
-            echo armed > /vendor/etc/win-capture-armed 2>/dev/null
-            sync
-            if [ -f /vendor/etc/win-capture-armed ]; then
-              echo "WIN-CAPTURE-ARMED base boot, skipping capture"
-              exit 0
-            fi
-            echo "WIN-CAPTURE-ARM-FAILED capturing anyway"
-          fi
           sleep 20
           wm dismiss-keyguard 2>/dev/null
           input keyevent 82 2>/dev/null
