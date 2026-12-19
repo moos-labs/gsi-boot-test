@@ -1,5 +1,14 @@
 name: gsi-boot-test
 
+# v6 (2026-12-19): Ins verdict on run 50503251221 — permissive fixed the
+# adbd abort but slowed boot past the window (no boot_completed, guest
+# t=576); do NOT wire SELINUX_MODE=permissive. Fix = harness serial gate
+# (86cf027+, cloned latest) with INSECURE_ADB=off + enforcing, and 900s
+# base/image boot budgets (guest clock lags host 1.5-2 min; 600s marginal).
+# Also contents:write so the evidence commit can actually push (run 6 step
+# 11 'succeeded' only because the push failure was masked; no evidence
+# commit landed on main under contents:read).
+
 # v2 (2026-12-19): Ins's pinned firmware package (INS-ROMTEST-GSI-002, Slack
 # #تحسين thread 1797691907.738829), verified against the harness repo
 # ins-labs/nokia-3-2-lineageos-23-vanilla-stripped (scripts/pins.env, vm.sh,
@@ -28,7 +37,7 @@ on:
       - ".github/workflows/boot-test.yml"
 
 permissions:
-  contents: read
+  contents: write
 
 env:
   FIRMWARE_PIN: "2024.02-2ubuntu0.10"
@@ -147,6 +156,9 @@ jobs:
         env:
           ROM_WORK: /mnt/romtest
           INSECURE_ADB: "off"
+          SELINUX_MODE: enforcing
+          STAGE_BASE_BOOT: "900"
+          STAGE_IMAGE_BOOT: "900"
           FSTAB_MODE: patch
           USERDATA_MODE: erase
           SCREEN: "off"
@@ -235,4 +247,4 @@ jobs:
           git config user.email "moos@sherbeeny.com"
           git add "evidence/run-${{ github.run_id }}.md"
           git commit -m "Evidence for run ${{ github.run_id }} [skip ci]" || echo "nothing to commit"
-          git push origin HEAD:main || echo "evidence push failed"
+          git push origin HEAD:main
