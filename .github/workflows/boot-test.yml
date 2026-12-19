@@ -1,0 +1,74 @@
+name: gsi-boot-test
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+jobs:
+  boot:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04-arm, ubuntu-latest]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 50
+    steps:
+      - name: Environment evidence
+        run: |
+          uname -a; nproc; free -g; ls -la /dev/kvm || echo "NO_KVM"
+      - name: Download GSI and verify checksums
+        run: |
+          curl -sL -o gsi.img.xz "https://github.com/ins-labs/lineageos-23.2-gsi-libhwui-fix/releases/download/v2026.05.24-lineage23.2-libhwui1/LineageOS-23.2-20260524-VANILLA-EXT4-GSI-libhwui-fix.img.xz"
+          echo "521ca27155892dfee43e1a208241d9e6c71bc7d9fb437d8d5b7f48f86a48a2ca  gsi.img.xz" | sha256sum -c -
+          xz -dk gsi.img.xz
+          echo "fe7bb7f633528ef93aaad7a7b23278960600422946910770593b00a1006fe7d1  gsi.img" | sha256sum -c -
+          file gsi.img
+      - name: Inspect fstab inside system image
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq e2fsprogs qemu-system-arm qemu-utils > /dev/null
+          debugfs -R "ls -l /system/etc" gsi.img 2>/dev/null | head -50 || true
+          for f in fstab.virtio fstab.default fstab.qcom; do
+            echo "== $f =="
+            debugfs -R "cat /system/etc/$f" gsi.img 2>/dev/null || echo "absent"
+          done
+      - name: Strip /data encryption options from fstab.virtio
+        run: |
+          debugfs -R "dump /system/etc/fstab.virtio fstab.virtio" gsi.img 2>/dev/null || echo "no fstab.virtio in system image"
+          if [ -f fstab.virtio ]; then
+            cat fstab.virtio
+            sed -i -E 's/,fileencryption=[^,[:space:]]+//g; s/,keydirectory=[^,[:space:]]+//g; s/,checkpoint=[^,[:space:]]+//g; s/fileencryption=[^,[:space:]]+,//g; s/keydirectory=[^,[:space:]]+,//g; s/checkpoint=[^,[:space:]]+,//g' fstab.virtio
+            echo "--- after strip ---"; cat fstab.virtio
+            debugfs -w -R "rm /system/etc/fstab.virtio" gsi.img
+            debugfs -w -R "write fstab.virtio /system/etc/fstab.virtio" gsi.img
+            debugfs -R "cat /system/etc/fstab.virtio" gsi.img
+          fi
+      - name: Fetch arm64 GKI kernel and ramdisk (Cuttlefish prebuilts)
+        run: |
+          # Cuttlefish arm64 host package carries kernel + initrd used by launch_cvd
+          curl -sL -o cvd-host.tar.gz "https://github.com/google/android-cuttlefish/releases/download/v1.40.0/cvd-host_package.tar.gz" || echo "cvd download failed"
+          ls -la cvd-host.tar.gz || true
+          tar tzf cvd-host.tar.gz 2>/dev/null | grep -E "kernel|initrd|ramdisk" | head -20 || echo "no kernel in package listing"
+      - name: QEMU TCG boot attempt (bounded)
+        run: |
+          mkdir -p cvd && tar xzf cvd-host.tar.gz -C cvd 2>/dev/null || true
+          KERNEL=$(find cvd -name "kernel*" -type f | head -1)
+          INITRD=$(find cvd -name "*initrd*" -o -name "*ramdisk*" | head -1)
+          echo "kernel=$KERNEL initrd=$INITRD"
+          qemu-img create -f raw userdata.img 4G
+          timeout 1500 qemu-system-aarch64 \
+            -machine virt -cpu cortex-a72 -smp 4 -m 4096 \
+            -kernel "$KERNEL" -initrd "$INITRD" \
+            -append "console=ttyAMA0 androidboot.hardware=virtio androidboot.selinux=permissive root=/dev/vda" \
+            -drive file=gsi.img,format=raw,if=virtio,readonly=off \
+            -drive file=userdata.img,format=raw,if=virtio \
+            -nographic -serial file:serial.log -monitor none || echo "qemu exited rc=$?"
+          echo "=== serial tail ==="; tail -100 serial.log || true
+          grep -c "boot_completed" serial.log || true
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: boot-evidence-${{ matrix.runner }}
+          path: |
+            serial.log
+            fstab.virtio
+          if-no-files-found: ignore
