@@ -1,6 +1,8 @@
 name: gsi-boot-test
 
-# v19 (2026-12-20): race win evidence — Settings>About screencap watcher.
+# v21 (2026-12-20): win-capture polls adb from flash-done, captures on
+# boot_completed=1 before teardown (run 50548709204 booted, v19 watcher
+# missed: device offline). v19: race win evidence — Settings>About screencap watcher.
 # v14 (2026-12-19): each run's evidence commits to its own branch
 # logs/run-<run_id> (Muhammad's order 22:35 EET), never main.
 # v11 (2026-12-19): parallel variant lanes (Muhammad's order 21:05 EET).
@@ -400,24 +402,41 @@ jobs:
           # capture races VM teardown.
           cat > /tmp/win-capture.sh <<'EOS'
           OUT=/mnt/romtest/out-control
-          for i in $(seq 1 240); do
-            grep -aq "image-boot_completed" "$OUT/milestones.txt" 2>/dev/null && break
+          # v21: poll adb itself from flash-done on; capture the moment
+          # sys.boot_completed=1 is readable, before harness teardown.
+          # (v19 waited for serial milestone, then unbounded
+          # wait-for-device on an offline device; VM died first.)
+          for i in $(seq 1 360); do
+            grep -aq "flash-done" "$OUT/milestones.txt" 2>/dev/null && break
             sleep 5
           done
-          grep -aq "image-boot_completed" "$OUT/milestones.txt" 2>/dev/null || exit 0
-          for ep in 127.0.0.1:5555 127.0.0.1:5554 emulator-5554; do adb connect "$ep" >/dev/null 2>&1 || true; done
-          adb wait-for-device
-          adb shell 'am start -a android.settings.DEVICE_INFO_SETTINGS' || adb shell 'am start -n com.android.settings/.Settings\$MyDeviceInfoActivity' || true
-          sleep 8
-          adb shell screencap -p /sdcard/settings-about.png
-          adb pull /sdcard/settings-about.png "$OUT/settings-about.png"
-          adb shell 'getprop ro.build.version.release; getprop ro.lineage.version; getprop sys.boot_completed' > "$OUT/win-props.txt" 2>&1 || true
+          grep -aq "flash-done" "$OUT/milestones.txt" 2>/dev/null || exit 0
+          echo "win-capture: flash-done seen, polling adb"
+          DEV=""
+          for i in $(seq 1 180); do
+            for ep in 127.0.0.1:5555 127.0.0.1:5554; do timeout 5 adb connect "$ep" >/dev/null 2>&1 || true; done
+            DEV=$(timeout 5 adb devices 2>/dev/null | awk '$2=="device"{print $1; exit}')
+            if [ -n "$DEV" ]; then
+              BC=$(timeout 10 adb -s "$DEV" shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')
+              echo "win-capture poll $i dev=$DEV boot_completed=$BC"
+              [ "$BC" = "1" ] && break
+            fi
+            sleep 5
+          done
+          [ -n "$DEV" ] || { echo "win-capture: no adb device"; timeout 5 adb devices; exit 0; }
+          timeout 10 adb -s "$DEV" shell 'getprop ro.build.version.release; getprop ro.lineage.version; getprop sys.boot_completed' > "$OUT/win-props.txt" 2>&1 || true
+          for try in 1 2 3; do
+            timeout 15 adb -s "$DEV" shell 'am start -a android.settings.DEVICE_INFO_SETTINGS' || timeout 15 adb -s "$DEV" shell 'am start -n com.android.settings/.Settings\$MyDeviceInfoActivity' || true
+            sleep 10
+            timeout 20 adb -s "$DEV" shell screencap -p /sdcard/settings-about.png && timeout 20 adb -s "$DEV" pull /sdcard/settings-about.png "$OUT/settings-about.png" && [ -s "$OUT/settings-about.png" ] && break
+            echo "win-capture try $try failed"
+          done
           echo "win-capture done: $(ls -l "$OUT/settings-about.png" 2>/dev/null)"
           EOS
           nohup bash /tmp/win-capture.sh > /tmp/win-capture.log 2>&1 &
           cd harness
           ./scripts/run-pass.sh control /mnt/romtest/gsi.img full 2>&1 | tee /mnt/romtest/pass.log
-          sleep 20; cat /tmp/win-capture.log || true
+          for i in $(seq 1 24); do [ -s /mnt/romtest/out-control/settings-about.png ] && break; grep -aq image-boot_completed /mnt/romtest/out-control/milestones.txt 2>/dev/null || break; sleep 5; done; cat /tmp/win-capture.log || true
 
       - name: Image gate verdict (image-boot_completed milestone required)
         if: always()
