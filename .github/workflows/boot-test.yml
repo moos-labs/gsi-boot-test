@@ -64,7 +64,7 @@ on:
         description: "Lane name (evidence tag)"
         type: choice
         default: baseline
-        options: [baseline, odsign-disable, enforcing-off, postfs-diagnostic, long-budget, odsign-probe, odsign-override]
+        options: [baseline, odsign-disable, enforcing-off, postfs-diagnostic, long-budget, odsign-probe, odsign-override, odsign-wrapper, odsign-ldpath, odsign-stop]
       selinux_mode:
         description: "SELINUX_MODE for boot pass"
         type: choice
@@ -259,6 +259,24 @@ jobs:
             rc=harness/scripts/harness-vendor/zz-harness-serial.rc
             printf '%s\n' '' 'service odsign /system/bin/true' '    class core' '    user root' '    oneshot' '    disabled' '    override' >> "$rc"
             tail -8 "$rc"
+          fi
+          # v15: odsign linker-namespace lanes (root cause: libstatspull.so
+          # + libstatssocket.so only in statsd APEX, no etc/ld.config.txt
+          # there, odsign CANNOT LINK, init stalls post-fs-data)
+          if [ "$VARIANT" = "odsign-wrapper" ]; then
+            rc=harness/scripts/harness-vendor/zz-harness-serial.rc
+            printf '%s\n' '' 'service odsign /system/bin/sh -c "LD_LIBRARY_PATH=/apex/com.android.os.statsd/lib64 exec /system/bin/odsign"' '    class core' '    user root' '    group system' '    capabilities SYS_NICE' '    disabled' '    override' >> "$rc"
+            tail -8 "$rc"
+          fi
+          if [ "$VARIANT" = "odsign-ldpath" ]; then
+            rc=harness/scripts/harness-vendor/zz-harness-serial.rc
+            printf '%s\n' '' 'on init' '    export LD_LIBRARY_PATH /apex/com.android.os.statsd/lib64' >> "$rc"
+            tail -4 "$rc"
+          fi
+          if [ "$VARIANT" = "odsign-stop" ]; then
+            rc=harness/scripts/harness-vendor/zz-harness-serial.rc
+            printf '%s\n' '' 'service odsign /system/bin/true' '    class core' '    user root' '    oneshot' '    disabled' '    override' 'on post-fs-data' '    setprop odsign.verification.done 1' >> "$rc"
+            tail -10 "$rc"
           fi
           bash -n harness/scripts/run-pass.sh harness/scripts/fail-fast.sh
 
