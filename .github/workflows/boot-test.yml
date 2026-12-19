@@ -1,5 +1,7 @@
 name: gsi-boot-test
 
+# v14 (2026-12-19): each run's evidence commits to its own branch
+# logs/run-<run_id> (Muhammad's order 22:35 EET), never main.
 # v11 (2026-12-19): parallel variant lanes (Muhammad's order 21:05 EET).
 # workflow_dispatch inputs select one variable per lane vs v10; push-to-main
 # defaults = v10 behaviour exactly. Evidence file variant-tagged, push
@@ -422,10 +424,11 @@ jobs:
           git config user.email "moos@sherbeeny.com"
           git add "evidence/run-${{ github.run_id }}.md"
           git commit -m "Evidence for run ${{ github.run_id }} ($VARIANT) [skip ci]" || echo "nothing to commit"
-          for i in 1 2 3 4 5 6; do
-            if git push origin HEAD:main; then echo "evidence pushed attempt $i"; break; fi
-            echo "push race, rebase attempt $i"; sleep $((i * 5))
-            git fetch origin main
-            git rebase origin/main || { git rebase --abort; git reset --soft origin/main; git add "evidence/run-${{ github.run_id }}.md"; git commit -m "Evidence for run ${{ github.run_id }} ($VARIANT) [skip ci]" || true; }
+          # v14 (Muhammad 2026-12-19): each run's evidence lands on its own
+          # log branch logs/run-<run_id>, never main. Branch is unique per
+          # run, so no push race / rebase loop.
+          for i in 1 2 3; do
+            if git push origin "HEAD:refs/heads/logs/run-${{ github.run_id }}"; then echo "evidence pushed to logs/run-${{ github.run_id }} attempt $i"; break; fi
+            echo "push failed, retry $i"; sleep $((i * 5))
           done
           git log --oneline -3
