@@ -167,3 +167,29 @@ jobs:
             /mnt/romtest/out-control/logcat-full.txt
           if-no-files-found: ignore
           retention-days: 30
+
+      - name: Commit evidence to repo (API-readable)
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          OUT=/mnt/romtest/out-control
+          mkdir -p evidence
+          {
+            echo "# Run ${{ github.run_id }} evidence"
+            echo "commit: ${{ github.sha }}"
+            for f in milestones.txt image-boot-verdict.txt results.json device-props.txt; do
+              echo; echo "## $f"; cat "$OUT/$f" 2>/dev/null || echo "absent"
+            done
+            echo; echo "## Key serial markers"
+            grep -aE "UEFI firmware|boot_completed|adbd|apexd|init_user0|Encryption failed|dyntransition|Kernel panic" "$OUT/serial.log" 2>/dev/null | tail -60 || echo "none found"
+            echo; echo "## Serial tail (last 200 lines)"
+            tail -200 "$OUT/serial.log" 2>/dev/null || echo "no serial.log"
+            echo; echo "## pass.log tail"
+            tail -100 /mnt/romtest/pass.log 2>/dev/null || echo "no pass.log"
+          } > "evidence/run-${{ github.run_id }}.md"
+          git config user.name "moos-sherbo"
+          git config user.email "moos@sherbeeny.com"
+          git add "evidence/run-${{ github.run_id }}.md"
+          git commit -m "Evidence for run ${{ github.run_id }}" || echo "nothing to commit"
+          git push "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" HEAD:main || echo "evidence push failed"
