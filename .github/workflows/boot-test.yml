@@ -64,7 +64,7 @@ on:
         description: "Lane name (evidence tag)"
         type: choice
         default: baseline
-        options: [baseline, odsign-disable, enforcing-off, postfs-diagnostic, long-budget, odsign-probe, odsign-override, odsign-wrapper, odsign-ldpath, odsign-stop]
+        options: [baseline, odsign-disable, enforcing-off, postfs-diagnostic, long-budget, odsign-probe, odsign-override, odsign-wrapper, odsign-ldpath, odsign-stop, ldpath-all]
       selinux_mode:
         description: "SELINUX_MODE for boot pass"
         type: choice
@@ -277,6 +277,17 @@ jobs:
             rc=harness/scripts/harness-vendor/zz-harness-serial.rc
             printf '%s\n' '' 'service odsign /system/bin/true' '    class core' '    user root' '    oneshot' '    disabled' '    override' 'on post-fs-data' '    setprop odsign.verification.done 1' >> "$rc"
             tail -10 "$rc"
+          fi
+          # v16: ldpath-all lane. v15 odsign-ldpath (statsd only) PROVED
+          # live 2026-12-19 21:00Z: odsign key.done+verification.done=1,
+          # post-fs-data passed; next failures zygote libnativeloader.so,
+          # cameraserver libandroidicu.so, HAL example libs -- APEX libs
+          # globally absent from linker namespace. One variable vs
+          # odsign-ldpath: LD_LIBRARY_PATH breadth (all APEX lib64).
+          if [ "$VARIANT" = "ldpath-all" ]; then
+            rc=harness/scripts/harness-vendor/zz-harness-serial.rc
+            printf '%s\n' '' 'on init' '    export LD_LIBRARY_PATH /apex/com.android.art/lib64:/apex/com.android.i18n/lib64:/apex/com.android.runtime/lib64:/apex/com.android.conscrypt/lib64:/apex/com.android.os.statsd/lib64:/apex/com.android.media/lib64:/apex/com.android.mediaprovider/lib64:/apex/com.android.media.swcodec/lib64:/apex/com.android.wifi/lib64:/apex/com.android.tethering/lib64:/apex/com.android.permission/lib64:/apex/com.android.sdkext/lib64:/apex/com.android.adbd/lib64:/apex/com.android.tzdata/lib64:/apex/com.android.resolv/lib64:/apex/com.android.ipsec/lib64:/apex/com.android.neuralnetworks/lib64:/apex/com.android.apex.cts.shim/lib64:/apex/com.android.configinfrastructure/lib64:/apex/com.android.cronet/lib64:/apex/com.android.extservices/lib64:/apex/com.android.virt/lib64:/apex/com.android.hardware.audio/lib64:/apex/com.android.hardware.power/lib64:/apex/com.android.hardware.cas/lib64:/apex/com.android.hardware.gatekeeper/lib64:/apex/com.android.hardware.keymint/lib64:/apex/com.android.hardware.neuralnetworks/lib64:/apex/com.android.hardware.rebootescrow/lib64:/apex/com.android.hardware.wifi/lib64:/apex/com.android.hardware.bluetooth/lib64:/apex/com.android.hardware.uwb/lib64:/apex/com.android.hardware.threadnetwork/lib64:/apex/com.android.hardware.vibrator/lib64:/apex/com.android.hardware.identity/lib64:/apex/com.android.hardware.health/lib64:/apex/com.android.hardware.thermal/lib64:/apex/com.android.hardware.usb/lib64:/apex/com.android.hardware.sensors/lib64:/apex/com.android.hardware.light/lib64:/apex/com.android.hardware.graphics.composer/lib64:/apex/com.android.hardware.memtrack/lib64:/apex/com.android.hardware.media.c2/lib64:/apex/com.android.hardware.drm/lib64:/apex/com.android.hardware.nfc/lib64:/apex/com.android.hardware.radio/lib64:/apex/com.android.hardware.secure_element/lib64:/apex/com.android.hardware.authsecret/lib64:/apex/com.android.hardware.oemlock/lib64:/apex/com.android.hardware.boot/lib64:/apex/com.android.hardware.dumpstate/lib64:/apex/com.android.hardware.fastboot/lib64:/apex/com.android.hardware.gnss/lib64:/apex/com.android.hardware.input/lib64:/apex/com.android.hardware.ir/lib64:/apex/com.android.hardware.nearby/lib64:/apex/com.android.hardware.presence/lib64:/apex/com.android.hardware.weaver/lib64:/apex/com.android.hardware.widevine/lib64:/apex/com.android.hardware.biometrics.face/lib64:/apex/com.android.hardware.biometrics.fingerprint/lib64' >> "$rc"
+            tail -4 "$rc"
           fi
           bash -n harness/scripts/run-pass.sh harness/scripts/fail-fast.sh
 
