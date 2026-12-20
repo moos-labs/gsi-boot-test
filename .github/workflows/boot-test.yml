@@ -1,5 +1,10 @@
 name: gsi-boot-test
 
+# v30 (2026-12-20): v29 win-capture 50568569982 clean
+# About, no ANR, but frame unscrolled (ROM below fold),
+# late back on Settings list. ANR Wait tap now hits
+# About rows; short swipes did not scroll. Remove taps,
+# wm density 110, long swipes x3 per stage, both scripts.
 # v29 (2026-12-20): fail-fast capture-window protection — run
 # 50565804820 image boot_completed + WIN-CAPTURE-START, then
 # fail-fast fatal matcher fired ~71s later on libbinder
@@ -428,21 +433,27 @@ jobs:
           sleep 20
           wm dismiss-keyguard 2>/dev/null
           input keyevent 82 2>/dev/null
+          wm density 110 2>/dev/null
+          echo "WIN-CAPTURE wm size=$(wm size 2>/dev/null) density=$(wm density 2>/dev/null)"
+          sleep 5
           am start -a android.settings.DEVICE_INFO_SETTINGS 2>&1 | head -5
           sleep 15
-          input tap 430 450 2>/dev/null
-          sleep 3
-          input swipe 640 600 640 200 400 2>/dev/null
+          input swipe 640 650 640 150 800 2>/dev/null
           sleep 2
-          input swipe 640 600 640 200 400 2>/dev/null
+          input swipe 640 650 640 150 800 2>/dev/null
+          sleep 2
+          input swipe 640 650 640 150 800 2>/dev/null
           sleep 3
           screencap -p /data/local/tmp/settings-about.png 2>&1
           ls -l /data/local/tmp/settings-about.png
           echo "WIN-CAPTURE-BEGIN size=$(stat -c %s /data/local/tmp/settings-about.png 2>/dev/null) sha256=$(sha256sum /data/local/tmp/settings-about.png 2>/dev/null | cut -d' ' -f1) lineage=$(getprop ro.lineage.version) release=$(getprop ro.build.version.release) fingerprint=$(getprop ro.system.build.fingerprint)"
           base64 /data/local/tmp/settings-about.png 2>/dev/null | sed 's/^/WINCAP:/'
-          sleep 30
-          input tap 430 450 2>/dev/null
-          input swipe 640 600 640 200 400 2>/dev/null
+          sleep 20
+          input swipe 640 650 640 150 800 2>/dev/null
+          sleep 2
+          input swipe 640 650 640 150 800 2>/dev/null
+          sleep 2
+          input swipe 640 650 640 150 800 2>/dev/null
           sleep 3
           screencap -p /data/local/tmp/frame-late.png 2>&1
           echo "WIN-FRAME-BEGIN name=late size=$(stat -c %s /data/local/tmp/frame-late.png 2>/dev/null) sha256=$(sha256sum /data/local/tmp/frame-late.png 2>/dev/null | cut -d' ' -f1)"
@@ -485,20 +496,26 @@ jobs:
           settings put secure user_setup_complete 1
           settings put global hide_error_dialogs 1
           echo "WIN-CONTROL after-put device_provisioned=$(settings get global device_provisioned) user_setup_complete=$(settings get global user_setup_complete)"
+          wm density 110 2>/dev/null
+          echo "WIN-CONTROL wm size=$(wm size 2>/dev/null) density=$(wm density 2>/dev/null)"
+          sleep 5
           am start -a android.settings.DEVICE_INFO_SETTINGS 2>&1 | head -5
           frame t0
           sleep 15
           frame t15
-          input tap 430 450 2>/dev/null
-          sleep 3
-          input swipe 640 600 640 200 400 2>/dev/null
+          input swipe 640 650 640 150 800 2>/dev/null
           sleep 2
-          input swipe 640 600 640 200 400 2>/dev/null
-          sleep 5
+          input swipe 640 650 640 150 800 2>/dev/null
+          sleep 2
+          input swipe 640 650 640 150 800 2>/dev/null
+          sleep 3
           frame t30
-          sleep 20
-          input tap 430 450 2>/dev/null
-          input swipe 640 600 640 200 400 2>/dev/null
+          sleep 15
+          input swipe 640 650 640 150 800 2>/dev/null
+          sleep 2
+          input swipe 640 650 640 150 800 2>/dev/null
+          sleep 2
+          input swipe 640 650 640 150 800 2>/dev/null
           sleep 3
           frame t60
           echo "WIN-CONTROL focus-after:"; dumpsys window 2>/dev/null | grep -iE "mCurrentFocus|mFocusedApp" | head -4
