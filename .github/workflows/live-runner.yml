@@ -1,0 +1,66 @@
+name: live-runner
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  live:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 350
+    steps:
+      - name: Tools
+        run: |
+          uname -a; nproc; free -g; df -h /
+          ls -la /dev/kvm || echo NO_KVM
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq qemu-system-arm qemu-efi-aarch64 qemu-utils android-tools-adb android-tools-fastboot e2fsprogs f2fs-tools curl jq > /tmp/apt.log 2>&1; tail -2 /tmp/apt.log
+          curl -sL -o /tmp/cloudflared https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-arm64
+          chmod +x /tmp/cloudflared; /tmp/cloudflared --version
+      - name: Control server + tunnel
+        env:
+          LIVE_TOKEN: ${{ secrets.LIVE_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat > /tmp/control.py <<'PY'
+          import hmac, json, os, subprocess
+          from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+          TOKEN = os.environ["LIVE_TOKEN"]
+          class H(BaseHTTPRequestHandler):
+              def log_message(self, *a): pass
+              def do_GET(self):
+                  if self.path == "/health":
+                      self.send_response(200); self.end_headers(); self.wfile.write(b"ok")
+                  else:
+                      self.send_response(404); self.end_headers()
+              def do_POST(self):
+                  if not hmac.compare_digest(self.headers.get("X-Token", ""), TOKEN):
+                      self.send_response(403); self.end_headers(); return
+                  body = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or b"{}")
+                  cmd = body.get("cmd", "")
+                  timeout = min(int(body.get("timeout", 120)), 900)
+                  try:
+                      r = subprocess.run(["bash", "-lc", cmd], capture_output=True, text=True, timeout=timeout)
+                      out = {"rc": r.returncode, "stdout": r.stdout[-20000:], "stderr": r.stderr[-5000:]}
+                  except subprocess.TimeoutExpired as e:
+                      out = {"rc": "timeout", "stdout": (e.stdout or b"").decode(errors="replace")[-20000:] if isinstance(e.stdout, bytes) else (e.stdout or ""), "stderr": ""}
+                  data = json.dumps(out).encode()
+                  self.send_response(200); self.send_header("Content-Type", "application/json"); self.end_headers(); self.wfile.write(data)
+          ThreadingHTTPServer(("127.0.0.1", 8080), H).serve_forever()
+          PY
+          nohup python3 /tmp/control.py > /tmp/control.log 2>&1 &
+          sleep 2; curl -s http://127.0.0.1:8080/health; echo
+          nohup /tmp/cloudflared tunnel --url http://127.0.0.1:8080 --no-autoupdate > /tmp/tunnel.log 2>&1 &
+          for i in $(seq 1 30); do
+            URL=$(grep -oE 'https://[a-z0-9-]+\.trycloudflare\.com' /tmp/tunnel.log | head -1)
+            [ -n "$URL" ] && break; sleep 2
+          done
+          echo "TUNNEL $URL"
+          curl -s "$URL/health"; echo
+          BODY="LIVE-RUNNER run ${{ github.run_id }} tunnel $URL arch $(uname -m) cores $(nproc)"
+          curl -s -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/${{ github.repository }}/issues/1/comments \
+            -d "$(jq -n --arg b "$BODY" '{body:$b}')" | head -c 200; echo
+      - name: Keep alive
+        run: |
+          for i in $(seq 1 330); do sleep 60; echo "alive $i $(date -u +%H:%M:%S)"; done
