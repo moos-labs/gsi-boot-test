@@ -303,7 +303,7 @@ jobs:
           # Guard adb prop reads: under set -euo pipefail an offline adb in a
           # command substitution kills run-pass.sh silently (run 50506840212).
           sed -i -E 's/^([[:space:]]*)(VM_RELEASE|VM_SDK|VM_LINEAGE)=\$\((.*)\)$/\1\2=$(\3 || true)/' harness/scripts/run-pass.sh
-          grep -nE '(VM_RELEASE|VM_SDK|VM_LINEAGE)=' harness/scripts/run-pass.sh
+          grep -nE '(VM_RELEASE|VM_SDK|VM_LINEAGE)=' harness/scripts/run-pass.sh || true
           # v9: fail-fast must not kill the pass on shutdown noise, and a
           # restarted watcher must not rescan old serial lines.
           sed -i 's/^seen=0$/seen=$(wc -l < "$LOG" 2>\/dev\/null || echo 0)/' harness/scripts/fail-fast.sh
