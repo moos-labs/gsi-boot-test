@@ -1,5 +1,10 @@
 name: gsi-boot-test
 
+# v31 (2026-12-20): all 4 v30 lanes failed in Fetch-the-harness
+# step, no evidence branch, cause invisible via API. Fetch step
+# now traces (set -x) to /tmp/fetch-diag.txt, evidence md carries
+# its tail + harness HEAD; push-list insertion generic regex;
+# evidence decode guarded on serial.log. Boot config untouched.
 # v30 (2026-12-20): v29 win-capture 50568569982 clean
 # About, no ANR, but frame unscrolled (ROM below fold),
 # late back on Settings list. ANR Wait tap now hits
@@ -209,9 +214,13 @@ jobs:
           EXTRA_VENDOR_PROPS: ${{ inputs.extra_vendor_props || '' }}
           EVIDENCE_TRIGGER: ${{ inputs.evidence_trigger || 'none' }}
         run: |
+          exec 2> >(tee -a /tmp/fetch-diag.txt >&2)
+          set -x
+          trap 'rc=$?; echo "FETCH-EXIT rc=$rc" >> /tmp/fetch-diag.txt; sleep 2; exit $rc' EXIT
           echo "variant=$VARIANT extra_vendor_props=$EXTRA_VENDOR_PROPS evidence_trigger=$EVIDENCE_TRIGGER"
           echo "- variant: $VARIANT" >> "$GITHUB_STEP_SUMMARY"
           git clone --depth 1 "$HARNESS_REPO" harness
+          echo "harness_head=$(git -C harness rev-parse HEAD)" >> /tmp/fetch-diag.txt
           git -C harness rev-parse HEAD
           echo "harness commit: $(git -C harness rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
           # Cross-check the pins this workflow carries against the harness's own.
@@ -461,8 +470,8 @@ jobs:
           echo "WIN-FRAME-END name=late"
           echo "WIN-CAPTURE-END"
           WCEOF
-            sed -i 's/for f in zz-harness-serial.rc harness-evidence.sh harness-dump.sh harness-console.sh apexd-watch.sh harness-phonehome.sh; do/for f in zz-harness-serial.rc harness-evidence.sh harness-dump.sh harness-console.sh apexd-watch.sh harness-phonehome.sh win-capture.sh; do/' harness/scripts/run-pass.sh
-            grep -q 'harness-phonehome.sh win-capture.sh; do' harness/scripts/run-pass.sh || { echo "v27 FATAL win-capture.sh not in vendor push list"; exit 1; }
+            python3 -c "import pathlib,re; p=pathlib.Path('harness/scripts/run-pass.sh'); s=p.read_text(); s2,n=re.subn(r'(for f in [^;\n]*zz-harness-serial\.rc[^;\n]*); do', r'\1 win-capture.sh; do', s, count=1); assert n==1 and 'win-capture.sh; do' in s2, 'push list not found'; p.write_text(s2)"
+            grep -q 'win-capture.sh; do' harness/scripts/run-pass.sh || { echo "v31 FATAL win-capture.sh not in vendor push list"; grep -n 'for f in' harness/scripts/run-pass.sh; exit 1; }
             sed -i 's|chmod 0755 /vendor/etc/harness-evidence.sh|chmod 0755 /vendor/etc/win-capture.sh /vendor/etc/harness-evidence.sh|' harness/scripts/run-pass.sh
             grep -n "win-capture" harness/scripts/run-pass.sh "$rc" | head
           fi
@@ -525,8 +534,8 @@ jobs:
           echo "WIN-CAPTURE-END"
           echo "WIN-CONTROL-END"
           WGEOF
-            sed -i 's/for f in zz-harness-serial.rc harness-evidence.sh harness-dump.sh harness-console.sh apexd-watch.sh harness-phonehome.sh; do/for f in zz-harness-serial.rc harness-evidence.sh harness-dump.sh harness-console.sh apexd-watch.sh harness-phonehome.sh win-control.sh; do/' harness/scripts/run-pass.sh
-            grep -q 'harness-phonehome.sh win-control.sh; do' harness/scripts/run-pass.sh || { echo "v27 FATAL win-control.sh not in vendor push list"; exit 1; }
+            python3 -c "import pathlib,re; p=pathlib.Path('harness/scripts/run-pass.sh'); s=p.read_text(); s2,n=re.subn(r'(for f in [^;\n]*zz-harness-serial\.rc[^;\n]*); do', r'\1 win-control.sh; do', s, count=1); assert n==1 and 'win-control.sh; do' in s2, 'push list not found'; p.write_text(s2)"
+            grep -q 'win-control.sh; do' harness/scripts/run-pass.sh || { echo "v31 FATAL win-control.sh not in vendor push list"; grep -n 'for f in' harness/scripts/run-pass.sh; exit 1; }
             sed -i 's|chmod 0755 /vendor/etc/harness-evidence.sh|chmod 0755 /vendor/etc/win-control.sh /vendor/etc/harness-evidence.sh|' harness/scripts/run-pass.sh
             grep -n "win-control" harness/scripts/run-pass.sh "$rc" | head
           fi
@@ -742,6 +751,7 @@ jobs:
             echo; echo "## ODSIGN-PROBE / HARNESS-EVIDENCE blocks (audit stripped)"
             grep -aA 120 "ODSIGN-PROBE-BEGIN\\|HARNESS-EVIDENCE-BEGIN" "$OUT/serial.log" 2>/dev/null | grep -av "avc:  denied" | head -250 || echo "no probe/evidence block in serial.log"
             if [ -f "$OUT/serial-evidence.txt" ]; then echo; echo "## serial-evidence.txt (audit stripped, head 250)"; grep -av "avc:  denied" "$OUT/serial-evidence.txt" | head -250; fi
+            echo; echo "## fetch-diag tail"; tail -80 /tmp/fetch-diag.txt 2>/dev/null || echo "no fetch-diag"
             echo; echo "## pass.log tail"
             tail -100 /mnt/romtest/pass.log 2>/dev/null || echo "no pass.log"
           } > "evidence/run-${{ github.run_id }}.md"
@@ -749,7 +759,7 @@ jobs:
           git clone --depth 1 "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" /tmp/evidence-repo
           mkdir -p /tmp/evidence-repo/evidence
           cp "evidence/run-${{ github.run_id }}.md" /tmp/evidence-repo/evidence/
-          if [ ! -s "$OUT/settings-about.png" ]; then
+          if [ ! -s "$OUT/settings-about.png" ] && [ -f "$OUT/serial.log" ]; then
             python3 - "$OUT/serial.log" "$OUT/settings-about.png" <<'PYEOF9'
           import base64, hashlib, re, sys
           data = open(sys.argv[1], 'rb').read().decode('utf-8', 'replace')
