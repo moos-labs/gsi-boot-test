@@ -1,5 +1,9 @@
 name: gsi-boot-test
 
+# v38 (2026-12-20): keyguard re-locked over Settings (50583053327
+# scroll1/final = lock screen). Stay-on + locksettings disabled +
+# ensure_unlocked before every screencap/tap/swipe, relaunch About
+# after unlock, focus verified in dumpsys before frame.
 # v37 (2026-12-20): About nav v2 — uiautomator dump failed every
 # v36 stage (blind DPAD, Settings still loading, 900s truncation).
 # Setup-wizard disabled, wait-for-focus loop, direct About launch,
@@ -666,7 +670,40 @@ jobs:
             awk '{a[NR]=$0} END{for(i=NR;i>0;i--)print a[i]}' /data/local/tmp/d.chunks > /data/local/tmp/d.rev
             for f in /data/local/tmp/d.chunks /data/local/tmp/d.rev; do i=0; while IFS= read -r line; do echo "$line"; i=$((i+1)); if [ $((i % 25)) -eq 0 ]; then sleep 1; fi; done < "$f"; sleep 2; done
           }
+          launch_about() {
+            am start -n com.android.settings/.Settings\$MyDeviceInfoActivity 2>&1 | head -3
+            am start -a android.settings.DEVICE_INFO_SETTINGS 2>&1 | head -3
+          }
+          cur_focus() { dumpsys window windows 2>/dev/null | grep -m1 mCurrentFocus; }
+          keyguard_up() {
+            case "$(cur_focus)" in *keyguard*|*Keyguard*|*NotificationShade*|*StatusBar*) return 0;; esac
+            dumpsys trust 2>/dev/null | grep -qi 'deviceLocked=1' && return 0
+            return 1
+          }
+          unlock_full() {
+            echo "WIN-LIVE unlock_full stage=$1 focus=$(cur_focus)"
+            settings put global stay_on_while_plugged_in 3 2>/dev/null
+            svc power stayon true 2>/dev/null
+            wm dismiss-keyguard 2>/dev/null
+            input keyevent 82 2>/dev/null
+            input swipe 400 460 400 80 300 2>/dev/null
+            sleep 3
+            wm dismiss-keyguard 2>/dev/null
+            input keyevent 82 2>/dev/null
+          }
+          ensure_unlocked() {
+            if keyguard_up; then
+              unlock_full "$1"
+              launch_about
+              sleep 10
+              if keyguard_up; then unlock_full "$1-retry"; launch_about; sleep 10; fi
+            else
+              wm dismiss-keyguard 2>/dev/null
+            fi
+            echo "WIN-LIVE ensure_unlocked stage=$1 focus=$(cur_focus)"
+          }
           frame() {
+            ensure_unlocked "frame-$1"
             screencap -p /data/local/tmp/frame-$1.png 2>&1
             echo "WIN-FRAME-BEGIN name=$1 size=$(stat -c %s /data/local/tmp/frame-$1.png 2>/dev/null) sha256=$(sha256sum /data/local/tmp/frame-$1.png 2>/dev/null | cut -d' ' -f1)"
             dump2 "$1" /data/local/tmp/frame-$1.png
@@ -706,15 +743,16 @@ jobs:
           settings put global hide_error_dialogs 1
           pm disable org.lineageos.setupwizard 2>&1 | head -2
           pm disable com.google.android.setupwizard 2>&1 | head -2
+          settings put global stay_on_while_plugged_in 3 2>/dev/null
+          settings put system screen_off_timeout 2147483647 2>/dev/null
+          settings put secure lock_screen_lock_after_timeout 2147483647 2>/dev/null
+          svc power stayon true 2>/dev/null
+          echo "WIN-LIVE locksettings set-disabled: $(locksettings set-disabled true 2>&1)"
+          locksettings get-disabled 2>&1 | head -2
           sleep 10
-          wm dismiss-keyguard 2>/dev/null
-          input keyevent 82 2>/dev/null
+          unlock_full early
           wm density 90 2>/dev/null
           echo "WIN-LIVE wm size=$(wm size 2>/dev/null) density=$(wm density 2>/dev/null)"
-          launch_about() {
-            am start -n com.android.settings/.Settings\$MyDeviceInfoActivity 2>&1 | head -3
-            am start -a android.settings.DEVICE_INFO_SETTINGS 2>&1 | head -3
-          }
           launch_about
           i=1
           while [ $i -le 16 ]; do
@@ -723,13 +761,20 @@ jobs:
             top=$(dumpsys activity activities 2>/dev/null | grep -m1 -E 'topResumedActivity|mResumedActivity')
             echo "WIN-LIVE wait=$i focus=$focus top=$top"
             case "$focus$top" in *com.android.settings*) echo "WIN-LIVE settings-focused wait=$i"; break;; esac
+            if keyguard_up; then unlock_full "wait$i"; launch_about; fi
             if [ $((i % 4)) -eq 0 ]; then frame wait$i; launch_about; fi
             i=$((i+1))
           done
           sleep 20
           frame ui0
+          ensure_unlocked pre-tap
           dumpui open || echo "WIN-UI dump still failing, scroll series anyway"
-          taptext "About device" || taptext "About phone" || echo "WIN-UI no-about-row (direct About or dump fail)"
+          if ! taptext "About device" && ! taptext "About phone"; then
+            echo "WIN-UI tap retry after unlock focus=$(cur_focus)"
+            unlock_full tap-retry; launch_about; sleep 15; ensure_unlocked tap-retry2
+            dumpui open2 || true
+            taptext "About device" || taptext "About phone" || echo "WIN-UI no-about-row (direct About or dump fail)"
+          fi
           sleep 15
           frame ui1
           i=1
@@ -739,6 +784,7 @@ jobs:
               frame version
               break
             fi
+            ensure_unlocked "scroll$i"
             input swipe 400 420 400 60 900 2>/dev/null
             sleep 6
             frame scroll$i
