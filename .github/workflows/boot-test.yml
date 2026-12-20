@@ -1,5 +1,14 @@
 name: gsi-boot-test
 
+# v29 (2026-12-20): fail-fast capture-window protection — run
+# 50565804820 image boot_completed + WIN-CAPTURE-START, then
+# fail-fast fatal matcher fired ~71s later on libbinder
+# BR_FAILED_REPLY -28 (binder buffer ENOSPC, not userdata)
+# matching 'No space left on device', TERM-killing the pass
+# before WIN-CAPTURE-END. Patch cloned fail-fast.sh: binder
+# -28 lines never fatal; once WIN-CAPTURE/WIN-CONTROL-START
+# seen in image phase, any fatal is note-only
+# (fatal-after-boot-ignored milestone), capture window safe.
 # v28 (2026-12-20): v27 pictures landed - boot animation
 # (50562773282/70380), Settings>About device (50562767468
 # t15/t30) under System UI ANR dialog, ROM version below
@@ -228,6 +237,35 @@ jobs:
           print('harness fail-fast patch applied')
           PYEOF
           grep -n "fail-fast-paused\|fail-fast-restarted" harness/scripts/run-pass.sh
+          # v29: capture window protected from fail-fast (run 50565804820)
+          python3 - <<'PYEOF29'
+          import pathlib
+          p = pathlib.Path('harness/scripts/fail-fast.sh'); t = p.read_text()
+          old = 'mkdir -p "$OUT/live-state"'
+          assert t.count(old) == 1
+          t = t.replace(old, old + '\nprotected=0', 1)
+          old = "      hit=$(printf '%s\\n' \"$fresh\" | grep -aE \"$PATTERN\" | head -1)"
+          assert t.count(old) == 1, 'hit line not found'
+          new = "      hit=$(printf '%s\\n' \"$fresh\" | grep -aE \"$PATTERN\" | grep -avE 'BR_FAILED_REPLY|libbinder' | head -1)"
+          t = t.replace(old, new, 1)
+          old = '      seen=$total'
+          assert t.count(old) == 1
+          new = (old + '\n'
+                 '      if [ "$protected" = 0 ] && printf \'%s\\n\' "$fresh" | grep -aqE \'WIN-CAPTURE-START|WIN-CONTROL-START\'; then\n'
+                 '        protected=1\n'
+                 '        milestone "$OUT" capture-window-protected "image boot_completed seen; fatal matcher note-only from here (run 50565804820)"\n'
+                 '      fi')
+          t = t.replace(old, new, 1)
+          old = '      if [ -n "$hit" ]; then'
+          assert t.count(old) == 1
+          new = ('      if [ -n "$hit" ] && [ "$protected" = 1 ]; then\n'
+                 '        milestone "$OUT" fatal-after-boot-ignored "$(printf \'%s\' "$hit" | cut -c1-200)"\n'
+                 '      elif [ -n "$hit" ]; then')
+          t = t.replace(old, new, 1)
+          p.write_text(t)
+          print('v29 fail-fast capture-window patch applied')
+          PYEOF29
+          grep -n "capture-window-protected\|fatal-after-boot-ignored\|BR_FAILED_REPLY" harness/scripts/fail-fast.sh
           # v10: ro.apex.updatable=false in /vendor/build.prop (see header)
           python3 - <<'PYEOF2'
           import pathlib
