@@ -1,5 +1,9 @@
 name: gsi-boot-test
 
+# v33 (2026-12-20): stability 50572670119 truncated at t=0:
+# host wait logged 300s not 2400s, runtime $VARIANT inside
+# run-pass.sh is not stability-in-guest. Bake WAIT_N + break
+# marker as literals at patch time. GSI sha gate untouched.
 # v31 (2026-12-20): all 4 v30 lanes failed in Fetch-the-harness
 # step, no evidence branch, cause invisible via API. Fetch step
 # now traces (set -x) to /tmp/fetch-diag.txt, evidence md carries
@@ -611,14 +615,16 @@ jobs:
           # before adb prop checks/teardown (50556653700 teardown race).
           if [ "$VARIANT" = "win-capture-in-guest" ] || [ "$VARIANT" = "win-control-in-guest" ] || [ "$VARIANT" = "stability-in-guest" ]; then
             python3 - <<'PYEOF25'
-          import pathlib
+          import os, pathlib
           p = pathlib.Path('harness/scripts/run-pass.sh'); t = p.read_text()
+          WAIT_N = 480 if os.environ.get('VARIANT') == 'stability-in-guest' else 60
+          MARK = 'WIN-STABILITY-END' if WAIT_N == 480 else 'WIN-CAPTURE-END'
           old = 'kill "$LOGCAT_IMAGE_PID" 2>/dev/null || true\n\nadb_ shell getprop'
           assert t.count(old) == 1, t.count(old)
           wait = ('kill "$LOGCAT_IMAGE_PID" 2>/dev/null || true\n'
-                  'WAIT_N=60; [ "$VARIANT" = "stability-in-guest" ] && WAIT_N=480\n'
-                  'log "v25/v32 waiting up to $((WAIT_N*5))s for WIN-CAPTURE-END in serial"\n'
-                  'for i in $(seq 1 $WAIT_N); do grep -aq "WIN-STABILITY-END" "$OUT/serial.log" 2>/dev/null && break; [ "$VARIANT" != "stability-in-guest" ] && grep -aq "WIN-CAPTURE-END" "$OUT/serial.log" 2>/dev/null && break; sleep 5; done\n'
+                  f'WAIT_N={WAIT_N}\n'
+                  f'log "v25/v33 waiting up to $((WAIT_N*5))s for {MARK} in serial"\n'
+                  f'for i in $(seq 1 $WAIT_N); do grep -aq "{MARK}" "$OUT/serial.log" 2>/dev/null && break; sleep 5; done\n'
                   'grep -aq "WIN-CAPTURE-END" "$OUT/serial.log" 2>/dev/null && milestone "$OUT" win-capture-dump-seen "serial WIN-CAPTURE-END present" || milestone "$OUT" win-capture-dump-timeout "no WIN-CAPTURE-END within wait"\n'
                   '\nadb_ shell getprop')
           t = t.replace(old, wait, 1)
