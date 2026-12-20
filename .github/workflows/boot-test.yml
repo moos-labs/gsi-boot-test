@@ -1,5 +1,10 @@
 name: gsi-boot-test
 
+# v26 (2026-12-20): fold fix — guest has no fold applet
+# (win-control.sh[34]: fold: inaccessible or not found; runs
+# 50557316522/50556648835 WIN-CAPTURE-BEGIN..END, zero WINCAP
+# payload, picture lost). Drop tr|fold; base64 wraps itself,
+# sed prefixes WINCAP: chunks, decoder joins any length.
 # v25 (2026-12-20): capture teardown fix — run 50556653700 image
 # boot_completed + WIN-CAPTURE-START, host tore VM down before WINCAP
 # (adb prop check dies offline -> cleanup). Host now waits <=300s for
@@ -366,7 +371,7 @@ jobs:
           echo "WIN-CAPTURE-START boot_completed=$(getprop sys.boot_completed) fingerprint=$(getprop ro.system.build.fingerprint)"
           screencap -p /data/local/tmp/frame-pre.png 2>&1
           echo "WIN-FRAME-BEGIN name=pre size=$(stat -c %s /data/local/tmp/frame-pre.png 2>/dev/null) sha256=$(sha256sum /data/local/tmp/frame-pre.png 2>/dev/null | cut -d' ' -f1)"
-          base64 /data/local/tmp/frame-pre.png 2>/dev/null | tr -d '\n' | fold -w 1000 | sed 's/^/WINCAP-pre:/'
+          base64 /data/local/tmp/frame-pre.png 2>/dev/null | sed 's/^/WINCAP-pre:/'
           echo "WIN-FRAME-END name=pre"
           sleep 10
           wm dismiss-keyguard 2>/dev/null
@@ -376,7 +381,7 @@ jobs:
           screencap -p /data/local/tmp/settings-about.png 2>&1
           ls -l /data/local/tmp/settings-about.png
           echo "WIN-CAPTURE-BEGIN size=$(stat -c %s /data/local/tmp/settings-about.png 2>/dev/null) sha256=$(sha256sum /data/local/tmp/settings-about.png 2>/dev/null | cut -d' ' -f1) lineage=$(getprop ro.lineage.version) release=$(getprop ro.build.version.release) fingerprint=$(getprop ro.system.build.fingerprint)"
-          base64 /data/local/tmp/settings-about.png 2>/dev/null | tr -d '\n' | fold -w 1000 | sed 's/^/WINCAP:/'
+          base64 /data/local/tmp/settings-about.png 2>/dev/null | sed 's/^/WINCAP:/'
           echo "WIN-CAPTURE-END"
           WCEOF
             sed -i 's/for f in zz-harness-serial.rc harness-evidence.sh harness-dump.sh harness-console.sh apexd-watch.sh; do/for f in zz-harness-serial.rc harness-evidence.sh harness-dump.sh harness-console.sh apexd-watch.sh win-capture.sh; do/' harness/scripts/run-pass.sh
@@ -395,7 +400,7 @@ jobs:
           frame() {
             screencap -p /data/local/tmp/frame-$1.png 2>&1
             echo "WIN-FRAME-BEGIN name=$1 size=$(stat -c %s /data/local/tmp/frame-$1.png 2>/dev/null) sha256=$(sha256sum /data/local/tmp/frame-$1.png 2>/dev/null | cut -d' ' -f1)"
-            base64 /data/local/tmp/frame-$1.png 2>/dev/null | tr -d '\n' | fold -w 1000 | sed "s/^/WINCAP-$1:/"
+            base64 /data/local/tmp/frame-$1.png 2>/dev/null | sed "s/^/WINCAP-$1:/"
             echo "WIN-FRAME-END name=$1"
           }
           echo "WIN-CONTROL-START boot_completed=$(getprop sys.boot_completed)"
@@ -421,7 +426,7 @@ jobs:
           echo "WIN-CONTROL focus-after:"; dumpsys window 2>/dev/null | grep -iE "mCurrentFocus|mFocusedApp" | head -4
           cp /data/local/tmp/frame-t30.png /data/local/tmp/settings-about.png 2>/dev/null
           echo "WIN-CAPTURE-BEGIN size=$(stat -c %s /data/local/tmp/settings-about.png 2>/dev/null) sha256=$(sha256sum /data/local/tmp/settings-about.png 2>/dev/null | cut -d' ' -f1) lineage=$(getprop ro.lineage.version) release=$(getprop ro.build.version.release) fingerprint=$(getprop ro.system.build.fingerprint)"
-          base64 /data/local/tmp/settings-about.png 2>/dev/null | tr -d '\n' | fold -w 1000 | sed 's/^/WINCAP:/'
+          base64 /data/local/tmp/settings-about.png 2>/dev/null | sed 's/^/WINCAP:/'
           echo "WIN-CAPTURE-END"
           echo "WIN-CONTROL-END"
           WGEOF
