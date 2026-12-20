@@ -1,5 +1,11 @@
 name: gsi-boot-test
 
+# v24 (2026-12-20): win-control-in-guest — vendor root service on
+# boot_completed dumps control proof (id/props/provisioning/focus/services)
+# to serial, marks setup complete, opens Settings>About, screencaps
+# frames pre/t0/t15/t30 base64 to serial; evidence decodes ALL frames.
+# No interactive channel (adb offline image phase); scripted absolute
+# control only. Winning config + GSI sha256 gate unchanged.
 # v23 (2026-12-20): win-capture ALWAYS captures on boot_completed (base+image);
 # v22 arm-marker did not persist base->image (run 50554078690 image boot_completed
 # guest t646, WIN-CAPTURE-ARMED skipping, no png) — evidence decodes LAST dump.
@@ -75,7 +81,7 @@ on:
         description: "Lane name (evidence tag)"
         type: choice
         default: baseline
-        options: [baseline, odsign-disable, enforcing-off, postfs-diagnostic, long-budget, odsign-probe, odsign-override, odsign-wrapper, odsign-ldpath, odsign-stop, ldpath-all, ldpath-core, ldpath-min, ldpath-sr, ldpath-si, ldpath-minvf, odsign-setenv, odsign-setenv-wide, win-capture-in-guest]
+        options: [baseline, odsign-disable, enforcing-off, postfs-diagnostic, long-budget, odsign-probe, odsign-override, odsign-wrapper, odsign-ldpath, odsign-stop, ldpath-all, ldpath-core, ldpath-min, ldpath-sr, ldpath-si, ldpath-minvf, odsign-setenv, odsign-setenv-wide, win-capture-in-guest, win-control-in-guest]
       selinux_mode:
         description: "SELINUX_MODE for boot pass"
         type: choice
@@ -368,6 +374,52 @@ jobs:
             sed -i 's|chmod 0755 /vendor/etc/harness-evidence.sh|chmod 0755 /vendor/etc/win-capture.sh /vendor/etc/harness-evidence.sh|' harness/scripts/run-pass.sh
             grep -n "win-capture" harness/scripts/run-pass.sh "$rc" | head
           fi
+          # v24: in-guest absolute control + multi-frame capture.
+          if [ "$VARIANT" = "win-control-in-guest" ]; then
+            rc=harness/scripts/harness-vendor/zz-harness-serial.rc
+            printf '%s\n' '' 'on init' '    export LD_LIBRARY_PATH /apex/com.android.os.statsd/lib64' '' 'service win-control /system/bin/sh /vendor/etc/win-control.sh' '    class late_start' '    user root' '    group root system' '    oneshot' '    disabled' '' 'on property:sys.boot_completed=1' '    start win-control' >> "$rc"
+            cat > harness/scripts/harness-vendor/win-control.sh <<'WGEOF'
+          #!/system/bin/sh
+          # v24 in-guest control: proof dump + setup-complete + Settings
+          # About + frames pre/t0/t15/t30, base64 to serial. Every boot.
+          exec > /dev/ttyAMA0 2>&1
+          frame() {
+            screencap -p /data/local/tmp/frame-$1.png 2>&1
+            echo "WIN-FRAME-BEGIN name=$1 size=$(stat -c %s /data/local/tmp/frame-$1.png 2>/dev/null) sha256=$(sha256sum /data/local/tmp/frame-$1.png 2>/dev/null | cut -d' ' -f1)"
+            base64 /data/local/tmp/frame-$1.png 2>/dev/null | tr -d '\n' | fold -w 1000 | sed "s/^/WINCAP-$1:/"
+            echo "WIN-FRAME-END name=$1"
+          }
+          echo "WIN-CONTROL-START boot_completed=$(getprop sys.boot_completed)"
+          echo "WIN-CONTROL id=$(id)"
+          echo "WIN-CONTROL fingerprint=$(getprop ro.system.build.fingerprint) lineage=$(getprop ro.lineage.version) release=$(getprop ro.build.version.release) sdk=$(getprop ro.build.version.sdk)"
+          echo "WIN-CONTROL device_provisioned=$(settings get global device_provisioned) user_setup_complete=$(settings get global user_setup_complete) secure_setup=$(settings get secure user_setup_complete)"
+          echo "WIN-CONTROL focus:"; dumpsys window 2>/dev/null | grep -iE "mCurrentFocus|mFocusedApp" | head -4
+          echo "WIN-CONTROL services=$(service list 2>/dev/null | wc -l)"
+          sleep 10
+          wm dismiss-keyguard 2>/dev/null
+          input keyevent 82 2>/dev/null
+          frame pre
+          settings put global device_provisioned 1
+          settings put global user_setup_complete 1
+          settings put secure user_setup_complete 1
+          echo "WIN-CONTROL after-put device_provisioned=$(settings get global device_provisioned) user_setup_complete=$(settings get global user_setup_complete)"
+          am start -a android.settings.DEVICE_INFO_SETTINGS 2>&1 | head -5
+          frame t0
+          sleep 15
+          frame t15
+          sleep 15
+          frame t30
+          echo "WIN-CONTROL focus-after:"; dumpsys window 2>/dev/null | grep -iE "mCurrentFocus|mFocusedApp" | head -4
+          cp /data/local/tmp/frame-t30.png /data/local/tmp/settings-about.png 2>/dev/null
+          echo "WIN-CAPTURE-BEGIN size=$(stat -c %s /data/local/tmp/settings-about.png 2>/dev/null) sha256=$(sha256sum /data/local/tmp/settings-about.png 2>/dev/null | cut -d' ' -f1) lineage=$(getprop ro.lineage.version) release=$(getprop ro.build.version.release) fingerprint=$(getprop ro.system.build.fingerprint)"
+          base64 /data/local/tmp/settings-about.png 2>/dev/null | tr -d '\n' | fold -w 1000 | sed 's/^/WINCAP:/'
+          echo "WIN-CAPTURE-END"
+          echo "WIN-CONTROL-END"
+          WGEOF
+            sed -i 's/for f in zz-harness-serial.rc harness-evidence.sh harness-dump.sh harness-console.sh apexd-watch.sh; do/for f in zz-harness-serial.rc harness-evidence.sh harness-dump.sh harness-console.sh apexd-watch.sh win-control.sh; do/' harness/scripts/run-pass.sh
+            sed -i 's|chmod 0755 /vendor/etc/harness-evidence.sh|chmod 0755 /vendor/etc/win-control.sh /vendor/etc/harness-evidence.sh|' harness/scripts/run-pass.sh
+            grep -n "win-control" harness/scripts/run-pass.sh "$rc" | head
+          fi
           bash -n harness/scripts/run-pass.sh harness/scripts/fail-fast.sh
 
       - name: Download the GSI and verify both checksums
@@ -572,6 +624,19 @@ jobs:
             python3 - "$OUT/serial.log" "$OUT/settings-about.png" <<'PYEOF9'
           import base64, hashlib, re, sys
           data = open(sys.argv[1], 'rb').read().decode('utf-8', 'replace')
+          import os
+          frames = re.findall(r'WIN-FRAME-BEGIN name=(\w+) size=(\d+) sha256=([0-9a-f]+).*?\n(.*?)WIN-FRAME-END', data, re.S)
+          print(f'win frames in serial: {len(frames)}')
+          for name, size, sha, body in frames:
+              chunks = re.findall(r'WINCAP-' + name + r':([A-Za-z0-9+/=]+)', body)
+              try:
+                  png = base64.b64decode(''.join(chunks), validate=True)
+              except Exception as e:
+                  print('frame decode failed', name, e); continue
+              ok = png[:8] == b'\x89PNG\r\n\x1a\n' and len(png) == int(size) and hashlib.sha256(png).hexdigest() == sha
+              print(f'frame {name} size={len(png)} ok={ok}')
+              if ok:
+                  open(os.path.join(os.path.dirname(sys.argv[2]), f'frame-{name}.png'), 'wb').write(png)
           dumps = re.findall(r'WIN-CAPTURE-BEGIN size=(\d+) sha256=([0-9a-f]+).*?\n(.*?)WIN-CAPTURE-END', data, re.S)
           print(f'win-capture dumps in serial: {len(dumps)}')
           for size, sha, body in reversed(dumps):
@@ -588,11 +653,12 @@ jobs:
           fi
           ls -l "$OUT/settings-about.png" 2>/dev/null || echo "no settings-about.png (win evidence absent)"
           cp "$OUT/settings-about.png" /tmp/evidence-repo/evidence/ 2>/dev/null || echo "no settings-about.png to commit"
+          cp "$OUT"/frame-*.png /tmp/evidence-repo/evidence/ 2>/dev/null || echo "no frame pngs to commit"
           cp "$OUT/win-props.txt" /tmp/evidence-repo/evidence/ 2>/dev/null || true
           cd /tmp/evidence-repo
           git config user.name "moos-sherbo"
           git config user.email "moos@sherbeeny.com"
-          git add "evidence/run-${{ github.run_id }}.md" evidence/settings-about.png evidence/win-props.txt 2>/dev/null || git add "evidence/run-${{ github.run_id }}.md"
+          git add "evidence/run-${{ github.run_id }}.md" evidence/settings-about.png evidence/frame-*.png evidence/win-props.txt 2>/dev/null || git add "evidence/run-${{ github.run_id }}.md"
           git commit -m "Evidence for run ${{ github.run_id }} ($VARIANT) [skip ci]" || echo "nothing to commit"
           # v14 (Muhammad 2026-12-19): each run's evidence lands on its own
           # log branch logs/run-<run_id>, never main. Branch is unique per
