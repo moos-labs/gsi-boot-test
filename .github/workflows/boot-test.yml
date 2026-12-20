@@ -1,5 +1,8 @@
 name: gsi-boot-test
 
+# v39 (2026-12-20): About top clean, scroll did not advance,
+# version below fold. Fresh dump after tap, 12x full-height
+# swipe, PAGE_DOWN x6, frame every 2, tap version row.
 # v38 (2026-12-20): keyguard re-locked over Settings (50583053327
 # scroll1/final = lock screen). Stay-on + locksettings disabled +
 # ensure_unlocked before every screencap/tap/swipe, relaunch About
@@ -776,19 +779,26 @@ jobs:
             taptext "About device" || taptext "About phone" || echo "WIN-UI no-about-row (direct About or dump fail)"
           fi
           sleep 15
+          dumpui about-top || true
           frame ui1
           i=1
-          while [ $i -le 8 ]; do
+          while [ $i -le 12 ]; do
             if [ -s /data/local/tmp/ui.xml ] && grep -qE 'text="(LineageOS version|Android version)"' /data/local/tmp/ui.xml; then
               echo "WIN-UI version-visible scroll=$i"
+              frame version-row
+              taptext "LineageOS version" || taptext "Android version" || echo "WIN-UI version-row tap-miss"
+              sleep 10
+              dumpui version-page || true
               frame version
               break
             fi
             ensure_unlocked "scroll$i"
-            input swipe 400 420 400 60 900 2>/dev/null
-            sleep 6
-            frame scroll$i
+            input swipe 400 470 400 30 1200 2>/dev/null
+            sleep 4
+            case $i in 3|6|9) input keyevent 93 2>/dev/null; sleep 2; input keyevent 93 2>/dev/null; echo "WIN-UI page-down scroll=$i";; esac
+            sleep 4
             dumpui scroll$i || true
+            if [ $((i % 2)) -eq 0 ]; then frame scroll$i; fi
             i=$((i+1))
           done
           dumpui final
