@@ -183,7 +183,7 @@ on:
         description: "Lane name (evidence tag)"
         type: choice
         default: baseline
-        options: [baseline, odsign-disable, enforcing-off, postfs-diagnostic, long-budget, odsign-probe, odsign-override, odsign-wrapper, odsign-ldpath, odsign-stop, ldpath-all, ldpath-core, ldpath-min, ldpath-sr, ldpath-si, ldpath-minvf, odsign-setenv, odsign-setenv-wide, win-capture-in-guest, win-control-in-guest, stability-in-guest, live-control-in-guest]
+        options: [baseline, odsign-disable, enforcing-off, postfs-diagnostic, long-budget, odsign-probe, odsign-override, odsign-wrapper, odsign-ldpath, odsign-stop, ldpath-all, ldpath-core, ldpath-min, ldpath-sr, ldpath-si, ldpath-minvf, odsign-setenv, odsign-setenv-wide, win-capture-in-guest, win-control-in-guest, stability-in-guest, live-control-in-guest, interactive-live-control]
       selinux_mode:
         description: "SELINUX_MODE for boot pass"
         type: choice
@@ -217,6 +217,10 @@ on:
         type: choice
         default: none
         options: [none, postfs, postfs-odsign-probe]
+      live_issue:
+        description: "Issue number for interactive live-control bridge"
+        type: string
+        default: ""
   push:
     branches: [main]
     paths:
@@ -224,6 +228,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 env:
   FIRMWARE_PIN: "2024.02-2ubuntu0.10"
@@ -875,14 +880,44 @@ jobs:
             sed -i 's|chmod 0755 /vendor/etc/harness-evidence.sh|chmod 0755 /vendor/etc/win-live.sh /vendor/etc/harness-evidence.sh|' harness/scripts/run-pass.sh
             grep -n "win-live" harness/scripts/run-pass.sh "$rc" | head
           fi
+          # v51: interactive live-control guest — minimal, no Settings nav.
+          if [ "$VARIANT" = "interactive-live-control" ]; then
+            rc=harness/scripts/harness-vendor/zz-harness-serial.rc
+            printf '%s\n' '' 'on init' '    export LD_LIBRARY_PATH /apex/com.android.os.statsd/lib64' '' 'service win-live /system/bin/sh /vendor/etc/win-live.sh' '    class late_start' '    user root' '    group root system' '    oneshot' '    disabled' '' 'on property:sys.boot_completed=1' '    start win-live' >> "$rc"
+            cat > harness/scripts/harness-vendor/win-live.sh <<'WLEOF'
+          #!/system/bin/sh
+          exec > /dev/ttyAMA0 2>&1
+          echo "WIN-CONTROL-START boot_completed=$(getprop sys.boot_completed) lineage=$(getprop ro.lineage.version) id=$(id)"
+          if [ -z "$(getprop ro.lineage.version)" ]; then
+            echo "WIN-LIVE-BASE-END"
+            exit 0
+          fi
+          settings put global stay_on_while_plugged_in 3 2>/dev/null
+          settings put system screen_off_timeout 2147483647 2>/dev/null
+          svc power stayon true 2>/dev/null
+          locksettings set-disabled true 2>/dev/null
+          echo "WIN-INTERACTIVE-READY lineage=$(getprop ro.lineage.version) uptime_s=$(cut -d. -f1 /proc/uptime)"
+          i=0
+          while [ $i -lt 70 ]; do
+            sleep 60
+            i=$((i+1))
+            echo "WIN-INTERACTIVE-ALIVE min=$i uptime_s=$(cut -d. -f1 /proc/uptime) boot_completed=$(getprop sys.boot_completed)"
+          done
+          echo "WIN-INTERACTIVE-DONE timeout"
+          WLEOF
+            python3 -c "import pathlib,re; p=pathlib.Path('harness/scripts/run-pass.sh'); s=p.read_text(); s2,n=re.subn(r'(for f in [^;\n]*zz-harness-serial\.rc[^;\n]*); do', r'\1 win-live.sh; do', s, count=1); assert n==1 and 'win-live.sh; do' in s2, 'push list not found'; p.write_text(s2)"
+            grep -q 'win-live.sh; do' harness/scripts/run-pass.sh || { echo "v51 FATAL win-live.sh not in vendor push list"; exit 1; }
+            sed -i 's|chmod 0755 /vendor/etc/harness-evidence.sh|chmod 0755 /vendor/etc/win-live.sh /vendor/etc/harness-evidence.sh|' harness/scripts/run-pass.sh
+            grep -n "win-live" harness/scripts/run-pass.sh "$rc" | head
+          fi
           # v25: after image boot_completed, wait for in-guest capture dump
           # before adb prop checks/teardown (50556653700 teardown race).
-          if [ "$VARIANT" = "win-capture-in-guest" ] || [ "$VARIANT" = "win-control-in-guest" ] || [ "$VARIANT" = "stability-in-guest" ] || [ "$VARIANT" = "live-control-in-guest" ]; then
+          if [ "$VARIANT" = "win-capture-in-guest" ] || [ "$VARIANT" = "win-control-in-guest" ] || [ "$VARIANT" = "stability-in-guest" ] || [ "$VARIANT" = "live-control-in-guest" ] || [ "$VARIANT" = "interactive-live-control" ]; then
             python3 - <<'PYEOF25'
           import os, pathlib
           p = pathlib.Path('harness/scripts/run-pass.sh'); t = p.read_text()
-          WAIT_N = {'stability-in-guest': 480, 'live-control-in-guest': 720}.get(os.environ.get('VARIANT'), 60)
-          MARK = 'WIN-STABILITY-END' if WAIT_N == 480 else 'WIN-CAPTURE-END'
+          WAIT_N = {'stability-in-guest': 480, 'live-control-in-guest': 720, 'interactive-live-control': 720}.get(os.environ.get('VARIANT'), 60)
+          MARK = {'stability-in-guest': 'WIN-STABILITY-END', 'interactive-live-control': 'WIN-INTERACTIVE-DONE'}.get(os.environ.get('VARIANT'), 'WIN-CAPTURE-END')
           LIVE = os.environ.get('VARIANT') == 'live-control-in-guest'
           old = 'adb_ shell getprop > "$OUT/device-props.txt"'
           assert t.count(old) == 1, t.count(old)
@@ -957,6 +992,87 @@ jobs:
           PY
           nohup python3 /tmp/loki-stream.py > /tmp/loki-stream.log 2>&1 &
           echo "loki streamer pid $!"
+      - name: Interactive live-control bridge (issue to hvc1 root shell)
+        if: inputs.variant == 'interactive-live-control'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LIVE_ISSUE: ${{ inputs.live_issue }}
+        run: |
+          cat > /tmp/live-bridge.py <<'PY'
+          import os, time, json, re, urllib.request, datetime
+          TOKEN = os.environ['GH_TOKEN']; ISSUE = os.environ['LIVE_ISSUE']
+          RUN = os.environ.get('GITHUB_RUN_ID', 'local')
+          REPO = os.environ.get('GITHUB_REPOSITORY', 'moos-labs/gsi-boot-test')
+          OUT = '/mnt/romtest/out-control'
+          def now(): return datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds')
+          def api(method, path, body=None):
+              req = urllib.request.Request('https://api.github.com' + path,
+                  data=json.dumps(body).encode() if body is not None else None, method=method,
+                  headers={'Authorization': 'Bearer ' + TOKEN, 'Accept': 'application/vnd.github+json',
+                           'User-Agent': 'gsi-live-bridge'})
+              with urllib.request.urlopen(req, timeout=30) as r:
+                  raw = r.read(); return json.loads(raw) if raw else {}
+          def post(text):
+              try: api('POST', f'/repos/{REPO}/issues/{ISSUE}/comments', {'body': text})
+              except Exception as e: print('post failed', e, flush=True)
+          def read(path):
+              try:
+                  with open(path, 'rb') as f: return f.read().decode(errors='replace')
+              except FileNotFoundError: return ''
+          deadline = time.time() + 75 * 60
+          while time.time() < deadline:
+              if 'WIN-INTERACTIVE-READY' in read(OUT + '/serial.log') and os.path.exists(OUT + '/console-in.fifo'):
+                  break
+              time.sleep(5)
+          else:
+              post(f'LIVE-BRIDGE run {RUN}: guest never became ready within 75m'); raise SystemExit(1)
+          ready_at = time.time()
+          post(f'LIVE-READY run {RUN} at {now()} — guest boot_completed, hvc1 root shell open. Send LIVE-CMD comments (moos-sherbo only).')
+          print('ready, posted', flush=True)
+          seen = set()
+          try:
+              for c in api('GET', f'/repos/{REPO}/issues/{ISSUE}/comments?per_page=100'):
+                  seen.add(c['id'])
+          except Exception as e: print('initial poll failed', e, flush=True)
+          def inject(line):
+              fd = os.open(OUT + '/console-in.fifo', os.O_WRONLY | os.O_NONBLOCK)
+              try: os.write(fd, (line + '\r').encode())
+              finally: os.close(fd)
+          def execute(seq, cmd):
+              t0 = time.time(); log = OUT + '/hvc-console.log'
+              offset = os.path.getsize(log) if os.path.exists(log) else 0
+              inject(f'echo LIVE-BEGIN-{seq}; {{ {cmd}; }}; echo LIVE-END-{seq}-$?')
+              end = f'LIVE-END-{seq}-'; delta = ''
+              while time.time() - t0 < 240:
+                  with open(log, 'rb') as f:
+                      f.seek(offset); delta = f.read().decode(errors='replace')
+                  if end in delta: break
+                  time.sleep(2)
+              m = re.search(rf'LIVE-BEGIN-{seq}\r?\n(.*?)LIVE-END-{seq}-(\d+)', delta, re.S)
+              out = (m.group(1).strip() if m else delta.strip())[:4000]
+              rc = m.group(2) if m else 'timeout'
+              post(f'LIVE-RESULT run {RUN} seq {seq} rc {rc} latency_s {time.time()-t0:.1f} at {now()}\n\n```\n{out}\n```')
+              print('executed', seq, rc, flush=True)
+          while time.time() - ready_at < 55 * 60:
+              try: comments = api('GET', f'/repos/{REPO}/issues/{ISSUE}/comments?per_page=100')
+              except Exception as e:
+                  print('poll failed', e, flush=True); time.sleep(10); continue
+              for c in comments:
+                  if c['id'] in seen: continue
+                  seen.add(c['id'])
+                  if c.get('user', {}).get('login') != 'moos-sherbo': continue
+                  body = (c.get('body') or '').strip()
+                  if body.startswith('LIVE-STOP'):
+                      inject('echo WIN-INTERACTIVE-DONE > /dev/ttyAMA0')
+                      post(f'LIVE-STOPPED run {RUN} at {now()}'); raise SystemExit(0)
+                  m = re.match(r'LIVE-CMD\s+(\d+)\s*\n(.+)', body, re.S)
+                  if m: execute(m.group(1), m.group(2).strip())
+              time.sleep(5)
+          post(f'LIVE-BRIDGE run {RUN}: 55m window ended at {now()}')
+          PY
+          python3 -m py_compile /tmp/live-bridge.py
+          nohup python3 /tmp/live-bridge.py > /tmp/live-bridge.log 2>&1 &
+          echo "live bridge pid $!"
       - name: Boot pass — untouched GSI as system (harness run-pass.sh, control)
         continue-on-error: true
         env:
@@ -1008,7 +1124,7 @@ jobs:
           done
           echo "win-capture done: $(ls -l "$OUT/settings-about.png" 2>/dev/null)"
           EOS
-          nohup bash /tmp/win-capture.sh > /tmp/win-capture.log 2>&1 &
+          if [ "$VARIANT" != "interactive-live-control" ]; then nohup bash /tmp/win-capture.sh > /tmp/win-capture.log 2>&1 & fi
           cd harness
           ./scripts/run-pass.sh control /mnt/romtest/gsi.img full 2>&1 | tee /mnt/romtest/pass.log
           for i in $(seq 1 48); do [ -s /mnt/romtest/out-control/settings-about.png ] && break; grep -aq WIN-CAPTURE-END /mnt/romtest/out-control/serial.log 2>/dev/null && break; grep -aq image-boot_completed /mnt/romtest/out-control/milestones.txt 2>/dev/null || break; sleep 5; done; cat /tmp/win-capture.log || true; grep -a WIN-CAPTURE /mnt/romtest/out-control/serial.log 2>/dev/null | head -5 || true
