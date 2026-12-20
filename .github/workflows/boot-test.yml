@@ -1034,11 +1034,12 @@ jobs:
           else:
               post(f'LIVE-BRIDGE run {RUN}: guest never became ready within 75m'); raise SystemExit(1)
           ready_at = time.time()
+          since = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(ready_at - 120))
           post(f'LIVE-READY run {RUN} at {now()} — guest boot_completed, hvc1 root shell open. Send LIVE-CMD comments (moos-sherbo only).')
           print('ready, posted', flush=True)
           seen = set()
           try:
-              for c in api('GET', f'/repos/{REPO}/issues/{ISSUE}/comments?per_page=100&sort=created&direction=desc'):
+              for c in api('GET', f'/repos/{REPO}/issues/{ISSUE}/comments?per_page=100&since={since}'):
                   seen.add(c['id'])
           except Exception as e: print('initial poll failed', e, flush=True)
           def inject(line):
@@ -1061,7 +1062,7 @@ jobs:
               post(f'LIVE-RESULT run {RUN} seq {seq} rc {rc} latency_s {time.time()-t0:.1f} at {now()}\n\n```\n{out}\n```')
               print('executed', seq, rc, flush=True)
           while time.time() - ready_at < 55 * 60:
-              try: comments = api('GET', f'/repos/{REPO}/issues/{ISSUE}/comments?per_page=100&sort=created&direction=desc')
+              try: comments = api('GET', f'/repos/{REPO}/issues/{ISSUE}/comments?per_page=100&since={since}')
               except Exception as e:
                   print('poll failed', e, flush=True); time.sleep(10); continue
               for c in comments:
