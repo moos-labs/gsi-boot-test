@@ -1,5 +1,8 @@
 name: gsi-boot-test
 
+# v44 (2026-12-20): Wait tap -> SystemUI loading circles,
+# never returns (50608131006). anr_mode lanes close/none/
+# kill (+wait default); density80 small swipes kept.
 # v43 (2026-12-20): v42 relaunch->loading/launcher, version
 # missed. NO relaunch after ANR; settle 120s, frame, 16 slow
 # small swipes 300->180/1500ms settle20 frame EVERY swipe;
@@ -184,6 +187,11 @@ on:
         description: "Extra props appended to /vendor/build.prop, semicolon-separated"
         type: string
         default: ""
+      anr_mode:
+        description: "ANR dialog handling in live lane"
+        type: choice
+        default: wait
+        options: [wait, close, none, kill]
       evidence_trigger:
         description: "Harness evidence trigger fix"
         type: choice
@@ -258,11 +266,12 @@ jobs:
           VARIANT: ${{ inputs.variant || 'push-main' }}
           EXTRA_VENDOR_PROPS: ${{ inputs.extra_vendor_props || '' }}
           EVIDENCE_TRIGGER: ${{ inputs.evidence_trigger || 'none' }}
+          ANR_MODE: ${{ inputs.anr_mode || 'wait' }}
         run: |
           exec 2> >(tee -a /tmp/fetch-diag.txt >&2)
           set -x
           trap 'rc=$?; echo "FETCH-EXIT rc=$rc" >> /tmp/fetch-diag.txt; sleep 2; exit $rc' EXIT
-          echo "variant=$VARIANT extra_vendor_props=$EXTRA_VENDOR_PROPS evidence_trigger=$EVIDENCE_TRIGGER"
+          echo "variant=$VARIANT extra_vendor_props=$EXTRA_VENDOR_PROPS evidence_trigger=$EVIDENCE_TRIGGER anr_mode=$ANR_MODE"
           echo "- variant: $VARIANT" >> "$GITHUB_STEP_SUMMARY"
           git clone --depth 1 "$HARNESS_REPO" harness
           echo "harness_head=$(git -C harness rev-parse HEAD)" >> /tmp/fetch-diag.txt
@@ -754,6 +763,8 @@ jobs:
             input tap $cx $cy 2>/dev/null
             return 0
           }
+          ANR_MODE=__ANR_MODE__
+          echo "WIN-LIVE anr_mode=$ANR_MODE"
           echo "WIN-CONTROL-START boot_completed=$(getprop sys.boot_completed) lineage=$(getprop ro.lineage.version) id=$(id)"
           if [ -z "$(getprop ro.lineage.version)" ]; then
             echo "WIN-LIVE base boot, exiting fast"
@@ -777,6 +788,7 @@ jobs:
           wm density 80 2>/dev/null
           settings put system font_scale 0.8 2>/dev/null
           echo "WIN-LIVE wm size=$(wm size 2>/dev/null) density=$(wm density 2>/dev/null) font_scale=$(settings get system font_scale 2>/dev/null)"
+          if [ "$ANR_MODE" = kill ]; then am force-stop com.android.systemui 2>&1 | head -2; echo "WIN-LIVE anr kill systemui, wait60"; sleep 60; fi
           launch_about
           i=1
           while [ $i -le 16 ]; do
@@ -792,11 +804,12 @@ jobs:
           sleep 60
           frame ui0
           ensure_unlocked pre-anr
-          input tap 340 315 2>/dev/null; echo "WIN-LIVE anr-wait tap 340,315"
-          sleep 20
-          input tap 270 315 2>/dev/null; echo "WIN-LIVE anr-wait tap 270,315"
-          sleep 20
-          echo "WIN-LIVE anr no-relaunch settle120 focus=$(cur_focus)"
+          case "$ANR_MODE" in
+            close) input tap 340 275 2>/dev/null; echo "WIN-LIVE anr-close tap 340,275"; sleep 20; input tap 270 275 2>/dev/null; echo "WIN-LIVE anr-close tap 270,275"; sleep 20;;
+            none|kill) echo "WIN-LIVE anr $ANR_MODE no-tap";;
+            *) input tap 340 315 2>/dev/null; echo "WIN-LIVE anr-wait tap 340,315"; sleep 20; input tap 270 315 2>/dev/null; echo "WIN-LIVE anr-wait tap 270,315"; sleep 20;;
+          esac
+          echo "WIN-LIVE anr mode=$ANR_MODE no-relaunch settle120 focus=$(cur_focus)"
           sleep 120
           ensure_unlocked pre-scroll
           echo "WIN-LIVE blind-nav focus=$(cur_focus)"
@@ -823,6 +836,8 @@ jobs:
           echo "WIN-CAPTURE-END"
           echo "WIN-LIVE-END"
           WLEOF
+            sed -i "s/__ANR_MODE__/$ANR_MODE/" harness/scripts/harness-vendor/win-live.sh
+            grep -q "ANR_MODE=$ANR_MODE" harness/scripts/harness-vendor/win-live.sh || { echo "v44 FATAL anr_mode not baked"; grep -n ANR_MODE harness/scripts/harness-vendor/win-live.sh; exit 1; }
             python3 -c "import pathlib,re; p=pathlib.Path('harness/scripts/run-pass.sh'); s=p.read_text(); s2,n=re.subn(r'(for f in [^;\n]*zz-harness-serial\.rc[^;\n]*); do', r'\1 win-live.sh; do', s, count=1); assert n==1 and 'win-live.sh; do' in s2, 'push list not found'; p.write_text(s2)"
             grep -q 'win-live.sh; do' harness/scripts/run-pass.sh || { echo "v34 FATAL win-live.sh not in vendor push list"; grep -n 'for f in' harness/scripts/run-pass.sh; exit 1; }
             sed -i 's|chmod 0755 /vendor/etc/harness-evidence.sh|chmod 0755 /vendor/etc/win-live.sh /vendor/etc/harness-evidence.sh|' harness/scripts/run-pass.sh
