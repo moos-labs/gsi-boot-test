@@ -902,7 +902,9 @@ jobs:
           settings put secure user_setup_complete 1 2>/dev/null
           sysctl -w net.ipv6.conf.eth0.disable_ipv6=1 2>/dev/null
           wm size 800x500 2>/dev/null; wm density 120 2>/dev/null; wm dismiss-keyguard 2>/dev/null
-          ( i=0; while true; do i=$((i+1)); screencap -p /data/local/tmp/live-tmp.png 2>/dev/null; mv /data/local/tmp/live-tmp.png /data/local/tmp/live.png 2>/dev/null; echo "$i $(date +%s) $(stat -c %s /data/local/tmp/live.png 2>/dev/null)" > /data/local/tmp/live.txt; sleep 1; done ) &
+          settings put global window_animation_scale 0 2>/dev/null; settings put global transition_animation_scale 0 2>/dev/null; settings put global animator_duration_scale 0 2>/dev/null
+          setprop service.bootanim.exit 1 2>/dev/null; pkill -9 bootanimation 2>/dev/null
+          ( i=0; while true; do i=$((i+1)); screencap -p /data/local/tmp/live-tmp.png 2>/dev/null; mv /data/local/tmp/live-tmp.png /data/local/tmp/live.png 2>/dev/null; echo "$i $(date +%s) $(stat -c %s /data/local/tmp/live.png 2>/dev/null)" > /data/local/tmp/live.txt; sleep 5; done ) &
           echo "WIN-INTERACTIVE-READY lineage=$(getprop ro.lineage.version) uptime_s=$(cut -d. -f1 /proc/uptime)"
           i=0
           while [ $i -lt 70 ]; do
