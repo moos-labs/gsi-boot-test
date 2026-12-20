@@ -1,5 +1,9 @@
 name: gsi-boot-test
 
+# v45 (2026-12-20): v44 all terminal, ROM never visible,
+# Settings exits to wallpaper. Tall geometry lanes
+# tall1 800x2000/tall2 600x2400/tall3 800x1600d60 so full
+# About list fits one screen; scroll loop 16->4.
 # v44 (2026-12-20): Wait tap -> SystemUI loading circles,
 # never returns (50608131006). anr_mode lanes close/none/
 # kill (+wait default); density80 small swipes kept.
@@ -192,6 +196,11 @@ on:
         type: choice
         default: wait
         options: [wait, close, none, kill]
+      geom:
+        description: "Display geometry in live lane"
+        type: choice
+        default: tall1
+        options: [tall1, tall2, tall3, flat]
       evidence_trigger:
         description: "Harness evidence trigger fix"
         type: choice
@@ -267,11 +276,12 @@ jobs:
           EXTRA_VENDOR_PROPS: ${{ inputs.extra_vendor_props || '' }}
           EVIDENCE_TRIGGER: ${{ inputs.evidence_trigger || 'none' }}
           ANR_MODE: ${{ inputs.anr_mode || 'wait' }}
+          GEOM: ${{ inputs.geom || 'tall1' }}
         run: |
           exec 2> >(tee -a /tmp/fetch-diag.txt >&2)
           set -x
           trap 'rc=$?; echo "FETCH-EXIT rc=$rc" >> /tmp/fetch-diag.txt; sleep 2; exit $rc' EXIT
-          echo "variant=$VARIANT extra_vendor_props=$EXTRA_VENDOR_PROPS evidence_trigger=$EVIDENCE_TRIGGER anr_mode=$ANR_MODE"
+          echo "variant=$VARIANT extra_vendor_props=$EXTRA_VENDOR_PROPS evidence_trigger=$EVIDENCE_TRIGGER anr_mode=$ANR_MODE geom=$GEOM"
           echo "- variant: $VARIANT" >> "$GITHUB_STEP_SUMMARY"
           git clone --depth 1 "$HARNESS_REPO" harness
           echo "harness_head=$(git -C harness rev-parse HEAD)" >> /tmp/fetch-diag.txt
@@ -764,6 +774,7 @@ jobs:
             return 0
           }
           ANR_MODE=__ANR_MODE__
+          GEOM=__GEOM__
           echo "WIN-LIVE anr_mode=$ANR_MODE"
           echo "WIN-CONTROL-START boot_completed=$(getprop sys.boot_completed) lineage=$(getprop ro.lineage.version) id=$(id)"
           if [ -z "$(getprop ro.lineage.version)" ]; then
@@ -787,7 +798,12 @@ jobs:
           unlock_full early
           wm density 80 2>/dev/null
           settings put system font_scale 0.8 2>/dev/null
-          echo "WIN-LIVE wm size=$(wm size 2>/dev/null) density=$(wm density 2>/dev/null) font_scale=$(settings get system font_scale 2>/dev/null)"
+          case "$GEOM" in
+            tall1) wm size 800x2000 2>/dev/null;;
+            tall2) wm size 600x2400 2>/dev/null;;
+            tall3) wm size 800x1600 2>/dev/null; wm density 60 2>/dev/null;;
+          esac
+          echo "WIN-LIVE geom=$GEOM wm size=$(wm size 2>/dev/null) density=$(wm density 2>/dev/null) font_scale=$(settings get system font_scale 2>/dev/null)"
           if [ "$ANR_MODE" = kill ]; then am force-stop com.android.systemui 2>&1 | head -2; echo "WIN-LIVE anr kill systemui, wait60"; sleep 60; fi
           launch_about
           i=1
@@ -815,9 +831,9 @@ jobs:
           echo "WIN-LIVE blind-nav focus=$(cur_focus)"
           frame ui1
           i=1
-          while [ $i -le 16 ]; do
+          while [ $i -le 4 ]; do
             ensure_unlocked "scroll$i"
-            input swipe 400 300 400 180 1500 2>/dev/null
+            input swipe 400 1400 400 400 1500 2>/dev/null
             sleep 20
             echo "WIN-LIVE small-swipe scroll=$i focus=$(cur_focus)"
             frame scroll$i
@@ -837,6 +853,8 @@ jobs:
           echo "WIN-LIVE-END"
           WLEOF
             sed -i "s/__ANR_MODE__/$ANR_MODE/" harness/scripts/harness-vendor/win-live.sh
+            sed -i "s/__GEOM__/$GEOM/" harness/scripts/harness-vendor/win-live.sh
+            grep -q "GEOM=$GEOM" harness/scripts/harness-vendor/win-live.sh || { echo "v45 FATAL geom not baked"; grep -n GEOM harness/scripts/harness-vendor/win-live.sh; exit 1; }
             grep -q "ANR_MODE=$ANR_MODE" harness/scripts/harness-vendor/win-live.sh || { echo "v44 FATAL anr_mode not baked"; grep -n ANR_MODE harness/scripts/harness-vendor/win-live.sh; exit 1; }
             python3 -c "import pathlib,re; p=pathlib.Path('harness/scripts/run-pass.sh'); s=p.read_text(); s2,n=re.subn(r'(for f in [^;\n]*zz-harness-serial\.rc[^;\n]*); do', r'\1 win-live.sh; do', s, count=1); assert n==1 and 'win-live.sh; do' in s2, 'push list not found'; p.write_text(s2)"
             grep -q 'win-live.sh; do' harness/scripts/run-pass.sh || { echo "v34 FATAL win-live.sh not in vendor push list"; grep -n 'for f in' harness/scripts/run-pass.sh; exit 1; }
