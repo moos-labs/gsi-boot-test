@@ -1,5 +1,10 @@
 name: gsi-boot-test
 
+# v34 (2026-12-20): live-control-in-guest — uiautomator-guided
+# nav (dump/bounds/tap/scroll-until-version, DPAD fallback)
+# + host computed-nonce proof typed into hvc1 root shell
+# (harness vm.sh socket+fifo already existed; unused by us).
+# Muhammad 05:54 challenge. GSI sha gate untouched.
 # v33 (2026-12-20): stability 50572670119 truncated at t=0:
 # host wait logged 300s not 2400s, runtime $VARIANT inside
 # run-pass.sh is not stability-in-guest. Bake WAIT_N + break
@@ -130,7 +135,7 @@ on:
         description: "Lane name (evidence tag)"
         type: choice
         default: baseline
-        options: [baseline, odsign-disable, enforcing-off, postfs-diagnostic, long-budget, odsign-probe, odsign-override, odsign-wrapper, odsign-ldpath, odsign-stop, ldpath-all, ldpath-core, ldpath-min, ldpath-sr, ldpath-si, ldpath-minvf, odsign-setenv, odsign-setenv-wide, win-capture-in-guest, win-control-in-guest, stability-in-guest]
+        options: [baseline, odsign-disable, enforcing-off, postfs-diagnostic, long-budget, odsign-probe, odsign-override, odsign-wrapper, odsign-ldpath, odsign-stop, ldpath-all, ldpath-core, ldpath-min, ldpath-sr, ldpath-si, ldpath-minvf, odsign-setenv, odsign-setenv-wide, win-capture-in-guest, win-control-in-guest, stability-in-guest, live-control-in-guest]
       selinux_mode:
         description: "SELINUX_MODE for boot pass"
         type: choice
@@ -611,22 +616,127 @@ jobs:
             sed -i 's|chmod 0755 /vendor/etc/harness-evidence.sh|chmod 0755 /vendor/etc/win-stability.sh /vendor/etc/harness-evidence.sh|' harness/scripts/run-pass.sh
             grep -n "win-stability" harness/scripts/run-pass.sh "$rc" | head
           fi
+          # v34: live-control lane — uiautomator-guided nav to ROM
+          # version + host nonce proof over hvc1 (see header).
+          if [ "$VARIANT" = "live-control-in-guest" ]; then
+            rc=harness/scripts/harness-vendor/zz-harness-serial.rc
+            printf '%s\n' '' 'on init' '    export LD_LIBRARY_PATH /apex/com.android.os.statsd/lib64' '' 'service win-live /system/bin/sh /vendor/etc/win-live.sh' '    class late_start' '    user root' '    group root system' '    oneshot' '    disabled' '' 'on property:sys.boot_completed=1' '    start win-live' >> "$rc"
+            cat > harness/scripts/harness-vendor/win-live.sh <<'WLEOF'
+          #!/system/bin/sh
+          # v34 uiautomator-guided Settings>About>version nav. Lineage-gated.
+          exec > /dev/ttyAMA0 2>&1
+          frame() {
+            screencap -p /data/local/tmp/frame-$1.png 2>&1
+            echo "WIN-FRAME-BEGIN name=$1 size=$(stat -c %s /data/local/tmp/frame-$1.png 2>/dev/null) sha256=$(sha256sum /data/local/tmp/frame-$1.png 2>/dev/null | cut -d' ' -f1)"
+            base64 /data/local/tmp/frame-$1.png 2>/dev/null | sed "s/^/WINCAP-$1:/"
+            echo "WIN-FRAME-END name=$1"
+          }
+          dumpui() {
+            rm -f /data/local/tmp/ui.xml
+            timeout 90 uiautomator dump /data/local/tmp/ui.xml >/dev/null 2>&1
+            if [ -s /data/local/tmp/ui.xml ]; then
+              echo "WIN-UI stage=$1 texts:"
+              grep -o 'text="[^"]*"' /data/local/tmp/ui.xml | grep -v 'text=""' | head -40
+              return 0
+            fi
+            echo "WIN-UI stage=$1 dump-failed"
+            return 1
+          }
+          taptext() {
+            line=$(grep -o "<node[^>]*text=\"$1\"[^>]*>" /data/local/tmp/ui.xml | head -1)
+            [ -n "$line" ] || { echo "WIN-UI tap-miss text=$1"; return 1; }
+            b=$(echo "$line" | sed -n 's/.*bounds="\[\([0-9]*\),\([0-9]*\)\]\[\([0-9]*\),\([0-9]*\)\]".*/\1 \2 \3 \4/p')
+            [ -n "$b" ] || { echo "WIN-UI tap-nobounds text=$1"; return 1; }
+            set -- $b
+            cx=$(( ($1 + $3) / 2 )); cy=$(( ($2 + $4) / 2 ))
+            echo "WIN-UI tap x=$cx y=$cy bounds=$b"
+            input tap $cx $cy 2>/dev/null
+            return 0
+          }
+          echo "WIN-CONTROL-START boot_completed=$(getprop sys.boot_completed) lineage=$(getprop ro.lineage.version) id=$(id)"
+          if [ -z "$(getprop ro.lineage.version)" ]; then
+            echo "WIN-LIVE base boot, exiting fast"
+            echo "WIN-LIVE-BASE-END"
+            exit 0
+          fi
+          settings put global device_provisioned 1
+          settings put global user_setup_complete 1
+          settings put secure user_setup_complete 1
+          settings put global hide_error_dialogs 1
+          sleep 10
+          wm dismiss-keyguard 2>/dev/null
+          input keyevent 82 2>/dev/null
+          wm density 90 2>/dev/null
+          echo "WIN-LIVE wm size=$(wm size 2>/dev/null) density=$(wm density 2>/dev/null)"
+          am start -a android.settings.DEVICE_INFO_SETTINGS 2>&1 | head -3
+          sleep 15
+          frame ui0
+          if dumpui open; then
+            taptext "About device" || taptext "About phone" || echo "WIN-UI no-about-row"
+            sleep 10
+            frame ui1
+            i=1
+            while [ $i -le 6 ]; do
+              dumpui scroll$i
+              if grep -qE 'text="(LineageOS version|Android version)"' /data/local/tmp/ui.xml; then
+                echo "WIN-UI version-visible scroll=$i"
+                frame version
+                break
+              fi
+              input swipe 640 650 640 150 800 2>/dev/null
+              sleep 3
+              frame scroll$i
+              i=$((i+1))
+            done
+          else
+            echo "WIN-UI fallback dpad"
+            j=0
+            while [ $j -lt 10 ]; do input keyevent 20 2>/dev/null; sleep 1; j=$((j+1)); done
+            input keyevent 66 2>/dev/null
+            sleep 8
+            frame dpad1
+            input swipe 640 650 640 150 800 2>/dev/null; sleep 2
+            input swipe 640 650 640 150 800 2>/dev/null; sleep 3
+            frame dpad2
+          fi
+          dumpui final
+          frame final
+          cp /data/local/tmp/frame-final.png /data/local/tmp/settings-about.png 2>/dev/null
+          echo "WIN-CAPTURE-BEGIN size=$(stat -c %s /data/local/tmp/settings-about.png 2>/dev/null) sha256=$(sha256sum /data/local/tmp/settings-about.png 2>/dev/null | cut -d' ' -f1) lineage=$(getprop ro.lineage.version) release=$(getprop ro.build.version.release)"
+          base64 /data/local/tmp/settings-about.png 2>/dev/null | sed 's/^/WINCAP:/'
+          echo "WIN-CAPTURE-END"
+          echo "WIN-LIVE-END"
+          WLEOF
+            python3 -c "import pathlib,re; p=pathlib.Path('harness/scripts/run-pass.sh'); s=p.read_text(); s2,n=re.subn(r'(for f in [^;\n]*zz-harness-serial\.rc[^;\n]*); do', r'\1 win-live.sh; do', s, count=1); assert n==1 and 'win-live.sh; do' in s2, 'push list not found'; p.write_text(s2)"
+            grep -q 'win-live.sh; do' harness/scripts/run-pass.sh || { echo "v34 FATAL win-live.sh not in vendor push list"; grep -n 'for f in' harness/scripts/run-pass.sh; exit 1; }
+            sed -i 's|chmod 0755 /vendor/etc/harness-evidence.sh|chmod 0755 /vendor/etc/win-live.sh /vendor/etc/harness-evidence.sh|' harness/scripts/run-pass.sh
+            grep -n "win-live" harness/scripts/run-pass.sh "$rc" | head
+          fi
           # v25: after image boot_completed, wait for in-guest capture dump
           # before adb prop checks/teardown (50556653700 teardown race).
-          if [ "$VARIANT" = "win-capture-in-guest" ] || [ "$VARIANT" = "win-control-in-guest" ] || [ "$VARIANT" = "stability-in-guest" ]; then
+          if [ "$VARIANT" = "win-capture-in-guest" ] || [ "$VARIANT" = "win-control-in-guest" ] || [ "$VARIANT" = "stability-in-guest" ] || [ "$VARIANT" = "live-control-in-guest" ]; then
             python3 - <<'PYEOF25'
           import os, pathlib
           p = pathlib.Path('harness/scripts/run-pass.sh'); t = p.read_text()
-          WAIT_N = 480 if os.environ.get('VARIANT') == 'stability-in-guest' else 60
+          WAIT_N = {'stability-in-guest': 480, 'live-control-in-guest': 180}.get(os.environ.get('VARIANT'), 60)
           MARK = 'WIN-STABILITY-END' if WAIT_N == 480 else 'WIN-CAPTURE-END'
+          LIVE = os.environ.get('VARIANT') == 'live-control-in-guest'
           old = 'kill "$LOGCAT_IMAGE_PID" 2>/dev/null || true\n\nadb_ shell getprop'
           assert t.count(old) == 1, t.count(old)
           wait = ('kill "$LOGCAT_IMAGE_PID" 2>/dev/null || true\n'
                   f'WAIT_N={WAIT_N}\n'
                   f'log "v25/v33 waiting up to $((WAIT_N*5))s for {MARK} in serial"\n'
                   f'for i in $(seq 1 $WAIT_N); do grep -aq "{MARK}" "$OUT/serial.log" 2>/dev/null && break; sleep 5; done\n'
-                  'grep -aq "WIN-CAPTURE-END" "$OUT/serial.log" 2>/dev/null && milestone "$OUT" win-capture-dump-seen "serial WIN-CAPTURE-END present" || milestone "$OUT" win-capture-dump-timeout "no WIN-CAPTURE-END within wait"\n'
-                  '\nadb_ shell getprop')
+                  'grep -aq "WIN-CAPTURE-END" "$OUT/serial.log" 2>/dev/null && milestone "$OUT" win-capture-dump-seen "serial WIN-CAPTURE-END present" || milestone "$OUT" win-capture-dump-timeout "no WIN-CAPTURE-END within wait"\n')
+          if LIVE:
+              wait += ('NONCE_A=$((RANDOM % 900 + 100)); NONCE_B=$((RANDOM % 90 + 10)); NONCE_EXPECT=$((NONCE_A * NONCE_B))\n'
+                  'log "v34 live proof host nonce $NONCE_A x $NONCE_B expect $NONCE_EXPECT"\n'
+                  'LIVE_CMD="echo LIVE-PROOF-\$(( $NONCE_A * $NONCE_B ))-\$(id -u)-\$(getprop sys.boot_completed)-\$(getprop ro.lineage.version); id; getprop ro.lineage.version"\n'
+                  'timeout 15 bash -c \'printf "%s\\r" "$1" > "$2"\' _ "$LIVE_CMD" "$OUT/console-in.fifo" || log "v34 fifo write failed"\n'
+                  'for i in $(seq 1 24); do grep -aq "LIVE-PROOF-$NONCE_EXPECT-0-1-" "$OUT/hvc-console.log" 2>/dev/null && break; sleep 5; done\n'
+                  'grep -a "LIVE-PROOF-" "$OUT/hvc-console.log" 2>/dev/null | tail -3 || true\n'
+                  'grep -aq "LIVE-PROOF-$NONCE_EXPECT-0-1-" "$OUT/hvc-console.log" 2>/dev/null && milestone "$OUT" live-control-proof "guest computed $NONCE_EXPECT on hvc1" || milestone "$OUT" live-control-timeout "no reply 120s"\n')
+          wait += '\nadb_ shell getprop'
           t = t.replace(old, wait, 1)
           p.write_text(t)
           print('v25 capture wait patch applied')
@@ -796,6 +906,7 @@ jobs:
             /mnt/romtest/out-control/milestones.txt
             /mnt/romtest/out-control/serial.log
             /mnt/romtest/out-control/guest-console.log
+            /mnt/romtest/out-control/hvc-console.log
             /mnt/romtest/out-control/results.json
             /mnt/romtest/out-control/image-boot-verdict.txt
             /mnt/romtest/out-control/device-props.txt
@@ -827,6 +938,7 @@ jobs:
             echo; echo "## ODSIGN-PROBE / HARNESS-EVIDENCE blocks (audit stripped)"
             grep -aA 120 "ODSIGN-PROBE-BEGIN\\|HARNESS-EVIDENCE-BEGIN" "$OUT/serial.log" 2>/dev/null | grep -av "avc:  denied" | head -250 || echo "no probe/evidence block in serial.log"
             if [ -f "$OUT/serial-evidence.txt" ]; then echo; echo "## serial-evidence.txt (audit stripped, head 250)"; grep -av "avc:  denied" "$OUT/serial-evidence.txt" | head -250; fi
+            echo; echo "## LIVE-PROOF hvc1"; grep -a "LIVE-PROOF-" "$OUT/hvc-console.log" 2>/dev/null | tail -5 || echo none
             echo; echo "## fetch-diag tail"; tail -80 /tmp/fetch-diag.txt 2>/dev/null || echo "no fetch-diag"
             echo; echo "## pass.log tail"
             tail -100 /mnt/romtest/pass.log 2>/dev/null || echo "no pass.log"
