@@ -1,5 +1,9 @@
 name: gsi-boot-test
 
+# v37 (2026-12-20): About nav v2 — uiautomator dump failed every
+# v36 stage (blind DPAD, Settings still loading, 900s truncation).
+# Setup-wizard disabled, wait-for-focus loop, direct About launch,
+# scroll/frame series, WAIT_N=360; dispatch stage_image_boot=1800.
 # v36 (2026-12-20): v25 wait anchor moved to device-props getprop
 # (harness inserted WINPNG/LIVE_CONTROL blocks; v35 Fetch assert 0).
 # v35 (2026-12-20): picture truncation fix — wm size 800x500,
@@ -670,7 +674,7 @@ jobs:
           }
           dumpui() {
             rm -f /data/local/tmp/ui.xml
-            timeout 90 uiautomator dump /data/local/tmp/ui.xml >/dev/null 2>&1
+            timeout 120 uiautomator dump /data/local/tmp/ui.xml 2>&1 | head -3
             if [ -s /data/local/tmp/ui.xml ]; then
               echo "WIN-UI stage=$1 texts:"
               grep -o 'text="[^"]*"' /data/local/tmp/ui.xml | grep -v 'text=""' | head -40
@@ -700,42 +704,47 @@ jobs:
           settings put global user_setup_complete 1
           settings put secure user_setup_complete 1
           settings put global hide_error_dialogs 1
+          pm disable org.lineageos.setupwizard 2>&1 | head -2
+          pm disable com.google.android.setupwizard 2>&1 | head -2
           sleep 10
           wm dismiss-keyguard 2>/dev/null
           input keyevent 82 2>/dev/null
           wm density 90 2>/dev/null
           echo "WIN-LIVE wm size=$(wm size 2>/dev/null) density=$(wm density 2>/dev/null)"
-          am start -a android.settings.DEVICE_INFO_SETTINGS 2>&1 | head -3
-          sleep 15
+          launch_about() {
+            am start -n com.android.settings/.Settings\$MyDeviceInfoActivity 2>&1 | head -3
+            am start -a android.settings.DEVICE_INFO_SETTINGS 2>&1 | head -3
+          }
+          launch_about
+          i=1
+          while [ $i -le 16 ]; do
+            sleep 15
+            focus=$(dumpsys window windows 2>/dev/null | grep -m1 mCurrentFocus)
+            top=$(dumpsys activity activities 2>/dev/null | grep -m1 -E 'topResumedActivity|mResumedActivity')
+            echo "WIN-LIVE wait=$i focus=$focus top=$top"
+            case "$focus$top" in *com.android.settings*) echo "WIN-LIVE settings-focused wait=$i"; break;; esac
+            if [ $((i % 4)) -eq 0 ]; then frame wait$i; launch_about; fi
+            i=$((i+1))
+          done
+          sleep 20
           frame ui0
-          if dumpui open; then
-            taptext "About device" || taptext "About phone" || echo "WIN-UI no-about-row"
-            sleep 10
-            frame ui1
-            i=1
-            while [ $i -le 6 ]; do
-              dumpui scroll$i
-              if grep -qE 'text="(LineageOS version|Android version)"' /data/local/tmp/ui.xml; then
-                echo "WIN-UI version-visible scroll=$i"
-                frame version
-                break
-              fi
-              input swipe 400 420 400 80 800 2>/dev/null
-              sleep 3
-              frame scroll$i
-              i=$((i+1))
-            done
-          else
-            echo "WIN-UI fallback dpad"
-            j=0
-            while [ $j -lt 10 ]; do input keyevent 20 2>/dev/null; sleep 1; j=$((j+1)); done
-            input keyevent 66 2>/dev/null
-            sleep 8
-            frame dpad1
-            input swipe 400 420 400 80 800 2>/dev/null; sleep 2
-            input swipe 400 420 400 80 800 2>/dev/null; sleep 3
-            frame dpad2
-          fi
+          dumpui open || echo "WIN-UI dump still failing, scroll series anyway"
+          taptext "About device" || taptext "About phone" || echo "WIN-UI no-about-row (direct About or dump fail)"
+          sleep 15
+          frame ui1
+          i=1
+          while [ $i -le 8 ]; do
+            if [ -s /data/local/tmp/ui.xml ] && grep -qE 'text="(LineageOS version|Android version)"' /data/local/tmp/ui.xml; then
+              echo "WIN-UI version-visible scroll=$i"
+              frame version
+              break
+            fi
+            input swipe 400 420 400 60 900 2>/dev/null
+            sleep 6
+            frame scroll$i
+            dumpui scroll$i || true
+            i=$((i+1))
+          done
           dumpui final
           frame final
           cp /data/local/tmp/frame-final.png /data/local/tmp/settings-about.png 2>/dev/null
@@ -755,7 +764,7 @@ jobs:
             python3 - <<'PYEOF25'
           import os, pathlib
           p = pathlib.Path('harness/scripts/run-pass.sh'); t = p.read_text()
-          WAIT_N = {'stability-in-guest': 480, 'live-control-in-guest': 180}.get(os.environ.get('VARIANT'), 60)
+          WAIT_N = {'stability-in-guest': 480, 'live-control-in-guest': 360}.get(os.environ.get('VARIANT'), 60)
           MARK = 'WIN-STABILITY-END' if WAIT_N == 480 else 'WIN-CAPTURE-END'
           LIVE = os.environ.get('VARIANT') == 'live-control-in-guest'
           old = 'adb_ shell getprop > "$OUT/device-props.txt"'
