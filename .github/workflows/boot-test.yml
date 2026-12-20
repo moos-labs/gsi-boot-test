@@ -1002,6 +1002,20 @@ jobs:
           PY
           nohup python3 /tmp/loki-stream.py > /tmp/loki-stream.log 2>&1 &
           echo "loki streamer pid $!"
+      - name: Realtime VNC screen tunnel (noVNC via cloudflared)
+        if: inputs.variant == 'interactive-live-control'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq websockify novnc > /dev/null 2>&1 || true
+          curl -sL -o /tmp/cloudflared https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-arm64 && chmod +x /tmp/cloudflared
+          nohup websockify --web=/usr/share/novnc 127.0.0.1:6080 127.0.0.1:5901 > /tmp/websockify.log 2>&1 &
+          nohup /tmp/cloudflared tunnel --no-autoupdate --url http://127.0.0.1:6080 > /tmp/cloudflared.log 2>&1 &
+          for i in $(seq 1 30); do URL=$(grep -oE 'https://[a-z-]+\.trycloudflare\.com' /tmp/cloudflared.log | head -1); [ -n "$URL" ] && break; sleep 2; done
+          echo "VNC_URL=$URL/vnc.html?autoconnect=true&resize=scale"
+          curl -s -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/${{ github.repository }}/issues/1/comments \
+            -d "{\"body\": \"VNC-LIVE run ${{ github.run_id }} $URL/vnc.html?autoconnect=true&resize=scale\"}" > /dev/null
       - name: Guest full logcat stream (adb tcp, feeds Loki)
         if: inputs.variant == 'interactive-live-control'
         run: |
@@ -1153,7 +1167,7 @@ jobs:
           EOS
           if [ "$VARIANT" != "interactive-live-control" ]; then nohup bash /tmp/win-capture.sh > /tmp/win-capture.log 2>&1 & fi
           cd harness
-          ./scripts/run-pass.sh control /mnt/romtest/gsi.img full 2>&1 | tee /mnt/romtest/pass.log
+          QEMU_MEM=8192 ./scripts/run-pass.sh control /mnt/romtest/gsi.img full 2>&1 | tee /mnt/romtest/pass.log
           for i in $(seq 1 48); do [ -s /mnt/romtest/out-control/settings-about.png ] && break; grep -aq WIN-CAPTURE-END /mnt/romtest/out-control/serial.log 2>/dev/null && break; grep -aq image-boot_completed /mnt/romtest/out-control/milestones.txt 2>/dev/null || break; sleep 5; done; cat /tmp/win-capture.log || true; grep -a WIN-CAPTURE /mnt/romtest/out-control/serial.log 2>/dev/null | head -5 || true
 
       - name: Image gate verdict (image-boot_completed milestone required)
