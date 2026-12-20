@@ -5,6 +5,12 @@ name: gsi-boot-test
 # now traces (set -x) to /tmp/fetch-diag.txt, evidence md carries
 # its tail + harness HEAD; push-list insertion generic regex;
 # evidence decode guarded on serial.log. Boot config untouched.
+# v32 (2026-12-20): FINAL ROUND (round 1 won by Moos, route
+# shared INS-ROUND-SHARE-001; final = stability + absolute live
+# control, Muhammad judges, do not wait Ins). stability-in-guest:
+# lineage-gated (base boot exits fast), image boot stays up ~30min,
+# health dump + screencap every 5min to serial (WIN-STABILITY-*),
+# host waits <=2400s for WIN-CAPTURE-END. GSI sha gate untouched.
 # v30 (2026-12-20): v29 win-capture 50568569982 clean
 # About, no ANR, but frame unscrolled (ROM below fold),
 # late back on Settings list. ANR Wait tap now hits
@@ -120,7 +126,7 @@ on:
         description: "Lane name (evidence tag)"
         type: choice
         default: baseline
-        options: [baseline, odsign-disable, enforcing-off, postfs-diagnostic, long-budget, odsign-probe, odsign-override, odsign-wrapper, odsign-ldpath, odsign-stop, ldpath-all, ldpath-core, ldpath-min, ldpath-sr, ldpath-si, ldpath-minvf, odsign-setenv, odsign-setenv-wide, win-capture-in-guest, win-control-in-guest]
+        options: [baseline, odsign-disable, enforcing-off, postfs-diagnostic, long-budget, odsign-probe, odsign-override, odsign-wrapper, odsign-ldpath, odsign-stop, ldpath-all, ldpath-core, ldpath-min, ldpath-sr, ldpath-si, ldpath-minvf, odsign-setenv, odsign-setenv-wide, win-capture-in-guest, win-control-in-guest, stability-in-guest]
       selinux_mode:
         description: "SELINUX_MODE for boot pass"
         type: choice
@@ -539,18 +545,81 @@ jobs:
             sed -i 's|chmod 0755 /vendor/etc/harness-evidence.sh|chmod 0755 /vendor/etc/win-control.sh /vendor/etc/harness-evidence.sh|' harness/scripts/run-pass.sh
             grep -n "win-control" harness/scripts/run-pass.sh "$rc" | head
           fi
+          # v32: stability lane (final round). Same winning config;
+          # lineage-gated so base boot exits fast, image boot stays up.
+          if [ "$VARIANT" = "stability-in-guest" ]; then
+            rc=harness/scripts/harness-vendor/zz-harness-serial.rc
+            printf '%s\n' '' 'on init' '    export LD_LIBRARY_PATH /apex/com.android.os.statsd/lib64' '' 'service win-stability /system/bin/sh /vendor/etc/win-stability.sh' '    class late_start' '    user root' '    group root system' '    oneshot' '    disabled' '' 'on property:sys.boot_completed=1' '    start win-stability' >> "$rc"
+            cat > harness/scripts/harness-vendor/win-stability.sh <<'WSEOF'
+          #!/system/bin/sh
+          # v32 stability: image boot stays up ~30 min, health+screencap
+          # every 5 min to serial. Base boot (no lineage prop) exits fast.
+          exec > /dev/ttyAMA0 2>&1
+          frame() {
+            screencap -p /data/local/tmp/frame-$1.png 2>&1
+            echo "WIN-FRAME-BEGIN name=$1 size=$(stat -c %s /data/local/tmp/frame-$1.png 2>/dev/null) sha256=$(sha256sum /data/local/tmp/frame-$1.png 2>/dev/null | cut -d' ' -f1)"
+            base64 /data/local/tmp/frame-$1.png 2>/dev/null | sed "s/^/WINCAP-$1:/"
+            echo "WIN-FRAME-END name=$1"
+          }
+          health() {
+            echo "WIN-STABILITY t=$1 uptime_s=$(cut -d. -f1 /proc/uptime) boot_completed=$(getprop sys.boot_completed) services=$(service list 2>/dev/null | wc -l) system_server=$(pidof system_server 2>/dev/null)"
+            echo "WIN-STABILITY t=$1 focus:"; dumpsys window 2>/dev/null | grep -iE "mCurrentFocus|mFocusedApp" | head -2
+            echo "WIN-STABILITY t=$1 anr_crash_lines=$(logcat -d -t 3000 2>/dev/null | grep -ciE 'ANR in|FATAL EXCEPTION|has died|Process.*has died')"
+            echo "WIN-STABILITY t=$1 mem:"; head -3 /proc/meminfo
+          }
+          echo "WIN-CONTROL-START boot_completed=$(getprop sys.boot_completed) lineage=$(getprop ro.lineage.version)"
+          if [ -z "$(getprop ro.lineage.version)" ]; then
+            echo "WIN-STABILITY base boot, exiting fast"
+            echo "WIN-CAPTURE-END"
+            exit 0
+          fi
+          echo "WIN-STABILITY-START fingerprint=$(getprop ro.system.build.fingerprint) lineage=$(getprop ro.lineage.version) release=$(getprop ro.build.version.release) sdk=$(getprop ro.build.version.sdk) id=$(id)"
+          settings put global device_provisioned 1
+          settings put global user_setup_complete 1
+          settings put secure user_setup_complete 1
+          settings put global hide_error_dialogs 1
+          sleep 10
+          wm dismiss-keyguard 2>/dev/null
+          input keyevent 82 2>/dev/null
+          wm density 110 2>/dev/null
+          am start -a android.settings.DEVICE_INFO_SETTINGS 2>&1 | head -3
+          sleep 15
+          input swipe 640 650 640 150 800 2>/dev/null; sleep 2
+          input swipe 640 650 640 150 800 2>/dev/null; sleep 2
+          input swipe 640 650 640 150 800 2>/dev/null; sleep 3
+          frame about
+          health 0
+          i=1
+          while [ $i -le 6 ]; do
+            sleep 300
+            health $((i*5))
+            frame s$((i*5))
+            i=$((i+1))
+          done
+          cp /data/local/tmp/frame-s30.png /data/local/tmp/settings-about.png 2>/dev/null
+          echo "WIN-CAPTURE-BEGIN size=$(stat -c %s /data/local/tmp/settings-about.png 2>/dev/null) sha256=$(sha256sum /data/local/tmp/settings-about.png 2>/dev/null | cut -d' ' -f1) lineage=$(getprop ro.lineage.version)"
+          base64 /data/local/tmp/settings-about.png 2>/dev/null | sed 's/^/WINCAP:/'
+          echo "WIN-CAPTURE-END"
+          echo "WIN-STABILITY-END minutes=30 uptime_s=$(cut -d. -f1 /proc/uptime) boot_completed=$(getprop sys.boot_completed)"
+          WSEOF
+            python3 -c "import pathlib,re; p=pathlib.Path('harness/scripts/run-pass.sh'); s=p.read_text(); s2,n=re.subn(r'(for f in [^;\n]*zz-harness-serial\.rc[^;\n]*); do', r'\1 win-stability.sh; do', s, count=1); assert n==1 and 'win-stability.sh; do' in s2, 'push list not found'; p.write_text(s2)"
+            grep -q 'win-stability.sh; do' harness/scripts/run-pass.sh || { echo "v32 FATAL win-stability.sh not in vendor push list"; grep -n 'for f in' harness/scripts/run-pass.sh; exit 1; }
+            sed -i 's|chmod 0755 /vendor/etc/harness-evidence.sh|chmod 0755 /vendor/etc/win-stability.sh /vendor/etc/harness-evidence.sh|' harness/scripts/run-pass.sh
+            grep -n "win-stability" harness/scripts/run-pass.sh "$rc" | head
+          fi
           # v25: after image boot_completed, wait for in-guest capture dump
           # before adb prop checks/teardown (50556653700 teardown race).
-          if [ "$VARIANT" = "win-capture-in-guest" ] || [ "$VARIANT" = "win-control-in-guest" ]; then
+          if [ "$VARIANT" = "win-capture-in-guest" ] || [ "$VARIANT" = "win-control-in-guest" ] || [ "$VARIANT" = "stability-in-guest" ]; then
             python3 - <<'PYEOF25'
           import pathlib
           p = pathlib.Path('harness/scripts/run-pass.sh'); t = p.read_text()
           old = 'kill "$LOGCAT_IMAGE_PID" 2>/dev/null || true\n\nadb_ shell getprop'
           assert t.count(old) == 1, t.count(old)
           wait = ('kill "$LOGCAT_IMAGE_PID" 2>/dev/null || true\n'
-                  'log "v25 waiting up to 300s for WIN-CAPTURE-END in serial"\n'
-                  'for i in $(seq 1 60); do grep -aq "WIN-CAPTURE-END" "$OUT/serial.log" 2>/dev/null && break; sleep 5; done\n'
-                  'grep -aq "WIN-CAPTURE-END" "$OUT/serial.log" 2>/dev/null && milestone "$OUT" win-capture-dump-seen "serial WIN-CAPTURE-END present" || milestone "$OUT" win-capture-dump-timeout "no WIN-CAPTURE-END within 300s"\n'
+                  'WAIT_N=60; [ "$VARIANT" = "stability-in-guest" ] && WAIT_N=480\n'
+                  'log "v25/v32 waiting up to $((WAIT_N*5))s for WIN-CAPTURE-END in serial"\n'
+                  'for i in $(seq 1 $WAIT_N); do grep -aq "WIN-STABILITY-END" "$OUT/serial.log" 2>/dev/null && break; [ "$VARIANT" != "stability-in-guest" ] && grep -aq "WIN-CAPTURE-END" "$OUT/serial.log" 2>/dev/null && break; sleep 5; done\n'
+                  'grep -aq "WIN-CAPTURE-END" "$OUT/serial.log" 2>/dev/null && milestone "$OUT" win-capture-dump-seen "serial WIN-CAPTURE-END present" || milestone "$OUT" win-capture-dump-timeout "no WIN-CAPTURE-END within wait"\n'
                   '\nadb_ shell getprop')
           t = t.replace(old, wait, 1)
           p.write_text(t)
@@ -621,6 +690,7 @@ jobs:
           FSTAB_MODE: patch
           USERDATA_MODE: erase
           SCREEN: "off"
+          VARIANT: ${{ inputs.variant || 'push-main' }}
         run: |
           set -o pipefail
           # Win evidence (Muhammad race terms 2026-12-20): on image
