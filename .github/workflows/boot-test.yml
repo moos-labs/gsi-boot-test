@@ -1,5 +1,8 @@
 name: gsi-boot-test
 
+# v41 (2026-12-20): About reached, System UI ANR dialog blocks
+# scroll (50595713862). Tap Wait 340,315 + 270,315 + BACK after
+# 60s settle, then scroll. Direct/keyguard/live kept.
 # v40 (2026-12-20): dump-failed persists, splash only
 # (50592514966). No uiautomator in nav (120s timeouts starve
 # TCG rendering): direct About component + dumpsys focus +
@@ -779,8 +782,15 @@ jobs:
             if [ $((i % 4)) -eq 0 ]; then frame wait$i; launch_about; fi
             i=$((i+1))
           done
-          sleep 30
+          sleep 60
           frame ui0
+          ensure_unlocked pre-anr
+          input tap 340 315 2>/dev/null; echo "WIN-LIVE anr-wait tap 340,315"
+          sleep 20
+          input tap 270 315 2>/dev/null; echo "WIN-LIVE anr-wait tap 270,315"
+          sleep 20
+          input keyevent 4 2>/dev/null; echo "WIN-LIVE anr back focus=$(cur_focus)"
+          sleep 10
           ensure_unlocked pre-scroll
           echo "WIN-LIVE blind-nav focus=$(cur_focus)"
           frame ui1
