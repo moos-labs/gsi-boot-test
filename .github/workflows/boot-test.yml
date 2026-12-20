@@ -1,5 +1,7 @@
 name: gsi-boot-test
 
+# v36 (2026-12-20): v25 wait anchor moved to device-props getprop
+# (harness inserted WINPNG/LIVE_CONTROL blocks; v35 Fetch assert 0).
 # v35 (2026-12-20): picture truncation fix — wm size 800x500,
 # sequenced+checksummed 512-char WINCAP2 chunks, rate-limited,
 # sent twice, decoder dedupes/reports missing; duplicate final
@@ -756,10 +758,9 @@ jobs:
           WAIT_N = {'stability-in-guest': 480, 'live-control-in-guest': 180}.get(os.environ.get('VARIANT'), 60)
           MARK = 'WIN-STABILITY-END' if WAIT_N == 480 else 'WIN-CAPTURE-END'
           LIVE = os.environ.get('VARIANT') == 'live-control-in-guest'
-          old = 'kill "$LOGCAT_IMAGE_PID" 2>/dev/null || true\n\nadb_ shell getprop'
+          old = 'adb_ shell getprop > "$OUT/device-props.txt"'
           assert t.count(old) == 1, t.count(old)
-          wait = ('kill "$LOGCAT_IMAGE_PID" 2>/dev/null || true\n'
-                  f'WAIT_N={WAIT_N}\n'
+          wait = (f'WAIT_N={WAIT_N}\n'
                   f'log "v25/v33 waiting up to $((WAIT_N*5))s for {MARK} in serial"\n'
                   f'for i in $(seq 1 $WAIT_N); do grep -aq "{MARK}" "$OUT/serial.log" 2>/dev/null && break; sleep 5; done\n'
                   'grep -aq "WIN-CAPTURE-END" "$OUT/serial.log" 2>/dev/null && milestone "$OUT" win-capture-dump-seen "serial WIN-CAPTURE-END present" || milestone "$OUT" win-capture-dump-timeout "no WIN-CAPTURE-END within wait"\n')
@@ -771,7 +772,7 @@ jobs:
                   'for i in $(seq 1 24); do grep -aq "LIVE-PROOF-$NONCE_EXPECT-0-1-" "$OUT/hvc-console.log" 2>/dev/null && break; sleep 5; done\n'
                   'grep -a "LIVE-PROOF-" "$OUT/hvc-console.log" 2>/dev/null | tail -3 || true\n'
                   'grep -aq "LIVE-PROOF-$NONCE_EXPECT-0-1-" "$OUT/hvc-console.log" 2>/dev/null && milestone "$OUT" live-control-proof "guest computed $NONCE_EXPECT on hvc1" || milestone "$OUT" live-control-timeout "no reply 120s"\n')
-          wait += '\nadb_ shell getprop'
+          wait += old
           t = t.replace(old, wait, 1)
           p.write_text(t)
           print('v25 capture wait patch applied')
