@@ -1,5 +1,8 @@
 name: gsi-boot-test
 
+# v48 (2026-12-20): v47 overscroll+ANR over About, no ROM
+# row. Screencap-only at top+5 small-swipe stops, dump all
+# saved frames at end; ANR during dump cannot cover them.
 # v47 (2026-12-20): v46 About focused then frame-dump
 # minutes/sleeps -> Settings exits, launcher frames, no
 # ROM row. No dumps before/between swipes; relaunch check
@@ -839,17 +842,20 @@ jobs:
           ensure_unlocked pre-scroll
           case "$(cur_focus)" in *com.android.settings*) echo "WIN-LIVE pre-scroll settings ok";; *) echo "WIN-LIVE pre-scroll relaunch focus=$(cur_focus)"; launch_about; sleep 5;; esac
           echo "WIN-LIVE blind-nav focus=$(cur_focus)"
+          cap() { screencap -p /data/local/tmp/frame-$1.png 2>&1; echo "WIN-CAP name=$1 size=$(stat -c %s /data/local/tmp/frame-$1.png 2>/dev/null) focus=$(cur_focus)"; }
+          cap top
           i=1
-          while [ $i -le 4 ]; do
-            input swipe 400 420 400 120 1200 2>/dev/null
-            sleep 8
-            echo "WIN-LIVE swipe scroll=$i focus=$(cur_focus)"
+          while [ $i -le 5 ]; do
+            input swipe 400 380 400 220 1000 2>/dev/null
+            sleep 6
+            cap s$i
             i=$((i+1))
           done
-          frame scrolled
-          input swipe 400 420 400 120 1200 2>/dev/null; sleep 8
-          input swipe 400 420 400 120 1200 2>/dev/null; sleep 8
-          echo "WIN-LIVE post-scrolled swipes focus=$(cur_focus)"
+          for n in top s1 s2 s3 s4 s5; do
+            echo "WIN-FRAME-BEGIN name=$n size=$(stat -c %s /data/local/tmp/frame-$n.png 2>/dev/null) sha256=$(sha256sum /data/local/tmp/frame-$n.png 2>/dev/null | cut -d' ' -f1)"
+            dump2 "$n" /data/local/tmp/frame-$n.png
+            echo "WIN-FRAME-END name=$n"
+          done
           echo "WIN-LIVE version frame no-tap focus=$(cur_focus)"
           frame version
           frame final
