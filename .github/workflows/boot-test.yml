@@ -1,5 +1,9 @@
 name: gsi-boot-test
 
+# v47 (2026-12-20): v46 About focused then frame-dump
+# minutes/sleeps -> Settings exits, launcher frames, no
+# ROM row. No dumps before/between swipes; relaunch check
+# pre-scroll, 4 swipes, frame, 2 swipes, frame x2.
 # v46 (2026-12-20): v45 tall geom never applied (800x500,
 # wm outputs empty), Settings exits during sleep60+
 # settle120, swipe y1400 off-display, tap/BACK exit.
@@ -823,9 +827,7 @@ jobs:
             if [ $((i % 4)) -eq 0 ]; then frame wait$i; launch_about; fi
             i=$((i+1))
           done
-          frame focused
-          sleep 10
-          frame ui0
+          echo "WIN-LIVE v47 no pre-scroll dumps focus=$(cur_focus)"
           ensure_unlocked pre-anr
           case "$ANR_MODE" in
             close) input tap 340 275 2>/dev/null; echo "WIN-LIVE anr-close tap 340,275"; sleep 20; input tap 270 275 2>/dev/null; echo "WIN-LIVE anr-close tap 270,275"; sleep 20;;
@@ -835,18 +837,19 @@ jobs:
           echo "WIN-LIVE anr mode=$ANR_MODE no-relaunch settle10 focus=$(cur_focus)"
           sleep 10
           ensure_unlocked pre-scroll
+          case "$(cur_focus)" in *com.android.settings*) echo "WIN-LIVE pre-scroll settings ok";; *) echo "WIN-LIVE pre-scroll relaunch focus=$(cur_focus)"; launch_about; sleep 5;; esac
           echo "WIN-LIVE blind-nav focus=$(cur_focus)"
-          frame ui1
           i=1
-          while [ $i -le 6 ]; do
-            ensure_unlocked "scroll$i"
-            input swipe 400 420 400 120 1500 2>/dev/null
-            sleep 12
-            echo "WIN-LIVE small-swipe scroll=$i focus=$(cur_focus)"
-            frame scroll$i
+          while [ $i -le 4 ]; do
+            input swipe 400 420 400 120 1200 2>/dev/null
+            sleep 8
+            echo "WIN-LIVE swipe scroll=$i focus=$(cur_focus)"
             i=$((i+1))
           done
           frame scrolled
+          input swipe 400 420 400 120 1200 2>/dev/null; sleep 8
+          input swipe 400 420 400 120 1200 2>/dev/null; sleep 8
+          echo "WIN-LIVE post-scrolled swipes focus=$(cur_focus)"
           echo "WIN-LIVE version frame no-tap focus=$(cur_focus)"
           frame version
           frame final
