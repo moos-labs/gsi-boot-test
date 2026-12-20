@@ -241,7 +241,7 @@ env:
 
 jobs:
   boot:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-24.04-arm
     timeout-minutes: 180
     steps:
       - name: Environment evidence
