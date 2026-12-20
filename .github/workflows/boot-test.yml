@@ -1,5 +1,9 @@
 name: gsi-boot-test
 
+# v43 (2026-12-20): v42 relaunch->loading/launcher, version
+# missed. NO relaunch after ANR; settle 120s, frame, 16 slow
+# small swipes 300->180/1500ms settle20 frame EVERY swipe;
+# density80 font0.8; WAIT_N live 720; dispatch stage=3600.
 # v42 (2026-12-20): v41 BACK exited Settings, scrolls on
 # launcher (50598547731). Drop BACK; relaunch About after
 # Wait taps, settle, frame, scroll. Dispatch stage=2400.
@@ -770,8 +774,8 @@ jobs:
           locksettings get-disabled 2>&1 | head -2
           sleep 10
           unlock_full early
-          wm density 90 2>/dev/null
-          settings put system font_scale 0.85 2>/dev/null
+          wm density 80 2>/dev/null
+          settings put system font_scale 0.8 2>/dev/null
           echo "WIN-LIVE wm size=$(wm size 2>/dev/null) density=$(wm density 2>/dev/null) font_scale=$(settings get system font_scale 2>/dev/null)"
           launch_about
           i=1
@@ -792,20 +796,18 @@ jobs:
           sleep 20
           input tap 270 315 2>/dev/null; echo "WIN-LIVE anr-wait tap 270,315"
           sleep 20
-          echo "WIN-LIVE anr no-back focus=$(cur_focus)"
-          launch_about
-          sleep 30
+          echo "WIN-LIVE anr no-relaunch settle120 focus=$(cur_focus)"
+          sleep 120
           ensure_unlocked pre-scroll
           echo "WIN-LIVE blind-nav focus=$(cur_focus)"
           frame ui1
           i=1
-          while [ $i -le 12 ]; do
+          while [ $i -le 16 ]; do
             ensure_unlocked "scroll$i"
-            input swipe 400 470 400 30 1200 2>/dev/null
-            sleep 4
-            case $i in 3|6|9) input keyevent 93 2>/dev/null; sleep 2; input keyevent 93 2>/dev/null; echo "WIN-LIVE page-down scroll=$i";; esac
-            sleep 4
-            if [ $((i % 2)) -eq 0 ]; then frame scroll$i; fi
+            input swipe 400 300 400 180 1500 2>/dev/null
+            sleep 20
+            echo "WIN-LIVE small-swipe scroll=$i focus=$(cur_focus)"
+            frame scroll$i
             i=$((i+1))
           done
           frame scrolled
@@ -832,7 +834,7 @@ jobs:
             python3 - <<'PYEOF25'
           import os, pathlib
           p = pathlib.Path('harness/scripts/run-pass.sh'); t = p.read_text()
-          WAIT_N = {'stability-in-guest': 480, 'live-control-in-guest': 360}.get(os.environ.get('VARIANT'), 60)
+          WAIT_N = {'stability-in-guest': 480, 'live-control-in-guest': 720}.get(os.environ.get('VARIANT'), 60)
           MARK = 'WIN-STABILITY-END' if WAIT_N == 480 else 'WIN-CAPTURE-END'
           LIVE = os.environ.get('VARIANT') == 'live-control-in-guest'
           old = 'adb_ shell getprop > "$OUT/device-props.txt"'
