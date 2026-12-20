@@ -1167,7 +1167,7 @@ jobs:
           EOS
           if [ "$VARIANT" != "interactive-live-control" ]; then nohup bash /tmp/win-capture.sh > /tmp/win-capture.log 2>&1 & fi
           cd harness
-          sed -i 's/ -device ramfb//' harness/scripts/vm.sh; grep -c ramfb harness/scripts/vm.sh; QEMU_MEM=8192 QEMU_SMP=3 ./scripts/run-pass.sh control /mnt/romtest/gsi.img full 2>&1 | tee /mnt/romtest/pass.log
+          sed -i 's/ -device ramfb//' harness/scripts/vm.sh; grep -c ramfb harness/scripts/vm.sh || true; QEMU_MEM=8192 QEMU_SMP=3 ./scripts/run-pass.sh control /mnt/romtest/gsi.img full 2>&1 | tee /mnt/romtest/pass.log
           for i in $(seq 1 48); do [ -s /mnt/romtest/out-control/settings-about.png ] && break; grep -aq WIN-CAPTURE-END /mnt/romtest/out-control/serial.log 2>/dev/null && break; grep -aq image-boot_completed /mnt/romtest/out-control/milestones.txt 2>/dev/null || break; sleep 5; done; cat /tmp/win-capture.log || true; grep -a WIN-CAPTURE /mnt/romtest/out-control/serial.log 2>/dev/null | head -5 || true
 
       - name: Image gate verdict (image-boot_completed milestone required)
