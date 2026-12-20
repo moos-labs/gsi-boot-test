@@ -1,6 +1,9 @@
 name: gsi-boot-test
 
-# v34 (2026-12-20): live-control-in-guest — uiautomator-guided
+# v35 (2026-12-20): picture truncation fix — wm size 800x500,
+# sequenced+checksummed 512-char WINCAP2 chunks, rate-limited,
+# sent twice, decoder dedupes/reports missing; duplicate final
+# WINCAP dump dropped. v34 (2026-12-20): live-control-in-guest — uiautomator-guided
 # nav (dump/bounds/tap/scroll-until-version, DPAD fallback)
 # + host computed-nonce proof typed into hvc1 root shell
 # (harness vm.sh socket+fifo already existed; unused by us).
@@ -445,10 +448,18 @@ jobs:
           # did not persist base->image, image boot skipped capture
           # (50554078690). Evidence assembly takes the LAST dump = image.
           exec > /dev/ttyAMA0 2>&1
+          wm size 800x500 2>/dev/null
+          dump2() {
+            base64 "$2" 2>/dev/null | tr -d '\n' > /data/local/tmp/d.b64
+            awk -v name="$1" 'BEGIN{for(i=0;i<256;i++)ord[sprintf("%c",i)]=i} {s=$0;n=length(s);total=int((n+511)/512);for(k=0;k<total;k++){c=substr(s,k*512+1,512);h=0;for(j=1;j<=length(c);j++)h=(h*31+ord[substr(c,j,1)])%100000000;printf "WINCAP2-%s:%d/%d:%08d:%s\n",name,k,total,h,c}}' /data/local/tmp/d.b64 > /data/local/tmp/d.chunks
+            echo "WIN-DUMP2 name=$1 chunks=$(wc -l < /data/local/tmp/d.chunks) b64bytes=$(wc -c < /data/local/tmp/d.b64)"
+            awk '{a[NR]=$0} END{for(i=NR;i>0;i--)print a[i]}' /data/local/tmp/d.chunks > /data/local/tmp/d.rev
+            for f in /data/local/tmp/d.chunks /data/local/tmp/d.rev; do i=0; while IFS= read -r line; do echo "$line"; i=$((i+1)); if [ $((i % 25)) -eq 0 ]; then sleep 1; fi; done < "$f"; sleep 2; done
+          }
           echo "WIN-CAPTURE-START boot_completed=$(getprop sys.boot_completed) fingerprint=$(getprop ro.system.build.fingerprint)"
           screencap -p /data/local/tmp/frame-pre.png 2>&1
           echo "WIN-FRAME-BEGIN name=pre size=$(stat -c %s /data/local/tmp/frame-pre.png 2>/dev/null) sha256=$(sha256sum /data/local/tmp/frame-pre.png 2>/dev/null | cut -d' ' -f1)"
-          base64 /data/local/tmp/frame-pre.png 2>/dev/null | sed 's/^/WINCAP-pre:/'
+          dump2 pre /data/local/tmp/frame-pre.png
           echo "WIN-FRAME-END name=pre"
           settings put global device_provisioned 1
           settings put global user_setup_complete 1
@@ -462,26 +473,26 @@ jobs:
           sleep 5
           am start -a android.settings.DEVICE_INFO_SETTINGS 2>&1 | head -5
           sleep 15
-          input swipe 640 650 640 150 800 2>/dev/null
+          input swipe 400 420 400 80 800 2>/dev/null
           sleep 2
-          input swipe 640 650 640 150 800 2>/dev/null
+          input swipe 400 420 400 80 800 2>/dev/null
           sleep 2
-          input swipe 640 650 640 150 800 2>/dev/null
+          input swipe 400 420 400 80 800 2>/dev/null
           sleep 3
           screencap -p /data/local/tmp/settings-about.png 2>&1
           ls -l /data/local/tmp/settings-about.png
           echo "WIN-CAPTURE-BEGIN size=$(stat -c %s /data/local/tmp/settings-about.png 2>/dev/null) sha256=$(sha256sum /data/local/tmp/settings-about.png 2>/dev/null | cut -d' ' -f1) lineage=$(getprop ro.lineage.version) release=$(getprop ro.build.version.release) fingerprint=$(getprop ro.system.build.fingerprint)"
-          base64 /data/local/tmp/settings-about.png 2>/dev/null | sed 's/^/WINCAP:/'
+          echo "WIN-CAPTURE payload=frame-dump2 (v35, no duplicate)"
           sleep 20
-          input swipe 640 650 640 150 800 2>/dev/null
+          input swipe 400 420 400 80 800 2>/dev/null
           sleep 2
-          input swipe 640 650 640 150 800 2>/dev/null
+          input swipe 400 420 400 80 800 2>/dev/null
           sleep 2
-          input swipe 640 650 640 150 800 2>/dev/null
+          input swipe 400 420 400 80 800 2>/dev/null
           sleep 3
           screencap -p /data/local/tmp/frame-late.png 2>&1
           echo "WIN-FRAME-BEGIN name=late size=$(stat -c %s /data/local/tmp/frame-late.png 2>/dev/null) sha256=$(sha256sum /data/local/tmp/frame-late.png 2>/dev/null | cut -d' ' -f1)"
-          base64 /data/local/tmp/frame-late.png 2>/dev/null | sed 's/^/WINCAP-late:/'
+          dump2 late /data/local/tmp/frame-late.png
           echo "WIN-FRAME-END name=late"
           echo "WIN-CAPTURE-END"
           WCEOF
@@ -499,10 +510,18 @@ jobs:
           # v24 in-guest control: proof dump + setup-complete + Settings
           # About + frames pre/t0/t15/t30, base64 to serial. Every boot.
           exec > /dev/ttyAMA0 2>&1
+          wm size 800x500 2>/dev/null
+          dump2() {
+            base64 "$2" 2>/dev/null | tr -d '\n' > /data/local/tmp/d.b64
+            awk -v name="$1" 'BEGIN{for(i=0;i<256;i++)ord[sprintf("%c",i)]=i} {s=$0;n=length(s);total=int((n+511)/512);for(k=0;k<total;k++){c=substr(s,k*512+1,512);h=0;for(j=1;j<=length(c);j++)h=(h*31+ord[substr(c,j,1)])%100000000;printf "WINCAP2-%s:%d/%d:%08d:%s\n",name,k,total,h,c}}' /data/local/tmp/d.b64 > /data/local/tmp/d.chunks
+            echo "WIN-DUMP2 name=$1 chunks=$(wc -l < /data/local/tmp/d.chunks) b64bytes=$(wc -c < /data/local/tmp/d.b64)"
+            awk '{a[NR]=$0} END{for(i=NR;i>0;i--)print a[i]}' /data/local/tmp/d.chunks > /data/local/tmp/d.rev
+            for f in /data/local/tmp/d.chunks /data/local/tmp/d.rev; do i=0; while IFS= read -r line; do echo "$line"; i=$((i+1)); if [ $((i % 25)) -eq 0 ]; then sleep 1; fi; done < "$f"; sleep 2; done
+          }
           frame() {
             screencap -p /data/local/tmp/frame-$1.png 2>&1
             echo "WIN-FRAME-BEGIN name=$1 size=$(stat -c %s /data/local/tmp/frame-$1.png 2>/dev/null) sha256=$(sha256sum /data/local/tmp/frame-$1.png 2>/dev/null | cut -d' ' -f1)"
-            base64 /data/local/tmp/frame-$1.png 2>/dev/null | sed "s/^/WINCAP-$1:/"
+            dump2 "$1" /data/local/tmp/frame-$1.png
             echo "WIN-FRAME-END name=$1"
           }
           echo "WIN-CONTROL-START boot_completed=$(getprop sys.boot_completed)"
@@ -527,25 +546,25 @@ jobs:
           frame t0
           sleep 15
           frame t15
-          input swipe 640 650 640 150 800 2>/dev/null
+          input swipe 400 420 400 80 800 2>/dev/null
           sleep 2
-          input swipe 640 650 640 150 800 2>/dev/null
+          input swipe 400 420 400 80 800 2>/dev/null
           sleep 2
-          input swipe 640 650 640 150 800 2>/dev/null
+          input swipe 400 420 400 80 800 2>/dev/null
           sleep 3
           frame t30
           sleep 15
-          input swipe 640 650 640 150 800 2>/dev/null
+          input swipe 400 420 400 80 800 2>/dev/null
           sleep 2
-          input swipe 640 650 640 150 800 2>/dev/null
+          input swipe 400 420 400 80 800 2>/dev/null
           sleep 2
-          input swipe 640 650 640 150 800 2>/dev/null
+          input swipe 400 420 400 80 800 2>/dev/null
           sleep 3
           frame t60
           echo "WIN-CONTROL focus-after:"; dumpsys window 2>/dev/null | grep -iE "mCurrentFocus|mFocusedApp" | head -4
           cp /data/local/tmp/frame-t60.png /data/local/tmp/settings-about.png 2>/dev/null
           echo "WIN-CAPTURE-BEGIN size=$(stat -c %s /data/local/tmp/settings-about.png 2>/dev/null) sha256=$(sha256sum /data/local/tmp/settings-about.png 2>/dev/null | cut -d' ' -f1) lineage=$(getprop ro.lineage.version) release=$(getprop ro.build.version.release) fingerprint=$(getprop ro.system.build.fingerprint)"
-          base64 /data/local/tmp/settings-about.png 2>/dev/null | sed 's/^/WINCAP:/'
+          echo "WIN-CAPTURE payload=frame-dump2 (v35, no duplicate)"
           echo "WIN-CAPTURE-END"
           echo "WIN-CONTROL-END"
           WGEOF
@@ -564,10 +583,18 @@ jobs:
           # v32 stability: image boot stays up ~30 min, health+screencap
           # every 5 min to serial. Base boot (no lineage prop) exits fast.
           exec > /dev/ttyAMA0 2>&1
+          wm size 800x500 2>/dev/null
+          dump2() {
+            base64 "$2" 2>/dev/null | tr -d '\n' > /data/local/tmp/d.b64
+            awk -v name="$1" 'BEGIN{for(i=0;i<256;i++)ord[sprintf("%c",i)]=i} {s=$0;n=length(s);total=int((n+511)/512);for(k=0;k<total;k++){c=substr(s,k*512+1,512);h=0;for(j=1;j<=length(c);j++)h=(h*31+ord[substr(c,j,1)])%100000000;printf "WINCAP2-%s:%d/%d:%08d:%s\n",name,k,total,h,c}}' /data/local/tmp/d.b64 > /data/local/tmp/d.chunks
+            echo "WIN-DUMP2 name=$1 chunks=$(wc -l < /data/local/tmp/d.chunks) b64bytes=$(wc -c < /data/local/tmp/d.b64)"
+            awk '{a[NR]=$0} END{for(i=NR;i>0;i--)print a[i]}' /data/local/tmp/d.chunks > /data/local/tmp/d.rev
+            for f in /data/local/tmp/d.chunks /data/local/tmp/d.rev; do i=0; while IFS= read -r line; do echo "$line"; i=$((i+1)); if [ $((i % 25)) -eq 0 ]; then sleep 1; fi; done < "$f"; sleep 2; done
+          }
           frame() {
             screencap -p /data/local/tmp/frame-$1.png 2>&1
             echo "WIN-FRAME-BEGIN name=$1 size=$(stat -c %s /data/local/tmp/frame-$1.png 2>/dev/null) sha256=$(sha256sum /data/local/tmp/frame-$1.png 2>/dev/null | cut -d' ' -f1)"
-            base64 /data/local/tmp/frame-$1.png 2>/dev/null | sed "s/^/WINCAP-$1:/"
+            dump2 "$1" /data/local/tmp/frame-$1.png
             echo "WIN-FRAME-END name=$1"
           }
           health() {
@@ -593,9 +620,9 @@ jobs:
           wm density 110 2>/dev/null
           am start -a android.settings.DEVICE_INFO_SETTINGS 2>&1 | head -3
           sleep 15
-          input swipe 640 650 640 150 800 2>/dev/null; sleep 2
-          input swipe 640 650 640 150 800 2>/dev/null; sleep 2
-          input swipe 640 650 640 150 800 2>/dev/null; sleep 3
+          input swipe 400 420 400 80 800 2>/dev/null; sleep 2
+          input swipe 400 420 400 80 800 2>/dev/null; sleep 2
+          input swipe 400 420 400 80 800 2>/dev/null; sleep 3
           frame about
           health 0
           i=1
@@ -607,7 +634,7 @@ jobs:
           done
           cp /data/local/tmp/frame-s30.png /data/local/tmp/settings-about.png 2>/dev/null
           echo "WIN-CAPTURE-BEGIN size=$(stat -c %s /data/local/tmp/settings-about.png 2>/dev/null) sha256=$(sha256sum /data/local/tmp/settings-about.png 2>/dev/null | cut -d' ' -f1) lineage=$(getprop ro.lineage.version)"
-          base64 /data/local/tmp/settings-about.png 2>/dev/null | sed 's/^/WINCAP:/'
+          echo "WIN-CAPTURE payload=frame-dump2 (v35, no duplicate)"
           echo "WIN-CAPTURE-END"
           echo "WIN-STABILITY-END minutes=30 uptime_s=$(cut -d. -f1 /proc/uptime) boot_completed=$(getprop sys.boot_completed)"
           WSEOF
@@ -625,10 +652,18 @@ jobs:
           #!/system/bin/sh
           # v34 uiautomator-guided Settings>About>version nav. Lineage-gated.
           exec > /dev/ttyAMA0 2>&1
+          wm size 800x500 2>/dev/null
+          dump2() {
+            base64 "$2" 2>/dev/null | tr -d '\n' > /data/local/tmp/d.b64
+            awk -v name="$1" 'BEGIN{for(i=0;i<256;i++)ord[sprintf("%c",i)]=i} {s=$0;n=length(s);total=int((n+511)/512);for(k=0;k<total;k++){c=substr(s,k*512+1,512);h=0;for(j=1;j<=length(c);j++)h=(h*31+ord[substr(c,j,1)])%100000000;printf "WINCAP2-%s:%d/%d:%08d:%s\n",name,k,total,h,c}}' /data/local/tmp/d.b64 > /data/local/tmp/d.chunks
+            echo "WIN-DUMP2 name=$1 chunks=$(wc -l < /data/local/tmp/d.chunks) b64bytes=$(wc -c < /data/local/tmp/d.b64)"
+            awk '{a[NR]=$0} END{for(i=NR;i>0;i--)print a[i]}' /data/local/tmp/d.chunks > /data/local/tmp/d.rev
+            for f in /data/local/tmp/d.chunks /data/local/tmp/d.rev; do i=0; while IFS= read -r line; do echo "$line"; i=$((i+1)); if [ $((i % 25)) -eq 0 ]; then sleep 1; fi; done < "$f"; sleep 2; done
+          }
           frame() {
             screencap -p /data/local/tmp/frame-$1.png 2>&1
             echo "WIN-FRAME-BEGIN name=$1 size=$(stat -c %s /data/local/tmp/frame-$1.png 2>/dev/null) sha256=$(sha256sum /data/local/tmp/frame-$1.png 2>/dev/null | cut -d' ' -f1)"
-            base64 /data/local/tmp/frame-$1.png 2>/dev/null | sed "s/^/WINCAP-$1:/"
+            dump2 "$1" /data/local/tmp/frame-$1.png
             echo "WIN-FRAME-END name=$1"
           }
           dumpui() {
@@ -683,7 +718,7 @@ jobs:
                 frame version
                 break
               fi
-              input swipe 640 650 640 150 800 2>/dev/null
+              input swipe 400 420 400 80 800 2>/dev/null
               sleep 3
               frame scroll$i
               i=$((i+1))
@@ -695,15 +730,15 @@ jobs:
             input keyevent 66 2>/dev/null
             sleep 8
             frame dpad1
-            input swipe 640 650 640 150 800 2>/dev/null; sleep 2
-            input swipe 640 650 640 150 800 2>/dev/null; sleep 3
+            input swipe 400 420 400 80 800 2>/dev/null; sleep 2
+            input swipe 400 420 400 80 800 2>/dev/null; sleep 3
             frame dpad2
           fi
           dumpui final
           frame final
           cp /data/local/tmp/frame-final.png /data/local/tmp/settings-about.png 2>/dev/null
           echo "WIN-CAPTURE-BEGIN size=$(stat -c %s /data/local/tmp/settings-about.png 2>/dev/null) sha256=$(sha256sum /data/local/tmp/settings-about.png 2>/dev/null | cut -d' ' -f1) lineage=$(getprop ro.lineage.version) release=$(getprop ro.build.version.release)"
-          base64 /data/local/tmp/settings-about.png 2>/dev/null | sed 's/^/WINCAP:/'
+          echo "WIN-CAPTURE payload=frame-dump2 (v35, no duplicate)"
           echo "WIN-CAPTURE-END"
           echo "WIN-LIVE-END"
           WLEOF
@@ -955,9 +990,23 @@ jobs:
           frames = re.findall(r'WIN-FRAME-BEGIN name=(\w+) size=(\d+) sha256=([0-9a-f]+).*?\n(.*?)WIN-FRAME-END', data, re.S)
           print(f'win frames in serial: {len(frames)}')
           for name, size, sha, body in frames:
-              chunks = re.findall(r'WINCAP-' + name + r':([A-Za-z0-9+/=]+)', body)
+              parts = {}
+              total = None
+              for seq, tot, ck, chunk in re.findall(r'WINCAP2-' + name + r':(\d+)/(\d+):(\d{8}):([A-Za-z0-9+/=]+)', body):
+                  total = int(tot)
+                  h = 0
+                  for ch in chunk: h = (h * 31 + ord(ch)) % 100000000
+                  if h == int(ck): parts[int(seq)] = chunk
+                  else: print(f'frame {name} chunk {seq} checksum mismatch')
+              if total is not None:
+                  missing = [i for i in range(total) if i not in parts]
+                  print(f'frame {name} wincap2 {len(parts)}/{total} chunks missing={missing[:20]}')
+                  if missing: continue
+                  b64 = ''.join(parts[i] for i in range(total))
+              else:
+                  b64 = ''.join(re.findall(r'WINCAP-' + name + r':([A-Za-z0-9+/=]+)', body))
               try:
-                  png = base64.b64decode(''.join(chunks), validate=True)
+                  png = base64.b64decode(b64, validate=True)
               except Exception as e:
                   print('frame decode failed', name, e); continue
               ok = png[:8] == b'\x89PNG\r\n\x1a\n' and len(png) == int(size) and hashlib.sha256(png).hexdigest() == sha
@@ -976,6 +1025,11 @@ jobs:
               print(f'dump size={len(png)} expected={size} sha_ok={hashlib.sha256(png).hexdigest()==sha} png={png[:8]}')
               if ok:
                   open(sys.argv[2], 'wb').write(png); print('settings-about.png assembled from serial'); break
+          if not os.path.exists(sys.argv[2]):
+              import glob
+              fr = sorted(glob.glob(os.path.join(os.path.dirname(sys.argv[2]), 'frame-*.png')), key=os.path.getmtime)
+              if fr:
+                  import shutil; shutil.copy(fr[-1], sys.argv[2]); print('settings-about.png = last frame', fr[-1])
           PYEOF9
           fi
           ls -l "$OUT/settings-about.png" 2>/dev/null || echo "no settings-about.png (win evidence absent)"
