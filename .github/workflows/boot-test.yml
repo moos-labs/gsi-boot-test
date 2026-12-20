@@ -294,7 +294,8 @@ jobs:
           trap 'rc=$?; echo "FETCH-EXIT rc=$rc" >> /tmp/fetch-diag.txt; sleep 2; exit $rc' EXIT
           echo "variant=$VARIANT extra_vendor_props=$EXTRA_VENDOR_PROPS evidence_trigger=$EVIDENCE_TRIGGER anr_mode=$ANR_MODE geom=$GEOM"
           echo "- variant: $VARIANT" >> "$GITHUB_STEP_SUMMARY"
-          git clone --depth 1 "$HARNESS_REPO" harness
+          git clone "$HARNESS_REPO" harness
+          git -C harness checkout -q 71586dc1d40fb5d7f1b90f204539e423aef8516b
           echo "harness_head=$(git -C harness rev-parse HEAD)" >> /tmp/fetch-diag.txt
           git -C harness rev-parse HEAD
           echo "harness commit: $(git -C harness rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
