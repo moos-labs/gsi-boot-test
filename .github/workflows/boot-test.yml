@@ -1,5 +1,9 @@
 name: gsi-boot-test
 
+# v40 (2026-12-20): dump-failed persists, splash only
+# (50592514966). No uiautomator in nav (120s timeouts starve
+# TCG rendering): direct About component + dumpsys focus +
+# font_scale 0.85 + blind scroll/tap. Keyguard/live kept.
 # v39 (2026-12-20): About top clean, scroll did not advance,
 # version below fold. Fresh dump after tap, 12x full-height
 # swipe, PAGE_DOWN x6, frame every 2, tap version row.
@@ -674,8 +678,14 @@ jobs:
             for f in /data/local/tmp/d.chunks /data/local/tmp/d.rev; do i=0; while IFS= read -r line; do echo "$line"; i=$((i+1)); if [ $((i % 25)) -eq 0 ]; then sleep 1; fi; done < "$f"; sleep 2; done
           }
           launch_about() {
-            am start -n com.android.settings/.Settings\$MyDeviceInfoActivity 2>&1 | head -3
+            am start -n com.android.settings/com.android.settings.Settings\$MyDeviceInfoActivity 2>&1 | head -3
+            sleep 8
+            case "$(cur_focus)" in *com.android.settings*) echo "WIN-LIVE about-route=component focus=$(cur_focus)"; return 0;; esac
+            am start -n com.android.settings/.deviceinfo.MyDeviceInfoActivity 2>&1 | head -3
+            sleep 8
+            case "$(cur_focus)" in *com.android.settings*) echo "WIN-LIVE about-route=deviceinfo focus=$(cur_focus)"; return 0;; esac
             am start -a android.settings.DEVICE_INFO_SETTINGS 2>&1 | head -3
+            echo "WIN-LIVE about-route=action focus=$(cur_focus)"
           }
           cur_focus() { dumpsys window windows 2>/dev/null | grep -m1 mCurrentFocus; }
           keyguard_up() {
@@ -755,7 +765,8 @@ jobs:
           sleep 10
           unlock_full early
           wm density 90 2>/dev/null
-          echo "WIN-LIVE wm size=$(wm size 2>/dev/null) density=$(wm density 2>/dev/null)"
+          settings put system font_scale 0.85 2>/dev/null
+          echo "WIN-LIVE wm size=$(wm size 2>/dev/null) density=$(wm density 2>/dev/null) font_scale=$(settings get system font_scale 2>/dev/null)"
           launch_about
           i=1
           while [ $i -le 16 ]; do
@@ -768,40 +779,27 @@ jobs:
             if [ $((i % 4)) -eq 0 ]; then frame wait$i; launch_about; fi
             i=$((i+1))
           done
-          sleep 20
+          sleep 30
           frame ui0
-          ensure_unlocked pre-tap
-          dumpui open || echo "WIN-UI dump still failing, scroll series anyway"
-          if ! taptext "About device" && ! taptext "About phone"; then
-            echo "WIN-UI tap retry after unlock focus=$(cur_focus)"
-            unlock_full tap-retry; launch_about; sleep 15; ensure_unlocked tap-retry2
-            dumpui open2 || true
-            taptext "About device" || taptext "About phone" || echo "WIN-UI no-about-row (direct About or dump fail)"
-          fi
-          sleep 15
-          dumpui about-top || true
+          ensure_unlocked pre-scroll
+          echo "WIN-LIVE blind-nav focus=$(cur_focus)"
           frame ui1
           i=1
           while [ $i -le 12 ]; do
-            if [ -s /data/local/tmp/ui.xml ] && grep -qE 'text="(LineageOS version|Android version)"' /data/local/tmp/ui.xml; then
-              echo "WIN-UI version-visible scroll=$i"
-              frame version-row
-              taptext "LineageOS version" || taptext "Android version" || echo "WIN-UI version-row tap-miss"
-              sleep 10
-              dumpui version-page || true
-              frame version
-              break
-            fi
             ensure_unlocked "scroll$i"
             input swipe 400 470 400 30 1200 2>/dev/null
             sleep 4
-            case $i in 3|6|9) input keyevent 93 2>/dev/null; sleep 2; input keyevent 93 2>/dev/null; echo "WIN-UI page-down scroll=$i";; esac
+            case $i in 3|6|9) input keyevent 93 2>/dev/null; sleep 2; input keyevent 93 2>/dev/null; echo "WIN-LIVE page-down scroll=$i";; esac
             sleep 4
-            dumpui scroll$i || true
             if [ $((i % 2)) -eq 0 ]; then frame scroll$i; fi
             i=$((i+1))
           done
-          dumpui final
+          frame scrolled
+          ensure_unlocked pre-version-tap
+          input tap 400 400 2>/dev/null; echo "WIN-LIVE version-area tap 400,400 focus=$(cur_focus)"
+          sleep 12
+          frame version
+          input keyevent 4 2>/dev/null; sleep 6
           frame final
           cp /data/local/tmp/frame-final.png /data/local/tmp/settings-about.png 2>/dev/null
           echo "WIN-CAPTURE-BEGIN size=$(stat -c %s /data/local/tmp/settings-about.png 2>/dev/null) sha256=$(sha256sum /data/local/tmp/settings-about.png 2>/dev/null | cut -d' ' -f1) lineage=$(getprop ro.lineage.version) release=$(getprop ro.build.version.release)"
