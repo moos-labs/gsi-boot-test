@@ -896,12 +896,19 @@ jobs:
           settings put system screen_off_timeout 2147483647 2>/dev/null
           svc power stayon true 2>/dev/null
           locksettings set-disabled true 2>/dev/null
+          pm disable org.lineageos.setupwizard 2>/dev/null
+          settings put global device_provisioned 1 2>/dev/null
+          settings put global user_setup_complete 1 2>/dev/null
+          settings put secure user_setup_complete 1 2>/dev/null
+          sysctl -w net.ipv6.conf.eth0.disable_ipv6=1 2>/dev/null
+          wm size 800x500 2>/dev/null; wm density 120 2>/dev/null; wm dismiss-keyguard 2>/dev/null
+          ( i=0; while true; do i=$((i+1)); screencap -p /data/local/tmp/live-tmp.png 2>/dev/null; mv /data/local/tmp/live-tmp.png /data/local/tmp/live.png 2>/dev/null; echo "$i $(date +%s) $(stat -c %s /data/local/tmp/live.png 2>/dev/null)" > /data/local/tmp/live.txt; sleep 1; done ) &
           echo "WIN-INTERACTIVE-READY lineage=$(getprop ro.lineage.version) uptime_s=$(cut -d. -f1 /proc/uptime)"
           i=0
           while [ $i -lt 70 ]; do
             sleep 60
             i=$((i+1))
-            echo "WIN-INTERACTIVE-ALIVE min=$i uptime_s=$(cut -d. -f1 /proc/uptime) boot_completed=$(getprop sys.boot_completed)"
+            echo "WIN-INTERACTIVE-ALIVE min=$i uptime_s=$(cut -d. -f1 /proc/uptime) boot_completed=$(getprop sys.boot_completed) anr=$(logcat -d 2>/dev/null | grep -c 'ANR in') live=$(cat /data/local/tmp/live.txt 2>/dev/null)"
           done
           echo "WIN-INTERACTIVE-DONE timeout"
           WLEOF
@@ -1041,7 +1048,7 @@ jobs:
           def execute(seq, cmd):
               t0 = time.time(); log = OUT + '/hvc-console.log'
               offset = os.path.getsize(log) if os.path.exists(log) else 0
-              inject(f'echo LIVE-BEGIN-{seq}; {{ {cmd}; }}; echo LIVE-END-{seq}-$?')
+              inject(f'echo LIVE-BEGIN-{seq}; {{ {cmd}; }}; printf "LIVE-END-%s-%s\\n" {seq} $?')
               end = f'LIVE-END-{seq}-'; delta = ''
               while time.time() - t0 < 240:
                   with open(log, 'rb') as f:
