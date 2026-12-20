@@ -1038,7 +1038,7 @@ jobs:
           print('ready, posted', flush=True)
           seen = set()
           try:
-              for c in api('GET', f'/repos/{REPO}/issues/{ISSUE}/comments?per_page=100'):
+              for c in api('GET', f'/repos/{REPO}/issues/{ISSUE}/comments?per_page=100&sort=created&direction=desc'):
                   seen.add(c['id'])
           except Exception as e: print('initial poll failed', e, flush=True)
           def inject(line):
@@ -1061,7 +1061,7 @@ jobs:
               post(f'LIVE-RESULT run {RUN} seq {seq} rc {rc} latency_s {time.time()-t0:.1f} at {now()}\n\n```\n{out}\n```')
               print('executed', seq, rc, flush=True)
           while time.time() - ready_at < 55 * 60:
-              try: comments = api('GET', f'/repos/{REPO}/issues/{ISSUE}/comments?per_page=100')
+              try: comments = api('GET', f'/repos/{REPO}/issues/{ISSUE}/comments?per_page=100&sort=created&direction=desc')
               except Exception as e:
                   print('poll failed', e, flush=True); time.sleep(10); continue
               for c in comments:
