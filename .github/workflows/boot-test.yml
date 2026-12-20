@@ -1,5 +1,9 @@
 name: gsi-boot-test
 
+# v46 (2026-12-20): v45 tall geom never applied (800x500,
+# wm outputs empty), Settings exits during sleep60+
+# settle120, swipe y1400 off-display, tap/BACK exit.
+# Frame at focus, settle10, swipes 420->120 x6, no tap.
 # v45 (2026-12-20): v44 all terminal, ROM never visible,
 # Settings exits to wallpaper. Tall geometry lanes
 # tall1 800x2000/tall2 600x2400/tall3 800x1600d60 so full
@@ -803,7 +807,9 @@ jobs:
             tall2) wm size 600x2400 2>/dev/null;;
             tall3) wm size 800x1600 2>/dev/null; wm density 60 2>/dev/null;;
           esac
-          echo "WIN-LIVE geom=$GEOM wm size=$(wm size 2>/dev/null) density=$(wm density 2>/dev/null) font_scale=$(settings get system font_scale 2>/dev/null)"
+          echo "WIN-LIVE geom=$GEOM wm-size-raw: $(wm size 2>&1)"
+          echo "WIN-LIVE wm-density-raw: $(wm density 2>&1) font: $(settings get system font_scale 2>&1)"
+          echo "WIN-LIVE cmd-window: $(cmd window size 2>&1 | head -2)"
           if [ "$ANR_MODE" = kill ]; then am force-stop com.android.systemui 2>&1 | head -2; echo "WIN-LIVE anr kill systemui, wait60"; sleep 60; fi
           launch_about
           i=1
@@ -817,7 +823,8 @@ jobs:
             if [ $((i % 4)) -eq 0 ]; then frame wait$i; launch_about; fi
             i=$((i+1))
           done
-          sleep 60
+          frame focused
+          sleep 10
           frame ui0
           ensure_unlocked pre-anr
           case "$ANR_MODE" in
@@ -825,26 +832,23 @@ jobs:
             none|kill) echo "WIN-LIVE anr $ANR_MODE no-tap";;
             *) input tap 340 315 2>/dev/null; echo "WIN-LIVE anr-wait tap 340,315"; sleep 20; input tap 270 315 2>/dev/null; echo "WIN-LIVE anr-wait tap 270,315"; sleep 20;;
           esac
-          echo "WIN-LIVE anr mode=$ANR_MODE no-relaunch settle120 focus=$(cur_focus)"
-          sleep 120
+          echo "WIN-LIVE anr mode=$ANR_MODE no-relaunch settle10 focus=$(cur_focus)"
+          sleep 10
           ensure_unlocked pre-scroll
           echo "WIN-LIVE blind-nav focus=$(cur_focus)"
           frame ui1
           i=1
-          while [ $i -le 4 ]; do
+          while [ $i -le 6 ]; do
             ensure_unlocked "scroll$i"
-            input swipe 400 1400 400 400 1500 2>/dev/null
-            sleep 20
+            input swipe 400 420 400 120 1500 2>/dev/null
+            sleep 12
             echo "WIN-LIVE small-swipe scroll=$i focus=$(cur_focus)"
             frame scroll$i
             i=$((i+1))
           done
           frame scrolled
-          ensure_unlocked pre-version-tap
-          input tap 400 400 2>/dev/null; echo "WIN-LIVE version-area tap 400,400 focus=$(cur_focus)"
-          sleep 12
+          echo "WIN-LIVE version frame no-tap focus=$(cur_focus)"
           frame version
-          input keyevent 4 2>/dev/null; sleep 6
           frame final
           cp /data/local/tmp/frame-final.png /data/local/tmp/settings-about.png 2>/dev/null
           echo "WIN-CAPTURE-BEGIN size=$(stat -c %s /data/local/tmp/settings-about.png 2>/dev/null) sha256=$(sha256sum /data/local/tmp/settings-about.png 2>/dev/null | cut -d' ' -f1) lineage=$(getprop ro.lineage.version) release=$(getprop ro.build.version.release)"
