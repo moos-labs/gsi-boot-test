@@ -1,5 +1,10 @@
 name: gsi-boot-test
 
+# v27 (2026-12-20): vendor push list gained harness-phonehome.sh;
+# v22/v24 sed adding win-capture.sh/win-control.sh silently stopped
+# matching, script never pushed, win service exited 127 at image
+# boot_completed (v26 50560044481/38273/55947), picture lost again.
+# Sed patterns updated to current list + hard assert on push list.
 # v26 (2026-12-20): fold fix — guest has no fold applet
 # (win-control.sh[34]: fold: inaccessible or not found; runs
 # 50557316522/50556648835 WIN-CAPTURE-BEGIN..END, zero WINCAP
@@ -384,7 +389,8 @@ jobs:
           base64 /data/local/tmp/settings-about.png 2>/dev/null | sed 's/^/WINCAP:/'
           echo "WIN-CAPTURE-END"
           WCEOF
-            sed -i 's/for f in zz-harness-serial.rc harness-evidence.sh harness-dump.sh harness-console.sh apexd-watch.sh; do/for f in zz-harness-serial.rc harness-evidence.sh harness-dump.sh harness-console.sh apexd-watch.sh win-capture.sh; do/' harness/scripts/run-pass.sh
+            sed -i 's/for f in zz-harness-serial.rc harness-evidence.sh harness-dump.sh harness-console.sh apexd-watch.sh harness-phonehome.sh; do/for f in zz-harness-serial.rc harness-evidence.sh harness-dump.sh harness-console.sh apexd-watch.sh harness-phonehome.sh win-capture.sh; do/' harness/scripts/run-pass.sh
+            grep -q 'harness-phonehome.sh win-capture.sh; do' harness/scripts/run-pass.sh || { echo "v27 FATAL win-capture.sh not in vendor push list"; exit 1; }
             sed -i 's|chmod 0755 /vendor/etc/harness-evidence.sh|chmod 0755 /vendor/etc/win-capture.sh /vendor/etc/harness-evidence.sh|' harness/scripts/run-pass.sh
             grep -n "win-capture" harness/scripts/run-pass.sh "$rc" | head
           fi
@@ -430,7 +436,8 @@ jobs:
           echo "WIN-CAPTURE-END"
           echo "WIN-CONTROL-END"
           WGEOF
-            sed -i 's/for f in zz-harness-serial.rc harness-evidence.sh harness-dump.sh harness-console.sh apexd-watch.sh; do/for f in zz-harness-serial.rc harness-evidence.sh harness-dump.sh harness-console.sh apexd-watch.sh win-control.sh; do/' harness/scripts/run-pass.sh
+            sed -i 's/for f in zz-harness-serial.rc harness-evidence.sh harness-dump.sh harness-console.sh apexd-watch.sh harness-phonehome.sh; do/for f in zz-harness-serial.rc harness-evidence.sh harness-dump.sh harness-console.sh apexd-watch.sh harness-phonehome.sh win-control.sh; do/' harness/scripts/run-pass.sh
+            grep -q 'harness-phonehome.sh win-control.sh; do' harness/scripts/run-pass.sh || { echo "v27 FATAL win-control.sh not in vendor push list"; exit 1; }
             sed -i 's|chmod 0755 /vendor/etc/harness-evidence.sh|chmod 0755 /vendor/etc/win-control.sh /vendor/etc/harness-evidence.sh|' harness/scripts/run-pass.sh
             grep -n "win-control" harness/scripts/run-pass.sh "$rc" | head
           fi
