@@ -1,5 +1,10 @@
 name: gsi-boot-test
 
+# v28 (2026-12-20): v27 pictures landed - boot animation
+# (50562773282/70380), Settings>About device (50562767468
+# t15/t30) under System UI ANR dialog, ROM version below
+# fold. hide_error_dialogs + tap Wait + scroll + t60/late
+# frames; win-capture gains provisioning puts.
 # v27 (2026-12-20): vendor push list gained harness-phonehome.sh;
 # v22/v24 sed adding win-capture.sh/win-control.sh silently stopped
 # matching, script never pushed, win service exited 127 at image
@@ -378,15 +383,33 @@ jobs:
           echo "WIN-FRAME-BEGIN name=pre size=$(stat -c %s /data/local/tmp/frame-pre.png 2>/dev/null) sha256=$(sha256sum /data/local/tmp/frame-pre.png 2>/dev/null | cut -d' ' -f1)"
           base64 /data/local/tmp/frame-pre.png 2>/dev/null | sed 's/^/WINCAP-pre:/'
           echo "WIN-FRAME-END name=pre"
-          sleep 10
+          settings put global device_provisioned 1
+          settings put global user_setup_complete 1
+          settings put secure user_setup_complete 1
+          settings put global hide_error_dialogs 1
+          sleep 20
           wm dismiss-keyguard 2>/dev/null
           input keyevent 82 2>/dev/null
           am start -a android.settings.DEVICE_INFO_SETTINGS 2>&1 | head -5
-          sleep 10
+          sleep 15
+          input tap 430 450 2>/dev/null
+          sleep 3
+          input swipe 640 600 640 200 400 2>/dev/null
+          sleep 2
+          input swipe 640 600 640 200 400 2>/dev/null
+          sleep 3
           screencap -p /data/local/tmp/settings-about.png 2>&1
           ls -l /data/local/tmp/settings-about.png
           echo "WIN-CAPTURE-BEGIN size=$(stat -c %s /data/local/tmp/settings-about.png 2>/dev/null) sha256=$(sha256sum /data/local/tmp/settings-about.png 2>/dev/null | cut -d' ' -f1) lineage=$(getprop ro.lineage.version) release=$(getprop ro.build.version.release) fingerprint=$(getprop ro.system.build.fingerprint)"
           base64 /data/local/tmp/settings-about.png 2>/dev/null | sed 's/^/WINCAP:/'
+          sleep 30
+          input tap 430 450 2>/dev/null
+          input swipe 640 600 640 200 400 2>/dev/null
+          sleep 3
+          screencap -p /data/local/tmp/frame-late.png 2>&1
+          echo "WIN-FRAME-BEGIN name=late size=$(stat -c %s /data/local/tmp/frame-late.png 2>/dev/null) sha256=$(sha256sum /data/local/tmp/frame-late.png 2>/dev/null | cut -d' ' -f1)"
+          base64 /data/local/tmp/frame-late.png 2>/dev/null | sed 's/^/WINCAP-late:/'
+          echo "WIN-FRAME-END name=late"
           echo "WIN-CAPTURE-END"
           WCEOF
             sed -i 's/for f in zz-harness-serial.rc harness-evidence.sh harness-dump.sh harness-console.sh apexd-watch.sh harness-phonehome.sh; do/for f in zz-harness-serial.rc harness-evidence.sh harness-dump.sh harness-console.sh apexd-watch.sh harness-phonehome.sh win-capture.sh; do/' harness/scripts/run-pass.sh
@@ -422,15 +445,26 @@ jobs:
           settings put global device_provisioned 1
           settings put global user_setup_complete 1
           settings put secure user_setup_complete 1
+          settings put global hide_error_dialogs 1
           echo "WIN-CONTROL after-put device_provisioned=$(settings get global device_provisioned) user_setup_complete=$(settings get global user_setup_complete)"
           am start -a android.settings.DEVICE_INFO_SETTINGS 2>&1 | head -5
           frame t0
           sleep 15
           frame t15
-          sleep 15
+          input tap 430 450 2>/dev/null
+          sleep 3
+          input swipe 640 600 640 200 400 2>/dev/null
+          sleep 2
+          input swipe 640 600 640 200 400 2>/dev/null
+          sleep 5
           frame t30
+          sleep 20
+          input tap 430 450 2>/dev/null
+          input swipe 640 600 640 200 400 2>/dev/null
+          sleep 3
+          frame t60
           echo "WIN-CONTROL focus-after:"; dumpsys window 2>/dev/null | grep -iE "mCurrentFocus|mFocusedApp" | head -4
-          cp /data/local/tmp/frame-t30.png /data/local/tmp/settings-about.png 2>/dev/null
+          cp /data/local/tmp/frame-t60.png /data/local/tmp/settings-about.png 2>/dev/null
           echo "WIN-CAPTURE-BEGIN size=$(stat -c %s /data/local/tmp/settings-about.png 2>/dev/null) sha256=$(sha256sum /data/local/tmp/settings-about.png 2>/dev/null | cut -d' ' -f1) lineage=$(getprop ro.lineage.version) release=$(getprop ro.build.version.release) fingerprint=$(getprop ro.system.build.fingerprint)"
           base64 /data/local/tmp/settings-about.png 2>/dev/null | sed 's/^/WINCAP:/'
           echo "WIN-CAPTURE-END"
