@@ -906,6 +906,8 @@ jobs:
           setprop service.bootanim.exit 1 2>/dev/null; pkill -9 bootanimation 2>/dev/null
           settings put global development_settings_enabled 1 2>/dev/null; settings put global adb_enabled 1 2>/dev/null; settings put global stay_on_while_plugged_in 3 2>/dev/null; setprop service.adb.tcp.port 5555 2>/dev/null; stop adbd 2>/dev/null; start adbd 2>/dev/null; ( logcat -v threadtime -b all > /data/local/tmp/logcat-full.log 2>/dev/null ) &
           ( i=0; while true; do i=$((i+1)); screencap -p /data/local/tmp/live-tmp.png 2>/dev/null; mv /data/local/tmp/live-tmp.png /data/local/tmp/live.png 2>/dev/null; echo "$i $(date +%s) $(stat -c %s /data/local/tmp/live.png 2>/dev/null)" > /data/local/tmp/live.txt; sleep 5; done ) &
+          for i in 1 2 3 4 5 6; do settings put global window_animation_scale 0; settings put global transition_animation_scale 0; settings put global animator_duration_scale 0; settings put global development_settings_enabled 1; settings put global adb_enabled 1; wm size 800x500; wm density 120; [ "$(settings get global window_animation_scale)" = "0" ] && [ "$(settings get global adb_enabled)" = "1" ] && break; sleep 10; done
+          echo "WIN-SETTINGS anim=$(settings get global window_animation_scale) dev=$(settings get global development_settings_enabled) adb=$(settings get global adb_enabled) wm=$(wm size | tr '\n' ' ')" > /dev/ttyAMA0
           echo "WIN-INTERACTIVE-READY lineage=$(getprop ro.lineage.version) uptime_s=$(cut -d. -f1 /proc/uptime)"
           i=0
           while [ $i -lt 70 ]; do
