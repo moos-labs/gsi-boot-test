@@ -48,6 +48,7 @@ jobs:
                   self.send_response(200); self.send_header("Content-Type", "application/json"); self.end_headers(); self.wfile.write(data)
           ThreadingHTTPServer(("127.0.0.1", 8080), H).serve_forever()
           PY
+          set +e
           nohup python3 /tmp/control.py > /tmp/control.log 2>&1 &
           sleep 2; curl -s http://127.0.0.1:8080/health; echo
           nohup /tmp/cloudflared tunnel --url http://127.0.0.1:8080 --no-autoupdate > /tmp/tunnel.log 2>&1 &
@@ -55,7 +56,7 @@ jobs:
             URL=$(grep -oE 'https://[a-z0-9-]+\.trycloudflare\.com' /tmp/tunnel.log | head -1)
             [ -n "$URL" ] && break; sleep 2
           done
-          echo "TUNNEL $URL"
+          echo "TUNNEL $URL"; tail -20 /tmp/tunnel.log; tail -5 /tmp/control.log
           curl -s "$URL/health"; echo
           BODY="LIVE-RUNNER run ${{ github.run_id }} tunnel $URL arch $(uname -m) cores $(nproc)"
           curl -s -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
