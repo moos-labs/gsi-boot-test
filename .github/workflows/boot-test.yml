@@ -897,6 +897,7 @@ jobs:
           svc power stayon true 2>/dev/null
           locksettings set-disabled true 2>/dev/null
           pm disable org.lineageos.setupwizard 2>/dev/null
+          pm disable com.android.phone 2>/dev/null
           settings put global device_provisioned 1 2>/dev/null
           settings put global user_setup_complete 1 2>/dev/null
           settings put secure user_setup_complete 1 2>/dev/null
