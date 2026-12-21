@@ -1011,10 +1011,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq websockify novnc > /dev/null 2>&1 || true
-          sudo npm install -g tunnelmole > /dev/null 2>&1 || true
+          sudo npm install -g localtunnel > /dev/null 2>&1 || true
           nohup websockify --web=/usr/share/novnc 127.0.0.1:6080 127.0.0.1:5901 > /tmp/websockify.log 2>&1 &
-          nohup tmole 6080 > /tmp/tmole.log 2>&1 &
-          for i in $(seq 1 30); do URL=$(grep -oE "https://[a-z0-9-]+\.tunnelmole\.net" /tmp/tmole.log | head -1); [ -n "$URL" ] && break; sleep 2; done
+          nohup lt --port 6080 > /tmp/lt.log 2>&1 &
+          for i in $(seq 1 30); do URL=$(grep -oE "https://[a-z0-9-]+\.loca\.lt" /tmp/lt.log | head -1); [ -n "$URL" ] && break; sleep 2; done
           echo "VNC_URL=$URL/vnc.html?autoconnect=true&resize=scale"
           curl -s -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
             https://api.github.com/repos/${{ github.repository }}/issues/1/comments \
