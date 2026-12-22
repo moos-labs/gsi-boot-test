@@ -1,326 +1,4 @@
-s/fs/cgroup/system/uid_1003/pid_3971
-[  506.544182][    T1] init: Service 'exec 41 (/system/bin/phh-prop-handler.sh persist.sys.phh.xiaomi.dt2w)' (pid 6928) exited with status 1 waiting took 3.796000 seconds
-[  506.571964][    T1] init: Sending SIGKILL to service 'exec 41 (/system/bin/phh-prop-handler.sh persist.sys.phh.xiaomi.dt2w)' (pid 6928) process group...
-[  506.589859][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_0/pid_6928
-[  506.782648][    T1] init: processing action (init.svc.audioserver=running) from (/system/etc/init/audioserver.rc:43)
-[  506.797533][    T1] init: Command 'start vendor.audio-hal' action=init.svc.audioserver=running (/system/etc/init/audioserver.rc:44) took 0ms and failed: service vendor.audio-hal not found
-[  506.816171][    T1] init: service 'vendor.audio-hal-aidl' requested start, but it is already running (flags: 4, pid: 6923, started 4530ms ago)
-[  506.828566][  T260] servicemanager: Caller(pid=6923,uid=1041,sid=u:r:hal_audio_default:s0) Found android.hardware.audio.core.IConfig/default in device VINTF manifest.
-[  506.830318][    T1] init: service 'vendor.audio-effect-hal-aidl' requested start, but it is already running (flags: 4, pid: 6924, started 4457ms ago)
-[  506.850076][  T260] servicemanager: Caller(pid=6923,uid=1041,sid=u:r:hal_audio_default:s0) Found android.hardware.audio.core.IModule/default in device VINTF manifest.
-[  507.044505][  T260] servicemanager: Caller(pid=6923,uid=1041,sid=u:r:hal_audio_default:s0) Found android.hardware.audio.core.IModule/r_submix in device VINTF manifest.
-[  507.046607][    T1] init: Command 'start vendor.audio-effect-hal-aidl' action=init.svc.audioserver=running (/system/etc/init/audioserver.rc:46) took 216ms and succeeded
-[  507.090114][  T260] servicemanager: Caller(pid=6923,uid=1041,sid=u:r:hal_audio_default:s0) Found android.hardware.bluetooth.audio.IBluetoothAudioProviderFactory/default in device VINTF manifest.
-[  507.091656][    T1] init: Command 'start vendor.audio-hal-4-0-msd' action=init.svc.audioserver=running (/system/etc/init/audioserver.rc:47) took 0ms and failed: service vendor.audio-hal-4-0-msd not found
-[  507.125365][  T260] servicemanager: Caller(pid=6923,uid=1041,sid=u:r:hal_audio_default:s0) Found android.hardware.audio.core.IModule/bluetooth in device VINTF manifest.
-[  507.128674][    T1] init: Command 'start audio_proxy_service' action=init.svc.audioserver=running (/system/etc/init/audioserver.rc:48) took 0ms and failed: service audio_proxy_service not found
-[  507.210718][  T263] logd: Skipping entries from slow reader, pid 3392, fd 14, from LogBuffer::Prune()
-[  508.670198][  T263] logd: Skipping entries from slow reader, pid 3392, fd 14, from LogBuffer::Prune()
-[  508.751916][  T260] servicemanager: Caller(pid=6924,uid=1041,sid=u:r:hal_audio_default:s0) Found android.hardware.audio.effect.IFactory/default in device VINTF manifest.
-[  508.961275][  T272] type=1400 audit(1797919460.126:502): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  508.986887][  T260] servicemanager: Caller(pid=6921,uid=1041,sid=u:r:audioserver:s0) Found android.hardware.audio.core.IModule/default in device VINTF manifest.
-[  508.996397][  T272] logd: HexToBytes: Invalid size: 11
-[  509.016780][  T260] servicemanager: Caller(pid=6921,uid=1041,sid=u:r:audioserver:s0) Found android.hardware.audio.effect.IFactory/default in device VINTF manifest.
-[  509.114372][  T272] type=1400 audit(1797919460.282:503): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  509.128118][  T260] servicemanager: Caller(pid=6921,uid=1041,sid=u:r:audioserver:s0) Found android.hardware.audio.effect.IFactory/default in device VINTF manifest.
-[  509.143652][  T272] logd: HexToBytes: Invalid size: 11
-[  509.156414][  T260] servicemanager: Caller(pid=6921,uid=1041,sid=u:r:audioserver:s0) Found android.hardware.audio.core.IModule/default in device VINTF manifest.
-[  509.218516][    T1] init: Sending SIGKILL to service 'idmap2d' (pid 6868) process group...
-[  509.262851][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_1000/pid_6868
-[  509.280441][    T1] init: Control message: Processed ctl.stop for 'idmap2d' from pid: 4154 (system_server)
-[  509.301027][    T1] init: Service 'idmap2d' (pid 6868) received SIGKILL
-[  509.308681][    T1] init: Sending SIGKILL to service 'idmap2d' (pid 6868) process group...
-[  509.319523][    T1] libprocessgroup: Failed to write 1 to /sys/fs/cgroup/system/uid_1000/pid_6868/cgroup.kill: No such file or directory
-[  509.327635][    T1] libprocessgroup: Failed to open /sys/fs/cgroup/system/uid_1000/pid_6868/cgroup.procs: No such file or directory
-[  509.837613][    T1] init: starting service 'idmap2d'...
-[  509.930946][    T1] init: ... started service 'idmap2d' has pid 7001
-[  509.940910][    T1] init: Control message: Processed ctl.start for 'idmap2d' from pid: 4154 (system_server)
-[  510.078567][  T272] type=1400 audit(1797919461.246:504): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
-[  510.119587][  T272] logd: HexToBytes: Invalid characters: ", p
-[  510.799668][    T1] init: processing action (persist.sys.phh.xiaomi.dt2w=*) from (/system/etc/init/vndk.rc:59)
-[  510.809068][  T260] servicemanager: Caller(pid=6933,uid=1000,sid=u:r:system_app:s0) Could not find vendor.xiaomi.hw.touchfeature.ITouchFeature/default in the VINTF manifest. No alternative instances declared in VINTF.
-[  510.826626][    T1] init: starting service 'exec 42 (/system/bin/phh-prop-handler.sh persist.sys.phh.xiaomi.dt2w)'...
-[  510.876034][  T260] servicemanager: Caller(pid=6933,uid=1000,sid=u:r:system_app:s0) Could not find vendor.mediatek.hardware.agolddaemon.IAgoldDaemon/default in the VINTF manifest. No alternative instances declared in VINTF.
-[  510.902610][    T1] init: ... started service 'exec 42 (/system/bin/phh-prop-handler.sh persist.sys.phh.xiaomi.dt2w)' has pid 7015
-[  510.935725][    T1] init: SVC_EXEC service 'exec 42 (/system/bin/phh-prop-handler.sh persist.sys.phh.xiaomi.dt2w)' pid 7015 (uid 0 gid 0+0 context u:r:phhsu_daemon:s0) started; waiting...
-[  510.936074][  T272] type=1400 audit(1797919462.062:505): avc:  denied  { write } for  comm="logcat" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:logpersist:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
-[  510.936787][    T1] init: Command 'exec u:r:phhsu_daemon:s0 root -- /system/bin/phh-prop-handler.sh persist.sys.phh.xiaomi.dt2w' action=persist.sys.phh.xiaomi.dt2w=* (/system/etc/init/vndk.rc:60) took 111ms and succeeded
-[  510.937290][  T272] logd: HexToBytes: Invalid characters: ", p
-[  511.285269][  T260] servicemanager: Caller(pid=6921,uid=1041,sid=u:r:audioserver:s0) Found android.hardware.audio.effect.IFactory/default in device VINTF manifest.
-[  511.321745][  T260] servicemanager: Caller(pid=6921,uid=1041,sid=u:r:audioserver:s0) Found android.hardware.audio.core.IModule/default in device VINTF manifest.
-[  511.777170][  T260] servicemanager: Caller(pid=6921,uid=1041,sid=u:r:audioserver:s0) Found android.system.suspend.ISystemSuspend/default in framework VINTF manifest.
-[  512.170479][  T263] logd: Skipping entries from slow reader, pid 3392, fd 14, from LogBuffer::Prune()
-[  513.859115][    T1] init: Service 'exec 42 (/system/bin/phh-prop-handler.sh persist.sys.phh.xiaomi.dt2w)' (pid 7015) exited with status 1 waiting took 3.001000 seconds
-[  513.903552][    T1] init: Sending SIGKILL to service 'exec 42 (/system/bin/phh-prop-handler.sh persist.sys.phh.xiaomi.dt2w)' (pid 7015) process group...
-[  514.317018][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_0/pid_7015
-[  517.508536][  T260] servicemanager: Caller(pid=6921,uid=1041,sid=u:r:audioserver:s0) Found android.hardware.audio.effect.IFactory/default in device VINTF manifest.
-[  517.532792][  T260] servicemanager: Caller(pid=6921,uid=1041,sid=u:r:audioserver:s0) Found android.hardware.audio.core.IModule/default in device VINTF manifest.
-[  517.585314][  T272] type=1400 audit(1797919468.754:506): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  517.611704][  T272] logd: HexToBytes: Invalid size: 11
-[  517.625878][  T272] type=1400 audit(1797919468.754:507): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  517.651777][  T272] logd: HexToBytes: Invalid size: 11
-[  518.851796][  T272] type=1400 audit(1797919470.018:508): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
-[  518.871245][  T272] logd: HexToBytes: Invalid characters: ", p
-[  520.540761][    T1] init: Sending SIGKILL to service 'idmap2d' (pid 7001) process group...
-[  520.593092][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_1000/pid_7001
-[  520.625318][    T1] init: Control message: Processed ctl.stop for 'idmap2d' from pid: 4154 (system_server)
-[  520.633858][    T1] init: Service 'idmap2d' (pid 7001) received SIGKILL
-[  520.641396][    T1] init: Sending SIGKILL to service 'idmap2d' (pid 7001) process group...
-[  520.649770][    T1] libprocessgroup: Failed to write 1 to /sys/fs/cgroup/system/uid_1000/pid_7001/cgroup.kill: No such file or directory
-[  520.660446][    T1] libprocessgroup: Failed to open /sys/fs/cgroup/system/uid_1000/pid_7001/cgroup.procs: No such file or directory
-[  527.211893][    T1] init: Untracked process (pid: 7154 name: (crash_dump64) ppid: 1 pgrp: 7151 state: Z) exited with status 0
-[  527.223641][    T1] init: Untracked process (pid: 7154 name: (crash_dump64) ppid: 1 pgrp: 7151 state: Z) did not have an associated service entry and will not be reaped
-[  527.248174][    T1] init: Untracked process (pid: 7157 name: (cameraserver) ppid: 1 pgrp: 7157 state: Z) exited with status 0
-[  527.256346][    T1] init: Untracked process (pid: 7157 name: (cameraserver) ppid: 1 pgrp: 7157 state: Z) did not have an associated service entry and will not be reaped
-[  527.471588][  T272] type=1400 audit(1797919478.638:509): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  527.511714][  T272] logd: HexToBytes: Invalid size: 11
-[  527.520903][  T272] type=1400 audit(1797919478.658:510): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  527.533077][    T1] init: Untracked process (pid: 7162 name: (crash_dump64) ppid: 1 pgrp: 7160 state: Z) exited with status 0
-[  527.537157][  T272] logd: HexToBytes: Invalid size: 11
-[  527.546502][    T1] init: Untracked process (pid: 7162 name: (crash_dump64) ppid: 1 pgrp: 7160 state: Z) did not have an associated service entry and will not be reaped
-[  527.565667][    T1] init: Untracked process (pid: 7164 name: (servicemanager) ppid: 1 pgrp: 7164 state: Z) exited with status 0
-[  527.574501][    T1] init: Untracked process (pid: 7164 name: (servicemanager) ppid: 1 pgrp: 7164 state: Z) did not have an associated service entry and will not be reaped
-[  528.052179][    T1] init: Untracked process (pid: 7169 name: (crash_dump64) ppid: 1 pgrp: 7167 state: Z) exited with status 0
-[  528.643404][    T1] init: Untracked process (pid: 7169 name: (crash_dump64) ppid: 1 pgrp: 7167 state: Z) did not have an associated service entry and will not be reaped
-[  528.954164][  T260] servicemanager: Notifying android.hardware.security.keymint.IRemotelyProvisionedComponent/avf they don't (previously: do) have clients when we now have no record of a client
-[  528.979437][    T1] init: Untracked process (pid: 7171 name: (binder:4006_4) ppid: 1 pgrp: 7171 state: Z) exited with status 0
-[  528.988185][    T1] init: Untracked process (pid: 7171 name: (binder:4006_4) ppid: 1 pgrp: 7171 state: Z) did not have an associated service entry and will not be reaped
-[  529.322564][  T260] servicemanager: Caller(pid=6827,uid=1000,sid=u:r:virtualizationservice:s0) Unregistering android.hardware.security.keymint.IRemotelyProvisionedComponent/avf
-[  529.343940][  T260] libbinder.BpBinder: onLastStrongRef automatically unlinking death recipients for descriptor: '(not cached)'
-[  529.353599][  T260] servicemanager: Caller(pid=6827,uid=1000,sid=u:r:virtualizationservice:s0) Unregistering android.system.virtualizationmaintenance
-[  529.366703][  T260] libbinder.BpBinder: onLastStrongRef automatically unlinking death recipients for descriptor: '(not cached)'
-[  529.380306][  T260] servicemanager: Caller(pid=6827,uid=1000,sid=u:r:virtualizationservice:s0) Unregistering android.system.virtualizationservice
-[  529.388843][  T260] libbinder.BpBinder: onLastStrongRef automatically unlinking death recipients for descriptor: '(not cached)'
-[  529.415726][    T1] init: Service 'virtualizationservice' (pid 6827) exited with status 0 oneshot service took 33.432999 seconds in background
-[  529.741287][    T1] init: Sending SIGKILL to service 'virtualizationservice' (pid 6827) process group...
-[  529.763423][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_1000/pid_6827
-[  530.774215][  T272] type=1400 audit(1797919481.942:511): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
-[  530.790941][  T272] logd: HexToBytes: Invalid characters: ", p
-[  531.192242][    T1] init: Untracked process (pid: 7182 name: (crash_dump64) ppid: 1 pgrp: 7178 state: Z) exited with status 0
-[  531.201373][    T1] init: Untracked process (pid: 7182 name: (crash_dump64) ppid: 1 pgrp: 7178 state: Z) did not have an associated service entry and will not be reaped
-[  531.216396][    T1] init: Untracked process (pid: 7186 name: (audioserver) ppid: 1 pgrp: 7186 state: Z) exited with status 0
-[  531.224756][    T1] init: Untracked process (pid: 7186 name: (audioserver) ppid: 1 pgrp: 7186 state: Z) did not have an associated service entry and will not be reaped
-[  531.323771][    T1] init: Untracked process (pid: 7184 name: (crash_dump64) ppid: 1 pgrp: 7181 state: Z) exited with status 0
-[  531.335327][    T1] init: Untracked process (pid: 7184 name: (crash_dump64) ppid: 1 pgrp: 7181 state: Z) did not have an associated service entry and will not be reaped
-[  531.356146][    T1] init: Untracked process (pid: 7188 name: (binder:6923_2) ppid: 1 pgrp: 7188 state: Z) exited with status 0
-[  531.365790][    T1] init: Untracked process (pid: 7188 name: (binder:6923_2) ppid: 1 pgrp: 7188 state: Z) did not have an associated service entry and will not be reaped
-[  532.044140][    T1] init: Untracked process (pid: 7197 name: (android.hardwar) ppid: 1 pgrp: 7197 state: Z) exited with status 0
-[  532.056450][    T1] init: Untracked process (pid: 7197 name: (android.hardwar) ppid: 1 pgrp: 7197 state: Z) did not have an associated service entry and will not be reaped
-[  532.081736][    T1] init: Untracked process (pid: 7195 name: (crash_dump64) ppid: 1 pgrp: 7192 state: Z) exited with status 0
-[  532.096684][    T1] init: Untracked process (pid: 7195 name: (crash_dump64) ppid: 1 pgrp: 7192 state: Z) did not have an associated service entry and will not be reaped
-[  532.320245][    T1] init: Untracked process (pid: 7202 name: (crash_dump64) ppid: 1 pgrp: 7200 state: Z) exited with status 0
-[  532.335481][    T1] init: Untracked process (pid: 7202 name: (crash_dump64) ppid: 1 pgrp: 7200 state: Z) did not have an associated service entry and will not be reaped
-[  532.360886][    T1] init: Untracked process (pid: 7204 name: (android.system.) ppid: 1 pgrp: 7204 state: Z) exited with status 0
-[  532.374685][    T1] init: Untracked process (pid: 7204 name: (android.system.) ppid: 1 pgrp: 7204 state: Z) did not have an associated service entry and will not be reaped
-[  532.655410][    T1] init: Untracked process (pid: 7209 name: (crash_dump64) ppid: 1 pgrp: 7207 state: Z) exited with status 0
-[  532.670508][    T1] init: Untracked process (pid: 7209 name: (crash_dump64) ppid: 1 pgrp: 7207 state: Z) did not have an associated service entry and will not be reaped
-[  532.692772][    T1] init: Untracked process (pid: 7211 name: (binder:1230_2) ppid: 1 pgrp: 7211 state: Z) exited with status 0
-[  532.706850][    T1] init: Untracked process (pid: 7211 name: (binder:1230_2) ppid: 1 pgrp: 7211 state: Z) did not have an associated service entry and will not be reaped
-[  532.810872][  T272] type=1400 audit(1797919483.978:512): avc:  denied  { ptrace } for  comm="crash_dump64" scontext=u:r:crash_dump:s0 tcontext=u:r:keystore:s0 tclass=process permissive=1 bug=b/376065666
-[  532.964441][    T1] init: Untracked process (pid: 7215 name: (crash_dump64) ppid: 1 pgrp: 7214 state: Z) exited with status 0
-[  532.979406][    T1] init: Untracked process (pid: 7215 name: (crash_dump64) ppid: 1 pgrp: 7214 state: Z) did not have an associated service entry and will not be reaped
-[  532.996128][    T1] init: Untracked process (pid: 7218 name: (binder:782_2) ppid: 1 pgrp: 7218 state: Z) exited with status 0
-[  533.003705][    T1] init: Untracked process (pid: 7218 name: (binder:782_2) ppid: 1 pgrp: 7218 state: Z) did not have an associated service entry and will not be reaped
-[  533.500491][    T1] init: Untracked process (pid: 7223 name: (crash_dump64) ppid: 1 pgrp: 7220 state: Z) exited with status 0
-[  533.507653][    T1] init: Untracked process (pid: 7223 name: (crash_dump64) ppid: 1 pgrp: 7220 state: Z) did not have an associated service entry and will not be reaped
-[  533.535630][    T1] init: Untracked process (pid: 7226 name: (binder:1070_2) ppid: 1 pgrp: 7226 state: Z) exited with status 0
-[  533.569241][    T1] init: Untracked process (pid: 7226 name: (binder:1070_2) ppid: 1 pgrp: 7226 state: Z) did not have an associated service entry and will not be reaped
-[  534.021377][    T1] init: Untracked process (pid: 7233 name: (crash_dump64) ppid: 1 pgrp: 7231 state: Z) exited with status 0
-[  534.036712][    T1] init: Untracked process (pid: 7233 name: (crash_dump64) ppid: 1 pgrp: 7231 state: Z) did not have an associated service entry and will not be reaped
-[  534.060672][    T1] init: Untracked process (pid: 7236 name: (surfaceflinger) ppid: 1 pgrp: 7236 state: Z) exited with status 0
-[  534.071085][    T1] init: Untracked process (pid: 7236 name: (surfaceflinger) ppid: 1 pgrp: 7236 state: Z) did not have an associated service entry and will not be reaped
-[  534.307118][  T263] logd: Skipping entries from slow reader, pid 3392, fd 14, from LogBuffer::Prune()
-[  534.662499][    T1] init: Untracked process (pid: 7245 name: (android.hardwar) ppid: 1 pgrp: 7245 state: Z) exited with status 0
-[  534.670406][    T1] init: Untracked process (pid: 7245 name: (android.hardwar) ppid: 1 pgrp: 7245 state: Z) did not have an associated service entry and will not be reaped
-[  534.685543][    T1] init: Untracked process (pid: 7243 name: (crash_dump64) ppid: 1 pgrp: 7240 state: Z) exited with status 0
-[  534.698974][    T1] init: Untracked process (pid: 7243 name: (crash_dump64) ppid: 1 pgrp: 7240 state: Z) did not have an associated service entry and will not be reaped
-[  535.037348][    T1] init: Untracked process (pid: 7250 name: (crash_dump64) ppid: 1 pgrp: 7248 state: Z) exited with status 0
-[  535.050314][    T1] init: Untracked process (pid: 7250 name: (crash_dump64) ppid: 1 pgrp: 7248 state: Z) did not have an associated service entry and will not be reaped
-[  535.072459][    T1] init: Untracked process (pid: 7252 name: (android.hardwar) ppid: 1 pgrp: 7252 state: Z) exited with status 0
-[  535.080534][    T1] init: Untracked process (pid: 7252 name: (android.hardwar) ppid: 1 pgrp: 7252 state: Z) did not have an associated service entry and will not be reaped
-[  536.158841][    T1] init: Untracked process (pid: 7261 name: (crash_dump64) ppid: 1 pgrp: 7260 state: Z) exited with status 0
-[  536.167838][    T1] init: Untracked process (pid: 7261 name: (crash_dump64) ppid: 1 pgrp: 7260 state: Z) did not have an associated service entry and will not be reaped
-[  536.182074][    T1] init: Untracked process (pid: 7264 name: (android.hardwar) ppid: 1 pgrp: 7264 state: Z) exited with status 0
-[  536.189347][    T1] init: Untracked process (pid: 7264 name: (android.hardwar) ppid: 1 pgrp: 7264 state: Z) did not have an associated service entry and will not be reaped
-[  536.615560][  T272] type=1400 audit(1797919487.782:513): avc:  denied  { write } for  comm="logcat" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:logpersist:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
-[  536.630622][  T272] logd: HexToBytes: Invalid characters: ", p
-[  536.978681][    T1] init: Untracked process (pid: 7269 name: (crash_dump64) ppid: 1 pgrp: 7267 state: Z) exited with status 0
-[  537.007846][    T1] init: Untracked process (pid: 7269 name: (crash_dump64) ppid: 1 pgrp: 7267 state: Z) did not have an associated service entry and will not be reaped
-[  537.033064][    T1] init: Untracked process (pid: 7272 name: (mediametrics) ppid: 1 pgrp: 7272 state: Z) exited with status 0
-[  537.339252][    T1] init: Untracked process (pid: 7272 name: (mediametrics) ppid: 1 pgrp: 7272 state: Z) did not have an associated service entry and will not be reaped
-[  538.251594][    T1] init: Untracked process (pid: 7281 name: (android.hardwar) ppid: 1 pgrp: 7281 state: Z) exited with status 0
-[  538.263660][    T1] init: Untracked process (pid: 7281 name: (android.hardwar) ppid: 1 pgrp: 7281 state: Z) did not have an associated service entry and will not be reaped
-[  538.279438][    T1] init: Untracked process (pid: 7279 name: (crash_dump64) ppid: 1 pgrp: 7275 state: Z) exited with status 0
-[  538.286199][    T1] init: Untracked process (pid: 7279 name: (crash_dump64) ppid: 1 pgrp: 7275 state: Z) did not have an associated service entry and will not be reaped
-[  538.392862][    T1] init: Untracked process (pid: 7282 name: (crash_dump64) ppid: 1 pgrp: 7277 state: Z) exited with status 0
-[  538.412635][  T272] type=1400 audit(1797919489.582:514): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
-[  538.414732][    T1] init: Untracked process (pid: 7282 name: (crash_dump64) ppid: 1 pgrp: 7277 state: Z) did not have an associated service entry and will not be reaped
-[  538.435761][  T272] logd: HexToBytes: Invalid characters: ", p
-[  538.444439][    T1] init: Untracked process (pid: 7285 name: (binder:280_2) ppid: 1 pgrp: 7285 state: Z) exited with status 0
-[  538.453691][    T1] init: Untracked process (pid: 7285 name: (binder:280_2) ppid: 1 pgrp: 7285 state: Z) did not have an associated service entry and will not be reaped
-[  539.034063][    T1] init: Untracked process (pid: 7293 name: (crash_dump64) ppid: 1 pgrp: 7291 state: Z) exited with status 0
-[  539.042040][    T1] init: Untracked process (pid: 7293 name: (crash_dump64) ppid: 1 pgrp: 7291 state: Z) did not have an associated service entry and will not be reaped
-[  539.060833][    T1] init: Untracked process (pid: 7295 name: (android.hardwar) ppid: 1 pgrp: 7295 state: Z) exited with status 0
-[  539.069526][    T1] init: Untracked process (pid: 7295 name: (android.hardwar) ppid: 1 pgrp: 7295 state: Z) did not have an associated service entry and will not be reaped
-[  544.127416][ T4187] sysrq: Show Blocked State
-[  544.143683][ T4187] sysrq: Show Memory
-[  544.150665][ T4187] Mem-Info:
-[  544.157497][ T4187] active_anon:174924 inactive_anon:0 isolated_anon:0
-[  544.157497][ T4187]  active_file:186300 inactive_file:376038 isolated_file:0
-[  544.157497][ T4187]  unevictable:22084 dirty:55 writeback:0
-[  544.157497][ T4187]  slab_reclaimable:16656 slab_unreclaimable:36773
-[  544.157497][ T4187]  mapped:176886 shmem:16000 pagetables:17587
-[  544.157497][ T4187]  sec_pagetables:0 bounce:0
-[  544.157497][ T4187]  kernel_misc_reclaimable:0
-[  544.157497][ T4187]  free:1149642 free_pcp:22948 free_cma:3568
-[  544.207303][ T4187] Node 0 active_anon:700088kB inactive_anon:0kB active_file:745200kB inactive_file:1504224kB unevictable:88336kB isolated(anon):0kB isolated(file):0kB mapped:707716kB dirty:220kB writeback:0kB shmem:64000kB shmem_thp:0kB shmem_pmdmapped:0kB anon_thp:0kB writeback_tmp:0kB kernel_stack:26400kB shadow_call_stack:0kB pagetables:70348kB sec_pagetables:0kB all_unreclaimable? no
-[  544.226455][ T4187] DMA32 free:3078080kB boost:0kB min:17144kB low:25768kB high:34392kB reserved_highatomic:0KB free_highatomic:0KB active_anon:0kB inactive_anon:0kB active_file:0kB inactive_file:0kB unevictable:0kB writepending:0kB present:3145728kB managed:3080192kB mlocked:0kB bounce:0kB free_pcp:0kB local_pcp:0kB free_cma:14272kB
-[  544.245432][ T4187] lowmem_reserve[]: 0 4885 4885
-[  544.252483][ T4187] Normal free:1520144kB boost:0kB min:27908kB low:41944kB high:55980kB reserved_highatomic:0KB free_highatomic:0KB active_anon:699744kB inactive_anon:0kB active_file:745200kB inactive_file:1504224kB unevictable:88336kB writepending:220kB present:5242880kB managed:5013652kB mlocked:37696kB bounce:0kB free_pcp:92492kB local_pcp:23440kB free_cma:0kB
-[  544.272411][ T4187] lowmem_reserve[]: 0 0 0
-[  544.278253][ T4187] DMA32: 0*4kB 0*8kB 0*16kB 0*32kB 1*64kB (C) 1*128kB (C) 1*256kB (C) 1*512kB (C) 1*1024kB (C) 0*2048kB 751*4096kB (MC) = 3078080kB
-[  544.284672][ T4187] Normal: 1302*4kB (UM) 2847*8kB (UM) 2179*16kB (UME) 1116*32kB (UM) 422*64kB (UME) 240*128kB (UME) 83*256kB (UM) 26*512kB (UM) 7*1024kB (ME) 1*2048kB (U) 322*4096kB (M) = 1518976kB
-[  544.297396][ T4187] 586356 total pagecache pages
-[  544.303416][ T4187] 0 pages in swap cache
-[  544.309472][ T4187] Free swap  = 0kB
-[  544.315518][ T4187] Total swap = 0kB
-[  544.321147][ T4187] 2097152 pages RAM
-[  544.327453][ T4187] 0 pages HighMem/MovableOnly
-[  544.334185][ T4187] 73691 pages reserved
-[  544.339954][ T4187] 4096 pages cma reserved
-[  544.347801][ T4187] Memory allocations:
-[  544.354013][ T4187]          0 B        0 init/main.c:1477 func:do_initcalls
-[  544.359896][ T4187]          0 B        0 init/do_mounts.c:186 func:mount_root_generic
-[  544.364997][ T4187]          0 B        0 init/do_mounts.c:158 func:do_mount_root
-[  544.369981][ T4187]          0 B        0 init/do_mounts.c:352 func:mount_nodev_root
-[  544.375168][ T4187]          0 B        0 init/do_mounts_rd.c:241 func:rd_load_image
-[  544.379408][ T4187]          0 B        0 init/do_mounts_rd.c:72 func:identify_ramdisk_image
-[  544.387358][ T4187]          0 B        0 init/initramfs.c:507 func:unpack_to_rootfs
-[  544.393171][ T4187]          0 B        0 init/initramfs.c:508 func:unpack_to_rootfs
-[  544.398446][ T4187]          0 B        0 init/initramfs.c:509 func:unpack_to_rootfs
-[  544.403967][ T4187]          0 B        0 init/initramfs.c:101 func:find_link
-[  544.409151][ T4187] sysrq: Show backtrace of all active CPUs
-[  544.413621][ T4187] NMI backtrace for cpu 1
-[  544.413830][ T4187] CPU: 1 UID: 1000 PID: 4187 Comm: watchdog Not tainted 6.12.81-4k-g4f6bf47200d9 #1 c9bff6041b8c2a922d146f7758c7fccdd82d104c
-[  544.414019][ T4187] Hardware name: QEMU QEMU Virtual Machine, BIOS 2024.02-2ubuntu0.10 09/23/2026
-[  544.414153][ T4187] Call trace:
-[  544.414170][ T4187]  dump_backtrace+0xec/0x128
-[  544.414484][ T4187]  show_stack+0x18/0x28
-[  544.414497][ T4187]  __dump_stack+0x28/0x3c
-[  544.414510][ T4187]  dump_stack_lvl+0x7c/0xa8
-[  544.414522][ T4187]  dump_stack+0x18/0x30
-[  544.414534][ T4187]  nmi_cpu_backtrace+0x104/0x17c
-[  544.414549][ T4187]  nmi_trigger_cpumask_backtrace+0x90/0x1c8
-[  544.414561][ T4187]  arch_trigger_cpumask_backtrace+0x18/0x28
-[  544.414573][ T4187]  sysrq_handle_showallcpus+0x1c/0x2c
-[  544.414592][ T4187]  __handle_sysrq+0x180/0x18c
-[  544.414607][ T4187]  write_sysrq_trigger+0x10c/0x218
-[  544.414618][ T4187]  proc_reg_write+0xc0/0x138
-[  544.414634][ T4187]  vfs_write+0x1a4/0x458
-[  544.414646][ T4187]  ksys_write+0x70/0xe0
-[  544.414658][ T4187]  __arm64_sys_write+0x1c/0x2c
-[  544.414670][ T4187]  invoke_syscall+0x58/0x10c
-[  544.414681][ T4187]  el0_svc_common+0xa8/0xdc
-[  544.414693][ T4187]  do_el0_svc+0x1c/0x28
-[  544.414704][ T4187]  el0_svc+0x4c/0xd8
-[  544.414717][ T4187]  el0t_64_sync_handler+0x70/0xbc
-[  544.414729][ T4187]  el0t_64_sync+0x1bc/0x1c0
-[  544.414819][ T4187] Sending NMI from CPU 1 to CPUs 0,2-3:
-[  544.504363][    C2] NMI backtrace for cpu 2
-[  544.504445][    C2] CPU: 2 UID: 2000 PID: 6506 Comm: adbd Not tainted 6.12.81-4k-g4f6bf47200d9 #1 c9bff6041b8c2a922d146f7758c7fccdd82d104c
-[  544.504476][    C2] Hardware name: QEMU QEMU Virtual Machine, BIOS 2024.02-2ubuntu0.10 09/23/2026
-[  544.504534][    C2] pstate: 81400005 (Nzcv daif +PAN -UAO -TCO +DIT -SSBS BTYPE=--)
-[  544.504583][    C2] pc : local_daif_restore+0xc/0x50
-[  544.504636][    C2] lr : el0_svc+0x44/0xd8
-[  544.504655][    C2] sp : ffffffc08a893e60
-[  544.504669][    C2] x29: ffffffc08a893e80 x28: ffffff818af80000 x27: 0000000000000000
-[  544.504735][    C2] x26: 0000000000000000 x25: 0000000000000000 x24: 0000000000000000
-[  544.504761][    C2] x23: 0000000000001000 x22: 00000073a3faac08 x21: 00000000ffffffff
-[  544.504784][    C2] x20: ffffff818af80000 x19: ffffffc08a893eb0 x18: ffffffea4f82cb80
-[  544.504807][    C2] x17: 0000000000000000 x16: 0000000000000000 x15: 0000000000000000
-[  544.504830][    C2] x14: 0000000000000000 x13: 0000000000000000 x12: 0000000000000000
-[  544.504853][    C2] x11: 0000000000000048 x10: ffffffea4e328030 x9 : 0000000000000001
-[  544.504889][    C2] x8 : ffffff81fed02160 x7 : 0000000000000000 x6 : 0000000000000000
-[  544.504911][    C2] x5 : 0000000000000000 x4 : 0000000000000000 x3 : 0000000000000000
-[  544.504940][    C2] x2 : 0000000000000000 x1 : 0000000056000000 x0 : 0000000000000000
-[  544.504979][    C2] Call trace:
-[  544.504989][    C2]  local_daif_restore+0xc/0x50
-[  544.505007][    C2]  el0t_64_sync_handler+0x70/0xbc
-[  544.505020][    C2]  el0t_64_sync+0x1bc/0x1c0
-[  544.505053][    C0] NMI backtrace for cpu 0
-[  544.505082][    C0] CPU: 0 UID: 1040 PID: 1205 Comm: mediaextractor Not tainted 6.12.81-4k-g4f6bf47200d9 #1 c9bff6041b8c2a922d146f7758c7fccdd82d104c
-[  544.505109][    C0] Hardware name: QEMU QEMU Virtual Machine, BIOS 2024.02-2ubuntu0.10 09/23/2026
-[  544.505120][    C0] pstate: 20001000 (nzCv daif -PAN -UAO -TCO -DIT +SSBS BTYPE=--)
-[  544.505142][    C0] pc : 0000007c799e9ea4
-[  544.505153][    C0] lr : 0000007c799e2414
-[  544.505159][    C0] sp : 0000007fe2dc38c0
-[  544.505165][    C0] x29: 0000007fe2dc38c0 x28: 0000000000000000 x27: 0000007f2b74de80
-[  544.505195][    C0] x26: 0000000095cc9732 x25: 0000007fe2dc3a2d x24: 0000000000012035
-[  544.505220][    C0] x23: 00000000000002f3 x22: 0000007fe2dc3d98 x21: 0000000000000400
-[  544.505301][    C0] x20: 0000007fe2dc3db8 x19: 0000007c799ed070 x18: 0000007f2c67c000
-[  544.505325][    C0] x17: 0000007f1773ed40 x16: 0000007f208388b0 x15: 0000000066642a85
-[  544.505349][    C0] x14: 0000007c799db424 x13: b400007ca140b070 x12: 0000000000000001
-[  544.505370][    C0] x11: 0000000000000001 x10: 0000000000012328 x9 : 0000000000012346
-[  544.505393][    C0] x8 : 0000000000000000 x7 : 7f7f7f7f7f7f7f7f x6 : 511f2b332f2f333d
-[  544.505414][    C0] x5 : 0000000000000000 x4 : 0000007fe2dc3904 x3 : 0000007fe2dc3908
-[  544.505442][    C0] x2 : 0000007fe2dc390c x1 : 0000007fe2dc3910 x0 : 0000000095cc9732
-[  544.505474][    C3] NMI backtrace for cpu 3
-[  544.505500][    C3] CPU: 3 UID: 0 PID: 7338 Comm: printf Not tainted 6.12.81-4k-g4f6bf47200d9 #1 c9bff6041b8c2a922d146f7758c7fccdd82d104c
-[  544.505526][    C3] Hardware name: QEMU QEMU Virtual Machine, BIOS 2024.02-2ubuntu0.10 09/23/2026
-[  544.505537][    C3] pstate: 81400005 (Nzcv daif +PAN -UAO -TCO +DIT -SSBS BTYPE=--)
-[  544.505554][    C3] pc : _raw_spin_unlock_irqrestore+0x1c/0x5c
-[  544.505576][    C3] lr : hvc_write+0x124/0x1d0
-[  544.505590][    C3] sp : ffffffc08b54bb50
-[  544.505596][    C3] x29: ffffffc08b54bb50 x28: ffffffea4e5f0508 x27: 00000000000022b8
-[  544.505625][    C3] x26: 0000000000000001 x25: ffffff80c0f86000 x24: 0000000000000001
-[  544.505649][    C3] x23: 0000000000000000 x22: ffffff80c0f86218 x21: ffffffc08b54bbb5
-[  544.505672][    C3] x20: 0000000000000000 x19: 0000000000000001 x18: ffffffea4f82cb80
-[  544.505696][    C3] x17: 0000000035e0a9f2 x16: 0000000035e0a9f2 x15: 0000000000000100
-[  544.505718][    C3] x14: 0000000000000000 x13: 0000000000000008 x12: 0000000000000000
-[  544.505741][    C3] x11: 0000000000000001 x10: e064aacc80ffffff x9 : e2cd324a7c969200
-[  544.505765][    C3] x8 : 0000000000000000 x7 : 0000000000000820 x6 : 0000000000000000
-[  544.505786][    C3] x5 : ffffff80ccaa64e0 x4 : ffffff81fed9ed20 x3 : 00000000000694e3
-[  544.505809][    C3] x2 : 0000000000000000 x1 : 0000000000000000 x0 : ffffff80c0f861b0
-[  544.505922][    C3] Call trace:
-[  544.505934][    C3]  _raw_spin_unlock_irqrestore+0x1c/0x5c
-[  544.505950][    C3]  hvc_write+0x124/0x1d0
-[  544.505966][    C3]  tty_put_char+0x74/0xa0
-[  544.505980][    C3]  do_output_char+0x194/0x1f8
-[  544.505995][    C3]  n_tty_write+0x34c/0x4b8
-[  544.506014][    C3]  file_tty_write+0x154/0x310
-[  544.506032][    C3]  tty_write+0x14/0x24
-[  544.506047][    C3]  vfs_write+0x364/0x458
-[  544.506062][    C3]  ksys_write+0x70/0xe0
-[  544.506074][    C3]  __arm64_sys_write+0x1c/0x2c
-[  544.506086][    C3]  invoke_syscall+0x58/0x10c
-[  544.506101][    C3]  el0_svc_common+0xa8/0xdc
-[  544.506114][    C3]  do_el0_svc+0x1c/0x28
-[  544.506125][    C3]  el0_svc+0x4c/0xd8
-[  544.506138][    C3]  el0t_64_sync_handler+0x70/0xbc
-[  544.506150][    C3]  el0t_64_sync+0x1bc/0x1c0
-[  545.264393][    T1] init: starting service 'bootanim'...
-[  545.383370][    T1] init: ... started service 'bootanim' has pid 7380
-[  545.387338][    T1] init: Control message: Processed ctl.start for 'bootanim' from pid: 1134 (/system/bin/surfaceflinger)
-[  545.397259][    T1] init: Service 'zygote' (pid 3999) received SIGKILL
-[  545.401629][    T1] init: Sending SIGKILL to service 'zygote' (pid 3999) process group...
-[  545.449295][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_0/pid_3999
-[  545.578792][    T1] init: starting service 'exec 43 (/system/bin/vdc volume abort_fuse)'...
-[  545.736410][    T1] init: ... started service 'exec 43 (/system/bin/vdc volume abort_fuse)' has pid 7383
-[  545.745360][    T1] init: Command 'exec_background - system system -- /system/bin/vdc volume abort_fuse' action=onrestart (<Service 'zygote' onrestart>:1) took 170ms and succeeded
-[  545.760672][    T1] init: Command 'write /sys/power/state on' action=onrestart (<Service 'zygote' onrestart>:2) took 3ms and failed: Unable to write to file '/sys/power/state': Unable to write file contents: Invalid argument
-[  545.773657][    T1] init: Sending SIGKILL to service 'audioserver' (pid 6921) process group...
-[  546.012630][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_1041/pid_6921
-[  546.027742][    T1] init: Command 'restart audioserver' action=onrestart (<Service 'zygote' onrestart>:4) took 254ms and succeeded
-[  546.034041][    T1] init: Sending SIGKILL to service 'cameraserver' (pid 4003) process group...
-[  546.113120][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_1047/pid_4003
-[  546.124482][    T1] init: Command 'restart cameraserver' action=onrestart (<Service 'zygote' onrestart>:5) took 91ms and succeeded
-[  546.129338][    T1] init: Sending SIGKILL to service 'media' (pid 4004) process group...
-[  546.205419][ T2325] binder: 2325:1205 cannot find target node
-[  546.213087][ T2325] binder: 1205:2325 transaction call to 0:0 failed 189126/29189/-22, code 4 size 68-0 line 3436
-[  546.217471][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_1013/pid_4004
-[  546.225358][    T1] init: Command 'restart media' action=onrestart (<Service 'zygote' onrestart>:6) took 96ms and succeeded
-[  546.236687][    T1] init: Command 'restart --only-if-running media.tuner' action=onrestart (<Service 'zygote' onrestart>:7) took 0ms and failed: service media.tuner not found
-[  546.250094][    T1] init: Sending SIGKILL to service 'netd' (pid 4006) process group...
+ce 'netd' (pid 4006) process group...
 [  546.292450][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_0/pid_4006
 [  546.305052][    T1] init: Command 'restart netd' action=onrestart (<Service 'zygote' onrestart>:8) took 55ms and succeeded
 [  546.315377][    T1] init: Sending SIGKILL to service 'wificond' (pid 4009) process group...
@@ -1445,46 +1123,256 @@ s/fs/cgroup/system/uid_1003/pid_3971
 [  662.125394][  T272] logd: HexToBytes: Invalid characters: ", p
 [  663.129194][  T272] type=1400 audit(1797919614.298:662): avc:  denied  { write } for  comm="logcat" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:logpersist:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
 [  663.168126][  T272] logd: HexToBytes: Invalid characters: ", p
+[  665.623175][  T272] type=1400 audit(1797919616.786:663): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  665.651688][  T272] logd: HexToBytes: Invalid size: 11
+[  665.662362][  T272] type=1400 audit(1797919616.786:664): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  665.678376][  T272] logd: HexToBytes: Invalid size: 11
+[  667.178611][  T263] logd: Skipping entries from slow reader, pid 3392, fd 14, from LogBuffer::Prune()
+[  668.010817][  T272] type=1400 audit(1797919619.178:665): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  668.025630][  T272] logd: HexToBytes: Invalid size: 11
+[  668.034516][  T272] type=1400 audit(1797919619.178:666): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  668.054464][  T272] logd: HexToBytes: Invalid size: 11
+[  668.067542][  T272] type=1400 audit(1797919619.202:667): avc:  denied  { write } for  comm="logcat" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:logpersist:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  668.084724][  T272] logd: HexToBytes: Invalid characters: ", p
+[  669.187556][  T272] type=1400 audit(1797919620.350:668): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  669.212219][  T272] logd: HexToBytes: Invalid characters: ", p
+[  670.044912][  T272] type=1400 audit(1797919621.210:669): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  670.061268][  T272] logd: HexToBytes: Invalid size: 11
+[  670.072725][  T272] type=1400 audit(1797919621.230:670): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  670.089424][  T272] logd: HexToBytes: Invalid size: 11
+[  671.279272][  T272] type=1400 audit(1797919622.446:671): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  671.307679][  T272] logd: HexToBytes: Invalid characters: ", p
+[  673.169509][  T272] type=1400 audit(1797919624.338:672): avc:  denied  { write } for  comm="logcat" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:logpersist:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  673.191430][  T272] logd: HexToBytes: Invalid characters: ", p
+[  673.308491][  T272] type=1400 audit(1797919624.478:673): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  673.327664][  T272] logd: HexToBytes: Invalid size: 11
+[  673.339686][  T272] type=1400 audit(1797919624.478:674): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  673.354426][  T272] logd: HexToBytes: Invalid size: 11
+[  673.906754][  T272] type=1400 audit(1797919625.074:675): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  673.933556][  T272] logd: HexToBytes: Invalid characters: ", p
+[  674.034833][    T1] init: Untracked process (pid: 9646 name: (servicemanager) ppid: 1 pgrp: 9646 state: Z) exited with status 0
+[  674.052243][    T1] init: Untracked process (pid: 9646 name: (servicemanager) ppid: 1 pgrp: 9646 state: Z) did not have an associated service entry and will not be reaped
+[  674.070081][    T1] init: Untracked process (pid: 9644 name: (crash_dump64) ppid: 1 pgrp: 9642 state: Z) exited with status 0
+[  674.077704][    T1] init: Untracked process (pid: 9644 name: (crash_dump64) ppid: 1 pgrp: 9642 state: Z) did not have an associated service entry and will not be reaped
+[  674.450421][    T1] init: Untracked process (pid: 9653 name: (crash_dump64) ppid: 1 pgrp: 9651 state: Z) exited with status 0
+[  674.463275][    T1] init: Untracked process (pid: 9653 name: (crash_dump64) ppid: 1 pgrp: 9651 state: Z) did not have an associated service entry and will not be reaped
+[  674.479568][    T1] init: Untracked process (pid: 9656 name: (binder:280_2) ppid: 1 pgrp: 9656 state: Z) exited with status 0
+[  674.486788][    T1] init: Untracked process (pid: 9656 name: (binder:280_2) ppid: 1 pgrp: 9656 state: Z) did not have an associated service entry and will not be reaped
+[  674.820098][  T272] type=1400 audit(1797919625.990:676): avc:  denied  { ptrace } for  comm="crash_dump64" scontext=u:r:crash_dump:s0 tcontext=u:r:keystore:s0 tclass=process permissive=1 bug=b/376065666
+[  674.980393][    T1] init: Untracked process (pid: 9662 name: (crash_dump64) ppid: 1 pgrp: 9660 state: Z) exited with status 0
+[  674.995610][    T1] init: Untracked process (pid: 9662 name: (crash_dump64) ppid: 1 pgrp: 9660 state: Z) did not have an associated service entry and will not be reaped
+[  675.028326][    T1] init: Untracked process (pid: 9665 name: (binder:782_2) ppid: 1 pgrp: 9665 state: Z) exited with status 0
+[  675.043275][    T1] init: Untracked process (pid: 9665 name: (binder:782_2) ppid: 1 pgrp: 9665 state: Z) did not have an associated service entry and will not be reaped
+[  675.399923][  T272] type=1400 audit(1797919626.566:677): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  675.475589][  T272] logd: HexToBytes: Invalid characters: ", p
+[  675.507515][  T272] type=1400 audit(1797919626.566:678): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  675.567722][  T272] logd: HexToBytes: Invalid size: 11
+[  675.599597][  T272] type=1400 audit(1797919626.754:679): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  675.646755][  T272] logd: HexToBytes: Invalid size: 11
+[  675.694251][    T1] init: Untracked process (pid: 9678 name: (crash_dump64) ppid: 1 pgrp: 9670 state: Z) exited with status 0
+[  675.710834][    T1] init: Untracked process (pid: 9678 name: (crash_dump64) ppid: 1 pgrp: 9670 state: Z) did not have an associated service entry and will not be reaped
+[  675.740324][    T1] init: Untracked process (pid: 9685 name: (binder:1070_2) ppid: 1 pgrp: 9685 state: Z) exited with status 0
+[  675.753059][    T1] init: Untracked process (pid: 9685 name: (binder:1070_2) ppid: 1 pgrp: 9685 state: Z) did not have an associated service entry and will not be reaped
+[  676.299544][    T1] init: Untracked process (pid: 9693 name: (crash_dump64) ppid: 1 pgrp: 9691 state: Z) exited with status 0
+[  676.314497][    T1] init: Untracked process (pid: 9693 name: (crash_dump64) ppid: 1 pgrp: 9691 state: Z) did not have an associated service entry and will not be reaped
+[  676.338232][    T1] init: Untracked process (pid: 9695 name: (surfaceflinger) ppid: 1 pgrp: 9695 state: Z) exited with status 0
+[  676.347753][    T1] init: Untracked process (pid: 9695 name: (surfaceflinger) ppid: 1 pgrp: 9695 state: Z) did not have an associated service entry and will not be reaped
+[  677.043609][  T272] type=1400 audit(1797919628.202:680): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  677.115630][  T272] logd: HexToBytes: Invalid size: 11
+[  677.163959][  T272] type=1400 audit(1797919628.202:681): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  677.196121][  T272] logd: HexToBytes: Invalid size: 11
+[  677.227847][  T272] type=1400 audit(1797919628.242:682): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  677.267693][  T272] logd: HexToBytes: Invalid characters: ", p
+[  678.791775][  T272] type=1400 audit(1797919629.950:683): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  678.845392][  T272] logd: HexToBytes: Invalid size: 11
+[  678.886887][  T272] type=1400 audit(1797919629.954:684): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  678.932154][  T272] logd: HexToBytes: Invalid size: 11
+[  679.188566][  T263] logd: Skipping entries from slow reader, pid 3392, fd 14, from LogBuffer::Prune()
+[  679.479260][  T260] servicemanager: Caller(pid=9672,uid=10156,sid=u:r:rkpdapp:s0:c156,c256,c512,c768) Found android.hardware.security.keymint.IRemotelyProvisionedComponent/default in device VINTF manifest.
+[  679.529045][  T260] servicemanager: Caller(pid=9672,uid=10156,sid=u:r:rkpdapp:s0:c156,c256,c512,c768) Found android.hardware.security.keymint.IRemotelyProvisionedComponent/avf in framework VINTF manifest.
+[  679.554594][  T260] servicemanager: Caller(pid=9672,uid=10156,sid=u:r:rkpdapp:s0:c156,c256,c512,c768) Since 'android.hardware.security.keymint.IRemotelyProvisionedComponent/avf' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[  679.601427][    T1] init: starting service 'virtualizationservice'...
+[  679.679366][    T1] init: ... started service 'virtualizationservice' has pid 9744
+[  679.697971][    T1] init: Control message: Processed ctl.interface_start for 'aidl/android.hardware.security.keymint.IRemotelyProvisionedComponent/avf' from pid: 260 (/system/bin/servicemanager)
+[  679.752002][    T1] init: Untracked process (pid: 9727 name: (crash_dump64) ppid: 1 pgrp: 9716 state: Z) exited with status 0
+[  679.764360][    T1] init: Untracked process (pid: 9727 name: (crash_dump64) ppid: 1 pgrp: 9716 state: Z) did not have an associated service entry and will not be reaped
+[  679.822168][    T1] init: Untracked process (pid: 9733 name: (mediametrics) ppid: 1 pgrp: 9733 state: Z) exited with status 0
+[  679.837802][    T1] init: Untracked process (pid: 9733 name: (mediametrics) ppid: 1 pgrp: 9733 state: Z) did not have an associated service entry and will not be reaped
+[  679.935544][  T272] type=1400 audit(1797919631.094:685): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  679.996902][  T272] logd: HexToBytes: Invalid characters: ", p
+[  680.076364][  T260] servicemanager: Caller(pid=9744,uid=1000,sid=u:r:virtualizationservice:s0) Could not find android.hardware.security.secretkeeper.ISecretkeeper/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  680.129671][  T260] servicemanager: Caller(pid=9744,uid=1000,sid=u:r:virtualizationservice:s0) Found android.hardware.security.keymint.IRemotelyProvisionedComponent/avf in framework VINTF manifest.
+[  680.154731][  T260] servicemanager: Caller(pid=9744,uid=1000,sid=u:r:virtualizationservice:s0) Found android.hardware.security.keymint.IRemotelyProvisionedComponent/avf in framework VINTF manifest.
+[  680.185467][  T260] servicemanager: Notifying android.hardware.security.keymint.IRemotelyProvisionedComponent/avf they do (previously: don't) have clients when service is guaranteed to be in use
+[  680.206474][  T260] libbinder.BpBinder: onLastStrongRef automatically unlinking death recipients for descriptor: '(not cached)'
+[  680.309494][  T272] type=1400 audit(1797919631.474:686): avc:  denied  { write } for  comm="logcat" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:logpersist:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  680.379813][  T272] logd: HexToBytes: Invalid characters: ", p
+[  680.492001][  T272] type=1400 audit(1797919631.650:687): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  680.539729][  T272] logd: HexToBytes: Invalid size: 11
+[  680.546610][  T272] type=1400 audit(1797919631.650:688): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  680.568268][  T272] logd: HexToBytes: Invalid size: 11
+[  681.093625][  T272] type=1400 audit(1797919632.262:689): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  681.114118][  T272] logd: HexToBytes: Invalid characters: ", p
+[  683.335475][  T272] type=1400 audit(1797919634.462:690): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  683.403491][  T272] logd: HexToBytes: Invalid size: 11
+[  683.439652][  T272] type=1400 audit(1797919634.462:691): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  683.487848][  T272] logd: HexToBytes: Invalid size: 11
+[  683.503785][  T272] type=1400 audit(1797919634.474:692): avc:  denied  { connectto } for  comm=4144422D4A44575020436F6E6E6563 path=006A6477702D636F6E74726F6C scontext=u:r:system_app:s0 tcontext=u:r:adbd_tradeinmode:s0 tclass=unix_stream_socket permissive=1
+[  683.524425][  T272] Decoded path for audit(1797919634.474:692): \x00jdwp-control
+[  684.240177][  T272] type=1400 audit(1797919635.378:693): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  684.376292][  T272] logd: HexToBytes: Invalid characters: ", p
+[  685.904800][  T272] type=1400 audit(1797919637.066:694): avc:  denied  { write } for  comm="logcat" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:logpersist:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  685.928174][  T272] logd: HexToBytes: Invalid characters: ", p
+[  688.149721][    T1] init: starting service 'idmap2d'...
+[  688.196037][  T272] type=1400 audit(1797919639.362:695): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  688.274670][  T272] logd: HexToBytes: Invalid size: 11
+[  688.307412][  T272] type=1400 audit(1797919639.362:696): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  688.350818][  T272] logd: HexToBytes: Invalid size: 11
+[  688.367941][    T1] init: ... started service 'idmap2d' has pid 9858
+[  688.390248][    T1] init: Control message: Processed ctl.start for 'idmap2d' from pid: 7561 (system_server)
+[  688.555540][  T272] type=1400 audit(1797919639.722:697): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  688.619012][  T272] logd: HexToBytes: Invalid characters: ", p
+[  689.339395][    T1] init: processing action (persist.sys.phh.xiaomi.dt2w=*) from (/system/etc/init/vndk.rc:59)
+[  689.341952][  T260] servicemanager: Caller(pid=9785,uid=1000,sid=u:r:system_app:s0) Could not find vendor.xiaomi.hw.touchfeature.ITouchFeature/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  689.350049][    T1] init: starting service 'exec 51 (/system/bin/phh-prop-handler.sh persist.sys.phh.xiaomi.dt2w)'...
+[  689.366193][  T260] servicemanager: Caller(pid=9785,uid=1000,sid=u:r:system_app:s0) Could not find vendor.mediatek.hardware.agolddaemon.IAgoldDaemon/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  689.429039][    T1] init: ... started service 'exec 51 (/system/bin/phh-prop-handler.sh persist.sys.phh.xiaomi.dt2w)' has pid 9875
+[  689.449106][    T1] init: SVC_EXEC service 'exec 51 (/system/bin/phh-prop-handler.sh persist.sys.phh.xiaomi.dt2w)' pid 9875 (uid 0 gid 0+0 context u:r:phhsu_daemon:s0) started; waiting...
+[  689.476660][    T1] init: Command 'exec u:r:phhsu_daemon:s0 root -- /system/bin/phh-prop-handler.sh persist.sys.phh.xiaomi.dt2w' action=persist.sys.phh.xiaomi.dt2w=* (/system/etc/init/vndk.rc:60) took 133ms and succeeded
+[  690.010708][  T263] logd: Skipping entries from slow reader, pid 3392, fd 14, from LogBuffer::Prune()
+[  690.895816][  T272] type=1400 audit(1797919642.054:698): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  690.911699][  T272] logd: HexToBytes: Invalid size: 11
+[  690.998524][  T272] type=1400 audit(1797919642.062:699): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  691.311871][  T272] logd: HexToBytes: Invalid size: 11
+[  691.363785][  T272] type=1400 audit(1797919642.102:700): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  691.838159][  T272] logd: HexToBytes: Invalid characters: ", p
+[  692.305380][    T1] init: Service 'exec 51 (/system/bin/phh-prop-handler.sh persist.sys.phh.xiaomi.dt2w)' (pid 9875) exited with status 1 waiting took 2.902000 seconds
+[  692.324733][    T1] init: Sending SIGKILL to service 'exec 51 (/system/bin/phh-prop-handler.sh persist.sys.phh.xiaomi.dt2w)' (pid 9875) process group...
+[  692.338633][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_0/pid_9875
+[  692.765396][  T272] type=1400 audit(1797919643.906:701): avc:  denied  { write } for  comm="logcat" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:logpersist:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  692.820666][  T272] logd: HexToBytes: Invalid characters: ", p
+[  695.257423][  T272] type=1400 audit(1797919646.422:702): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  695.297322][  T272] logd: HexToBytes: Invalid size: 11
+[  695.317047][  T272] type=1400 audit(1797919646.426:703): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  695.343723][  T272] logd: HexToBytes: Invalid size: 11
+[  695.627095][  T272] type=1400 audit(1797919646.794:704): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  695.669450][  T272] logd: HexToBytes: Invalid characters: ", p
+[  699.065476][  T272] type=1400 audit(1797919650.234:705): avc:  denied  { write } for  comm="logcat" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:logpersist:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  699.093914][    T1] init: Sending SIGKILL to service 'idmap2d' (pid 9858) process group...
+[  699.113532][  T272] logd: HexToBytes: Invalid characters: ", p
+[  699.133160][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_1000/pid_9858
+[  699.152833][    T1] init: Control message: Processed ctl.stop for 'idmap2d' from pid: 7561 (system_server)
+[  699.165081][    T1] init: Service 'idmap2d' (pid 9858) received SIGKILL
+[  699.179433][    T1] init: Sending SIGKILL to service 'idmap2d' (pid 9858) process group...
+[  699.195756][    T1] libprocessgroup: Failed to write 1 to /sys/fs/cgroup/system/uid_1000/pid_9858/cgroup.kill: No such file or directory
+[  699.211818][    T1] libprocessgroup: Failed to open /sys/fs/cgroup/system/uid_1000/pid_9858/cgroup.procs: No such file or directory
+[  699.331498][  T272] type=1400 audit(1797919650.498:706): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  699.375536][  T272] logd: HexToBytes: Invalid size: 11
+[  699.403841][  T272] type=1400 audit(1797919650.502:707): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  699.463543][  T272] logd: HexToBytes: Invalid size: 11
+[  704.307720][  T272] type=1400 audit(1797919655.474:708): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  704.335582][  T272] logd: HexToBytes: Invalid characters: ", p
+[  704.916956][  T272] type=1400 audit(1797919656.082:709): avc:  denied  { write } for  comm="logcat" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:logpersist:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  704.935773][  T272] logd: HexToBytes: Invalid characters: ", p
+[  710.671509][  T263] logd: Skipping entries from slow reader, pid 3392, fd 14, from LogBuffer::Prune()
+[  719.288236][  T272] type=1400 audit(1797919670.454:710): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  719.312347][  T272] logd: HexToBytes: Invalid size: 11
+[  719.326388][  T272] type=1400 audit(1797919670.454:711): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  719.356071][  T272] logd: HexToBytes: Invalid size: 11
+[  721.311802][  T272] type=1400 audit(1797919672.478:712): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  721.348451][  T272] logd: HexToBytes: Invalid characters: ", p
+[  722.272066][  T272] type=1400 audit(1797919673.442:713): avc:  denied  { write } for  comm="logcat" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:logpersist:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  722.292485][  T272] logd: HexToBytes: Invalid characters: ", p
+[  722.736454][    T1] init: Untracked process (pid: 10156 name: (crash_dump64) ppid: 1 pgrp: 10154 state: Z) exited with status 0
+[  722.746189][    T1] init: Untracked process (pid: 10156 name: (crash_dump64) ppid: 1 pgrp: 10154 state: Z) did not have an associated service entry and will not be reaped
+[  722.774192][    T1] init: Untracked process (pid: 10158 name: (servicemanager) ppid: 1 pgrp: 10158 state: Z) exited with status 0
+[  722.781784][    T1] init: Untracked process (pid: 10158 name: (servicemanager) ppid: 1 pgrp: 10158 state: Z) did not have an associated service entry and will not be reaped
+[  723.196465][    T1] init: Untracked process (pid: 10171 name: (crash_dump64) ppid: 1 pgrp: 10169 state: Z) exited with status 0
+[  723.207373][    T1] init: Untracked process (pid: 10171 name: (crash_dump64) ppid: 1 pgrp: 10169 state: Z) did not have an associated service entry and will not be reaped
+[  723.228266][    T1] init: Untracked process (pid: 10173 name: (android.system.) ppid: 1 pgrp: 10173 state: Z) exited with status 0
+[  723.239538][    T1] init: Untracked process (pid: 10173 name: (android.system.) ppid: 1 pgrp: 10173 state: Z) did not have an associated service entry and will not be reaped
+[  723.596162][    T1] init: Untracked process (pid: 10178 name: (crash_dump64) ppid: 1 pgrp: 10176 state: Z) exited with status 0
+[  723.611418][    T1] init: Untracked process (pid: 10178 name: (crash_dump64) ppid: 1 pgrp: 10176 state: Z) did not have an associated service entry and will not be reaped
+[  723.640381][    T1] init: Untracked process (pid: 10180 name: (binder:1230_2) ppid: 1 pgrp: 10180 state: Z) exited with status 0
+[  723.655347][    T1] init: Untracked process (pid: 10180 name: (binder:1230_2) ppid: 1 pgrp: 10180 state: Z) did not have an associated service entry and will not be reaped
+[  723.837264][  T272] type=1400 audit(1797919675.002:714): avc:  denied  { ptrace } for  comm="crash_dump64" scontext=u:r:crash_dump:s0 tcontext=u:r:keystore:s0 tclass=process permissive=1 bug=b/376065666
+[  723.995562][    T1] init: Untracked process (pid: 10185 name: (crash_dump64) ppid: 1 pgrp: 10183 state: Z) exited with status 0
+[  724.006622][    T1] init: Untracked process (pid: 10185 name: (crash_dump64) ppid: 1 pgrp: 10183 state: Z) did not have an associated service entry and will not be reaped
+[  724.188011][    T1] init: Untracked process (pid: 10188 name: (binder:782_2) ppid: 1 pgrp: 10188 state: Z) exited with status 0
+[  724.204474][    T1] init: Untracked process (pid: 10188 name: (binder:782_2) ppid: 1 pgrp: 10188 state: Z) did not have an associated service entry and will not be reaped
+[  724.711420][    T1] init: Untracked process (pid: 10195 name: (crash_dump64) ppid: 1 pgrp: 10190 state: Z) exited with status 0
+[  724.723939][    T1] init: Untracked process (pid: 10195 name: (crash_dump64) ppid: 1 pgrp: 10190 state: Z) did not have an associated service entry and will not be reaped
+[  724.744398][    T1] init: Untracked process (pid: 10197 name: (binder:1070_2) ppid: 1 pgrp: 10197 state: Z) exited with status 0
+[  724.752056][    T1] init: Untracked process (pid: 10197 name: (binder:1070_2) ppid: 1 pgrp: 10197 state: Z) did not have an associated service entry and will not be reaped
+[  725.316091][    T1] init: Untracked process (pid: 10202 name: (crash_dump64) ppid: 1 pgrp: 10201 state: Z) exited with status 0
+[  725.325708][    T1] init: Untracked process (pid: 10202 name: (crash_dump64) ppid: 1 pgrp: 10201 state: Z) did not have an associated service entry and will not be reaped
+[  725.341496][    T1] init: Untracked process (pid: 10205 name: (surfaceflinger) ppid: 1 pgrp: 10205 state: Z) exited with status 0
+[  725.350455][    T1] init: Untracked process (pid: 10205 name: (surfaceflinger) ppid: 1 pgrp: 10205 state: Z) did not have an associated service entry and will not be reaped
+[  725.674344][    T1] init: Untracked process (pid: 10210 name: (crash_dump64) ppid: 1 pgrp: 10208 state: Z) exited with status 0
+[  725.687264][    T1] init: Untracked process (pid: 10210 name: (crash_dump64) ppid: 1 pgrp: 10208 state: Z) did not have an associated service entry and will not be reaped
+[  725.702222][    T1] init: Untracked process (pid: 10213 name: (binder:9744_2) ppid: 1 pgrp: 10213 state: Z) exited with status 0
+[  725.715212][    T1] init: Untracked process (pid: 10213 name: (binder:9744_2) ppid: 1 pgrp: 10213 state: Z) did not have an associated service entry and will not be reaped
+[  726.029693][    T1] init: Untracked process (pid: 10217 name: (crash_dump64) ppid: 1 pgrp: 10216 state: Z) exited with status 0
+[  726.045349][    T1] init: Untracked process (pid: 10217 name: (crash_dump64) ppid: 1 pgrp: 10216 state: Z) did not have an associated service entry and will not be reaped
+[  726.068810][    T1] init: Untracked process (pid: 10219 name: (android.hardwar) ppid: 1 pgrp: 10219 state: Z) exited with status 0
+[  726.082852][    T1] init: Untracked process (pid: 10219 name: (android.hardwar) ppid: 1 pgrp: 10219 state: Z) did not have an associated service entry and will not be reaped
+[  726.413900][    T1] init: Untracked process (pid: 10224 name: (crash_dump64) ppid: 1 pgrp: 10222 state: Z) exited with status 0
+[  726.431304][    T1] init: Untracked process (pid: 10224 name: (crash_dump64) ppid: 1 pgrp: 10222 state: Z) did not have an associated service entry and will not be reaped
+[  726.451296][    T1] init: Untracked process (pid: 10226 name: (android.hardwar) ppid: 1 pgrp: 10226 state: Z) exited with status 0
+[  726.466356][    T1] init: Untracked process (pid: 10226 name: (android.hardwar) ppid: 1 pgrp: 10226 state: Z) did not have an associated service entry and will not be reaped
+[  728.008704][    T1] init: Service 'bootanim' (pid 7380) exited with status 0 oneshot service took 182.710999 seconds in background
+[  728.019745][    T1] init: Sending SIGKILL to service 'bootanim' (pid 7380) process group...
+[  728.041699][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_1003/pid_7380
+[  728.162416][    T1] init: Untracked process (pid: 10235 name: (crash_dump64) ppid: 1 pgrp: 10233 state: Z) exited with status 0
+[  728.172759][    T1] init: Untracked process (pid: 10235 name: (crash_dump64) ppid: 1 pgrp: 10233 state: Z) did not have an associated service entry and will not be reaped
+[  728.201352][    T1] init: Untracked process (pid: 10238 name: (audioserver) ppid: 1 pgrp: 10238 state: Z) exited with status 0
+[  728.216982][    T1] init: Untracked process (pid: 10238 name: (audioserver) ppid: 1 pgrp: 10238 state: Z) did not have an associated service entry and will not be reaped
+[  728.460577][    T1] init: Untracked process (pid: 10243 name: (crash_dump64) ppid: 1 pgrp: 10242 state: Z) exited with status 0
+[  728.471492][    T1] init: Untracked process (pid: 10243 name: (crash_dump64) ppid: 1 pgrp: 10242 state: Z) did not have an associated service entry and will not be reaped
+[  728.493272][    T1] init: Untracked process (pid: 10245 name: (android.hardwar) ppid: 1 pgrp: 10245 state: Z) exited with status 0
+[  728.506069][    T1] init: Untracked process (pid: 10245 name: (android.hardwar) ppid: 1 pgrp: 10245 state: Z) did not have an associated service entry and will not be reaped
+[  728.555482][  T272] type=1400 audit(1797919679.722:715): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  728.574738][  T272] logd: HexToBytes: Invalid size: 11
+[  728.582413][  T272] type=1400 audit(1797919679.734:716): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  728.598607][  T272] logd: HexToBytes: Invalid size: 11
+[  729.012108][    T1] init: Untracked process (pid: 10250 name: (crash_dump64) ppid: 1 pgrp: 10248 state: Z) exited with status 0
+[  729.027300][    T1] init: Untracked process (pid: 10250 name: (crash_dump64) ppid: 1 pgrp: 10248 state: Z) did not have an associated service entry and will not be reaped
+[  729.050126][    T1] init: Untracked process (pid: 10252 name: (mediametrics) ppid: 1 pgrp: 10252 state: Z) exited with status 0
+[  729.059583][    T1] init: Untracked process (pid: 10252 name: (mediametrics) ppid: 1 pgrp: 10252 state: Z) did not have an associated service entry and will not be reaped
+[  729.379940][    T1] init: Untracked process (pid: 10258 name: (crash_dump64) ppid: 1 pgrp: 10256 state: Z) exited with status 0
+[  729.391682][    T1] init: Untracked process (pid: 10258 name: (crash_dump64) ppid: 1 pgrp: 10256 state: Z) did not have an associated service entry and will not be reaped
+[  729.406192][    T1] init: Untracked process (pid: 10260 name: (cameraserver) ppid: 1 pgrp: 10260 state: Z) exited with status 0
+[  729.418100][    T1] init: Untracked process (pid: 10260 name: (cameraserver) ppid: 1 pgrp: 10260 state: Z) did not have an associated service entry and will not be reaped
+[  729.681811][    T1] init: Untracked process (pid: 10267 name: (crash_dump64) ppid: 1 pgrp: 10265 state: Z) exited with status 0
+[  729.695637][    T1] init: Untracked process (pid: 10267 name: (crash_dump64) ppid: 1 pgrp: 10265 state: Z) did not have an associated service entry and will not be reaped
+[  729.710481][    T1] init: Untracked process (pid: 10269 name: (android.hardwar) ppid: 1 pgrp: 10269 state: Z) exited with status 0
+[  729.714823][  T272] type=1400 audit(1797919680.882:717): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  729.719513][    T1] init: Untracked process (pid: 10269 name: (android.hardwar) ppid: 1 pgrp: 10269 state: Z) did not have an associated service entry and will not be reaped
+[  729.740183][  T272] logd: HexToBytes: Invalid characters: ", p
+[  730.011245][    T1] init: Untracked process (pid: 10273 name: (crash_dump64) ppid: 1 pgrp: 10272 state: Z) exited with status 0
+[  730.027840][    T1] init: Untracked process (pid: 10273 name: (crash_dump64) ppid: 1 pgrp: 10272 state: Z) did not have an associated service entry and will not be reaped
+[  730.046694][    T1] init: Untracked process (pid: 10275 name: (binder:280_2) ppid: 1 pgrp: 10275 state: Z) exited with status 0
+[  730.055554][    T1] init: Untracked process (pid: 10275 name: (binder:280_2) ppid: 1 pgrp: 10275 state: Z) did not have an associated service entry and will not be reaped
+[  730.262358][    T1] init: Untracked process (pid: 10281 name: (crash_dump64) ppid: 1 pgrp: 10279 state: Z) exited with status 0
+[  730.274660][    T1] init: Untracked process (pid: 10281 name: (crash_dump64) ppid: 1 pgrp: 10279 state: Z) did not have an associated service entry and will not be reaped
+[  730.290581][    T1] init: Untracked process (pid: 10283 name: (android.hardwar) ppid: 1 pgrp: 10283 state: Z) exited with status 0
+[  730.299838][    T1] init: Untracked process (pid: 10283 name: (android.hardwar) ppid: 1 pgrp: 10283 state: Z) did not have an associated service entry and will not be reaped
+[  730.788195][    T1] init: Untracked process (pid: 10287 name: (crash_dump64) ppid: 1 pgrp: 10286 state: Z) exited with status 0
+[  730.800401][    T1] init: Untracked process (pid: 10287 name: (crash_dump64) ppid: 1 pgrp: 10286 state: Z) did not have an associated service entry and will not be reaped
+[  730.817489][    T1] init: Untracked process (pid: 10290 name: (binder:7418_3) ppid: 1 pgrp: 10290 state: Z) exited with status 0
+[  730.827770][    T1] init: Untracked process (pid: 10290 name: (binder:7418_3) ppid: 1 pgrp: 10290 state: Z) did not have an associated service entry and will not be reaped
+[  731.154660][    T1] init: Untracked process (pid: 10295 name: (crash_dump64) ppid: 1 pgrp: 10293 state: Z) exited with status 0
+[  731.171715][    T1] init: Untracked process (pid: 10295 name: (crash_dump64) ppid: 1 pgrp: 10293 state: Z) did not have an associated service entry and will not be reaped
+[  731.188924][    T1] init: Untracked process (pid: 10297 name: (binder:7420_2) ppid: 1 pgrp: 10297 state: Z) exited with status 0
+[  731.196913][    T1] init: Untracked process (pid: 10297 name: (binder:7420_2) ppid: 1 pgrp: 10297 state: Z) did not have an associated service entry and will not be reaped
+[  733.060807][    T1] init: Untracked process (pid: 10302 name: (crash_dump64) ppid: 1 pgrp: 10300 state: Z) exited with status 0
+[  733.071336][    T1] init: Untracked process (pid: 10302 name: (crash_dump64) ppid: 1 pgrp: 10300 state: Z) did not have an associated service entry and will not be reaped
+[  733.094101][    T1] init: Untracked process (pid: 10304 name: (android.hardwar) ppid: 1 pgrp: 10304 state: Z) exited with status 0
+[  733.104374][    T1] init: Untracked process (pid: 10304 name: (android.hardwar) ppid: 1 pgrp: 10304 state: Z) did not have an associated service entry and will not be reaped
+[  736.452063][  T272] type=1400 audit(1797919687.622:718): avc:  denied  { write } for  comm="logcat" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:logpersist:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  736.466614][  T272] logd: HexToBytes: Invalid characters: ", p
 
-:55:03Z
-HEARTBEAT seq=226 mono=625.310 utc=2026-12-22T05:55:05Z
-HEARTBEAT seq=227 mono=627.637 utc=2026-12-22T05:55:07Z
-HEARTBEAT seq=228 mono=629.639 utc=2026-12-22T05:55:09Z
-HEARTBEAT seq=229 mono=632.076 utc=2026-12-22T05:55:12Z
-HEARTBEAT seq=230 mono=634.079 utc=2026-12-22T05:55:14Z
-HEARTBEAT seq=231 mono=636.468 utc=2026-12-22T05:55:16Z
-HEARTBEAT seq=232 mono=638.470 utc=2026-12-22T05:55:18Z
-HEARTBEAT seq=233 mono=640.473 utc=2026-12-22T05:55:20Z
-HEARTBEAT seq=234 mono=642.475 utc=2026-12-22T05:55:22Z
-HEARTBEAT seq=235 mono=644.797 utc=2026-12-22T05:55:24Z
-HEARTBEAT seq=236 mono=646.800 utc=2026-12-22T05:55:26Z
-HEARTBEAT seq=237 mono=649.347 utc=2026-12-22T05:55:29Z
-HEARTBEAT seq=238 mono=651.349 utc=2026-12-22T05:55:31Z
-HEARTBEAT seq=239 mono=653.747 utc=2026-12-22T05:55:33Z
-HEARTBEAT seq=240 mono=655.749 utc=2026-12-22T05:55:35Z
-HEARTBEAT seq=241 mono=657.751 utc=2026-12-22T05:55:37Z
-HEARTBEAT seq=242 mono=659.753 utc=2026-12-22T05:55:39Z
-HEARTBEAT seq=243 mono=661.754 utc=2026-12-22T05:55:41Z
-HEARTBEAT seq=244 mono=663.756 utc=2026-12-22T05:55:43Z
-HEARTBEAT seq=245 mono=665.759 utc=2026-12-22T05:55:45Z
-HEARTBEAT seq=246 mono=667.761 utc=2026-12-22T05:55:47Z
-HEARTBEAT seq=247 mono=669.763 utc=2026-12-22T05:55:49Z
-HEARTBEAT seq=248 mono=671.765 utc=2026-12-22T05:55:51Z
-HEARTBEAT seq=249 mono=673.768 utc=2026-12-22T05:55:53Z
-HEARTBEAT seq=250 mono=675.770 utc=2026-12-22T05:55:55Z
-HEARTBEAT seq=251 mono=677.772 utc=2026-12-22T05:55:57Z
-HEARTBEAT seq=252 mono=679.774 utc=2026-12-22T05:55:59Z
-HEARTBEAT seq=253 mono=681.778 utc=2026-12-22T05:56:01Z
-HEARTBEAT seq=254 mono=683.784 utc=2026-12-22T05:56:03Z
-HEARTBEAT seq=255 mono=685.787 utc=2026-12-22T05:56:05Z
-HEARTBEAT seq=256 mono=687.789 utc=2026-12-22T05:56:07Z
-HEARTBEAT seq=257 mono=689.792 utc=2026-12-22T05:56:09Z
-HEARTBEAT seq=258 mono=691.794 utc=2026-12-22T05:56:11Z
-HEARTBEAT seq=259 mono=693.797 utc=2026-12-22T05:56:13Z
-HEARTBEAT seq=260 mono=695.799 utc=2026-12-22T05:56:15Z
-HEARTBEAT seq=261 mono=697.801 utc=2026-12-22T05:56:17Z
-HEARTBEAT seq=262 mono=699.804 utc=2026-12-22T05:56:19Z
-HEARTBEAT seq=263 mono=701.806 utc=2026-12-22T05:56:21Z
+6 utc=2026-12-22T05:56:21Z
 HEARTBEAT seq=264 mono=703.808 utc=2026-12-22T05:56:23Z
 HEARTBEAT seq=265 mono=705.810 utc=2026-12-22T05:56:25Z
 HEARTBEAT seq=266 mono=707.813 utc=2026-12-22T05:56:27Z
@@ -1801,3 +1689,40 @@ HEARTBEAT seq=576 mono=1329.029 utc=2026-12-22T06:06:49Z
 HEARTBEAT seq=577 mono=1331.031 utc=2026-12-22T06:06:51Z
 HEARTBEAT seq=578 mono=1333.034 utc=2026-12-22T06:06:53Z
 HEARTBEAT seq=579 mono=1335.036 utc=2026-12-22T06:06:55Z
+HEARTBEAT seq=580 mono=1337.038 utc=2026-12-22T06:06:57Z
+HEARTBEAT seq=581 mono=1339.044 utc=2026-12-22T06:06:59Z
+HEARTBEAT seq=582 mono=1341.052 utc=2026-12-22T06:07:01Z
+HEARTBEAT seq=583 mono=1343.054 utc=2026-12-22T06:07:03Z
+HEARTBEAT seq=584 mono=1345.057 utc=2026-12-22T06:07:05Z
+HEARTBEAT seq=585 mono=1347.059 utc=2026-12-22T06:07:07Z
+HEARTBEAT seq=586 mono=1349.062 utc=2026-12-22T06:07:09Z
+HEARTBEAT seq=587 mono=1351.064 utc=2026-12-22T06:07:11Z
+HEARTBEAT seq=588 mono=1353.066 utc=2026-12-22T06:07:13Z
+HEARTBEAT seq=589 mono=1355.069 utc=2026-12-22T06:07:15Z
+HEARTBEAT seq=590 mono=1357.072 utc=2026-12-22T06:07:17Z
+HEARTBEAT seq=591 mono=1359.075 utc=2026-12-22T06:07:19Z
+HEARTBEAT seq=592 mono=1361.080 utc=2026-12-22T06:07:21Z
+HEARTBEAT seq=593 mono=1363.083 utc=2026-12-22T06:07:23Z
+HEARTBEAT seq=594 mono=1365.085 utc=2026-12-22T06:07:25Z
+HEARTBEAT seq=595 mono=1367.089 utc=2026-12-22T06:07:27Z
+HEARTBEAT seq=596 mono=1369.091 utc=2026-12-22T06:07:29Z
+HEARTBEAT seq=597 mono=1371.094 utc=2026-12-22T06:07:31Z
+HEARTBEAT seq=598 mono=1373.100 utc=2026-12-22T06:07:33Z
+HEARTBEAT seq=599 mono=1375.102 utc=2026-12-22T06:07:35Z
+HEARTBEAT seq=600 mono=1377.105 utc=2026-12-22T06:07:37Z
+HEARTBEAT seq=601 mono=1379.107 utc=2026-12-22T06:07:39Z
+HEARTBEAT seq=602 mono=1381.112 utc=2026-12-22T06:07:41Z
+HEARTBEAT seq=603 mono=1383.114 utc=2026-12-22T06:07:43Z
+HEARTBEAT seq=604 mono=1385.117 utc=2026-12-22T06:07:45Z
+HEARTBEAT seq=605 mono=1387.120 utc=2026-12-22T06:07:47Z
+HEARTBEAT seq=606 mono=1389.122 utc=2026-12-22T06:07:49Z
+HEARTBEAT seq=607 mono=1391.124 utc=2026-12-22T06:07:51Z
+HEARTBEAT seq=608 mono=1393.126 utc=2026-12-22T06:07:53Z
+HEARTBEAT seq=609 mono=1395.130 utc=2026-12-22T06:07:55Z
+HEARTBEAT seq=610 mono=1397.132 utc=2026-12-22T06:07:57Z
+HEARTBEAT seq=611 mono=1399.137 utc=2026-12-22T06:07:59Z
+HEARTBEAT seq=612 mono=1401.140 utc=2026-12-22T06:08:01Z
+HEARTBEAT seq=613 mono=1403.143 utc=2026-12-22T06:08:03Z
+HEARTBEAT seq=614 mono=1405.145 utc=2026-12-22T06:08:05Z
+HEARTBEAT seq=615 mono=1407.147 utc=2026-12-22T06:08:07Z
+HEARTBEAT seq=616 mono=1409.149 utc=2026-12-22T06:08:09Z
