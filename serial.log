@@ -1,404 +1,4 @@
-
-[    7.000116][  T246] dlkm_loader_mainline: Loading module /vendor_dlkm/lib/modules/bluetooth.ko with args ''
-[    7.004414][    T1] init: processing action (early-fs) from (/vendor/etc/init/hw/init.virtio.rc:3)
-[    7.026043][    T1] init: Command 'symlink /dev/block/vda1 /dev/block/by-name/EFI' action=early-fs (/vendor/etc/init/hw/init.virtio.rc:4) took 6ms and failed: symlink() failed: File exists
-[    7.037894][    T1] init: Command 'symlink /dev/block/vda3 /dev/block/by-name/misc' action=early-fs (/vendor/etc/init/hw/init.virtio.rc:5) took 1ms and failed: symlink() failed: File exists
-[    7.048569][    T1] init: processing action (ro.build.ab_update=false && early-fs) from (/vendor/etc/init/hw/init.virtio.rc:7)
-[    7.063354][  T246] Bluetooth: Core ver 2.22
-[    7.064996][    T1] init: Command 'symlink /dev/block/vda4 /dev/block/by-name/metadata' action=ro.build.ab_update=false && early-fs (/vendor/etc/init/hw/init.virtio.rc:8) took 1ms and failed: symlink() failed: File exists
-[    7.069693][  T246] NET: Registered PF_BLUETOOTH protocol family
-[    7.080704][    T1] init: Command 'symlink /dev/block/vda5 /dev/block/by-name/cache' action=ro.build.ab_update=false && early-fs (/vendor/etc/init/hw/init.virtio.rc:9) took 1ms and failed: symlink() failed: File exists
-[    7.084207][  T246] Bluetooth: HCI device and connection manager initialized
-[    7.086623][    T1] init: Command 'symlink /dev/block/vda6 /dev/block/by-name/boot' action=ro.build.ab_update=false && early-fs (/vendor/etc/init/hw/init.virtio.rc:10) took 1ms and failed: symlink() failed: File exists
-[    7.095840][  T246] Bluetooth: HCI socket layer initialized
-[    7.102361][    T1] init: Command 'symlink /dev/block/vda7 /dev/block/by-name/recovery' action=ro.build.ab_update=false && early-fs (/vendor/etc/init/hw/init.virtio.rc:11) took 1ms and failed: symlink() failed: File exists
-[    7.112063][  T246] Bluetooth: L2CAP socket layer initialized
-[    7.113942][    T1] init: Command 'symlink /dev/block/vda8 /dev/block/by-name/firmware' action=ro.build.ab_update=false && early-fs (/vendor/etc/init/hw/init.virtio.rc:12) took 1ms and failed: symlink() failed: File exists
-[    7.120103][  T246] Bluetooth: SCO socket layer initialized
-[    7.131851][    T1] init: Command 'symlink /dev/block/vda9 /dev/block/by-name/persist' action=ro.build.ab_update=false && early-fs (/vendor/etc/init/hw/init.virtio.rc:13) took 1ms and failed: symlink() failed: File exists
-[    7.148258][  T246] dlkm_loader_mainline: Loaded kernel module /vendor_dlkm/lib/modules/bluetooth.ko
-[    7.161996][    T1] init: processing action (early-fs) from (/vendor/etc/init/hw/init.virt.rc:5)
-[    7.169415][  T246] dlkm_loader_mainline: Loading module /vendor_dlkm/lib/modules/btintel.ko with args ''
-[    7.192694][    T1] init: processing action (fs) from (/vendor/etc/init/hw/init.virtio.rc:24)
-[    7.211342][  T246] dlkm_loader_mainline: Loaded kernel module /vendor_dlkm/lib/modules/btintel.ko
-[    7.220245][  T246] dlkm_loader_mainline: Loading module /vendor_dlkm/lib/modules/btbcm.ko with args ''
-[    7.232700][    T1] init: [libfs_mgr] __mount(source=/dev/block/by-name/EFI,target=/mnt/vendor/EFI,type=vfat)=0: Success
-[    7.233964][  T246] dlkm_loader_mainline: Loaded kernel module /vendor_dlkm/lib/modules/btbcm.ko
-[    7.246893][    T1] init: [libfs_mgr] Invalid ext4 superblock on '/dev/block/by-name/metadata'
-[    7.247203][  T246] dlkm_loader_mainline: Loading module /vendor_dlkm/lib/modules/btrtl.ko with args ''
-[    7.248094][    T1] init: [libfs_mgr] mount_with_alternatives(): skipping mount due to invalid magic, mountpoint=/metadata blk_dev=/dev/block/vda4 rec[2].fs_type=ext4
-[    7.274578][    T1] init: [libfs_mgr] fs_mgr_mount_all(): /dev/block/vda4 is wiped and /metadata ext4 is formattable. Format it.
-[    7.275392][  T246] dlkm_loader_mainline: Loaded kernel module /vendor_dlkm/lib/modules/btrtl.ko
-[    7.283775][    T1] init: [libfs_mgr] fs_mgr_do_format: Format /dev/block/by-name/metadata as 'ext4'
-[    7.290931][  T246] dlkm_loader_mainline: Loading module /vendor_dlkm/lib/modules/btusb.ko with args ''
-[    7.298733][  T247] hw-ProcessState: HwBinder is not supported on this device but this process is calling setThreadPoolConfiguration
-[    7.311927][  T246] usbcore: registered new interface driver btusb
-[    7.319989][  T246] dlkm_loader_mainline: Loaded kernel module /vendor_dlkm/lib/modules/btusb.ko
-[    7.326717][  T246] dlkm_loader_mainline: Loading module /vendor_dlkm/lib/modules/cfg80211.ko with args ''
-[    7.330824][  T247] libbinder.BackendUnifiedServiceManager: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: vold
-[    7.354170][  T234] servicemanager: getDeviceHalManifest: Reading VINTF information.
-[    7.374831][  T234] servicemanager: Loaded APEX Infos from /bootstrap-apex/apex-info-list.xml
-[    7.397595][  T246] cfg80211: Loading compiled-in X.509 certificates for regulatory database
-[    7.404226][  T246] Loaded X.509 cert 'sforshee: 00b28ddf47aef9cea7'
-[    7.411807][  T246] Loaded X.509 cert 'wens: 61c038651aabdcf94bd0ac7ff06c7248db18c600'
-[    7.421263][   T38] platform regulatory.0: Direct firmware load for regulatory.db failed with error -2
-[    7.424394][  T234] servicemanager: Loaded APEX Infos from /bootstrap-apex/apex-info-list.xml
-[    7.427145][   T38] platform regulatory.0: Falling back to sysfs fallback for: regulatory.db
-[    7.442073][  T246] dlkm_loader_mainline: Loaded kernel module /vendor_dlkm/lib/modules/cfg80211.ko
-[    7.452234][  T234] servicemanager: getDeviceHalManifest: Successfully processed VINTF information
-[    7.454522][  T246] dlkm_loader_mainline: Loading module /vendor_dlkm/lib/modules/virt_wifi.ko with args ''
-[    7.455569][  T255] ueventd: firmware: loading 'regulatory.db' for '/devices/platform/regulatory.0/firmware/regulatory.db'
-[    7.458130][  T255] ueventd: found /vendor/firmware/regulatory.db for /devices/platform/regulatory.0/firmware/regulatory.db
-[    7.460030][  T234] servicemanager: getFrameworkHalManifest: Reading VINTF information.
-[    7.461300][  T255] ueventd: loading /devices/platform/regulatory.0/firmware/regulatory.db took 6ms
-[    7.464402][   T38] platform regulatory.0: Direct firmware load for regulatory.db.p7s failed with error -2
-[    7.464432][   T38] platform regulatory.0: Falling back to sysfs fallback for: regulatory.db.p7s
-[    7.474704][  T256] ueventd: firmware: loading 'regulatory.db.p7s' for '/devices/platform/regulatory.0/firmware/regulatory.db.p7s'
-[    7.484027][    T1] mke2fs: mke2fs 1.47.2 (1-Jan-2025)
-[    7.492675][  T256] ueventd: found /vendor/firmware/regulatory.db.p7s for /devices/platform/regulatory.0/firmware/regulatory.db.p7s
-[    7.498515][  T246] dlkm_loader_mainline: Loaded kernel module /vendor_dlkm/lib/modules/virt_wifi.ko
-[    7.508821][  T234] servicemanager: Loaded APEX Infos from /bootstrap-apex/apex-info-list.xml
-[    7.511588][  T256] ueventd: loading /devices/platform/regulatory.0/firmware/regulatory.db.p7s took 37ms
-[    7.512327][    T1] mke2fs: Discarding device blocks:    0/8192         done                            
-[    7.516905][  T234] servicemanager: getFrameworkHalManifest: Successfully processed VINTF information
-[    7.519627][  T234] servicemanager: Caller(pid=247,uid=0,sid=u:r:vold:s0) Found android.system.vold.IVold/default in framework VINTF manifest.
-[    7.524448][  T246] dlkm_loader_mainline: Loading module /system_dlkm/lib/modules/zsmalloc.ko with args ''
-[    7.527364][    T1] mke2fs: Creating filesystem with 8192 4k blocks and 8192 inodes
-[    7.527394][    T1] mke2fs: 
-[    7.527409][    T1] mke2fs: Allocating group tables: 0/1   done                            
-[    7.527424][    T1] mke2fs: Writing inode tables: 0/1   done                            
-[    7.527439][    T1] mke2fs: Creating journal (1024 blocks): done
-[    7.528680][    T1] mke2fs: Writing superblocks and filesystem accounting information: 0/1   done
-[    7.531196][  T234] servicemanager: Caller(pid=247,uid=0,sid=u:r:vold:s0) Found android.system.vold.IVold/default in framework VINTF manifest.
-[    7.536977][  T246] dlkm_loader_mainline: Loading module /system_dlkm/lib/modules/zram.ko with args ''
-[    7.539499][    T1] mke2fs: 
-[    7.605837][  T245] type=1400 audit(7.560:11): avc:  denied  { write } for  comm="binder:247_2" name="uevent" dev="sysfs" ino=12564 scontext=u:r:vold:s0 tcontext=u:object_r:sysfs_gpu:s0 tclass=file permissive=1
-[    7.607262][  T246] dlkm_loader_mainline: module load count is 8
-[    7.668418][    T1] e2fsdroid: Created filesystem with 11/8192 inodes and 2057/8192 blocks
-[    7.684942][    T1] init: [libfs_mgr] superblock s_max_mnt_count:65535,/dev/block/by-name/metadata
-[    7.704189][    T1] EXT4-fs (vda4): mounted filesystem 91bbd7b3-9c15-4b19-a58b-6a2c0dd95972 r/w with ordered data mode. Quota mode: none.
-[    7.712366][    T1] init: [libfs_mgr] check_fs(): mount(/dev/block/by-name/metadata,/metadata,ext4)=0: Success
-[    7.728358][    T1] EXT4-fs (vda4): unmounting filesystem 91bbd7b3-9c15-4b19-a58b-6a2c0dd95972.
-[    7.744140][    T1] init: [libfs_mgr] umount_retry(): unmount(/metadata) succeeded
-[    7.750066][    T1] init: [libfs_mgr] Running /system/bin/e2fsck on /dev/block/vda4
-[    7.869248][    T1] e2fsck: /dev/block/by-name/metadata: clean, 11/8192 files, 2057/8192 blocks
-[    7.882520][    T1] init: [libfs_mgr] fsck on /metadata took 191ms
-[    7.888503][    T1] init: [libfs_mgr] superblock s_max_mnt_count:65535,/dev/block/by-name/metadata
-[    7.894570][    T1] init: [libfs_mgr] Enabling ext4 verity on /dev/block/by-name/metadata
-[    7.994070][    T1] tune2fs: tune2fs 1.47.2 (1-Jan-2025)
-[    8.013942][    T1] EXT4-fs: Warning: mounting with data=journal disables delayed allocation, dioread_nolock, O_DIRECT and fast_commit support!
-[    8.025501][    T1] EXT4-fs (vda4): mounted filesystem 91bbd7b3-9c15-4b19-a58b-6a2c0dd95972 r/w with journalled data mode. Quota mode: none.
-[    8.031479][    T1] init: [libfs_mgr] __mount(source=/dev/block/by-name/metadata,target=/metadata,type=ext4)=0: Success
-[    8.040983][    T1] init: [libfs_mgr] __mount(source=/dev/block/by-name/persist,target=/mnt/vendor/persist,type=vfat)=0: Success
-[    8.048270][    T1] virtio-fs: tag <share> not found
-[    8.053461][    T1] init: [libfs_mgr] __mount(source=share,target=/mnt/vendor/shared,type=virtiofs)=-1: Invalid argument
-[    8.060025][    T1] init: [libfs_mgr] fsck on /mnt/vendor/shared took 1ms
-[    8.065121][    T1] virtio-fs: tag <share> not found
-[    8.070191][    T1] init: [libfs_mgr] __mount(source=share,target=/mnt/vendor/shared,type=virtiofs)=-1: Invalid argument
-[    8.076244][    T1] 9pnet_virtio: no channels available for device share
-[    8.081604][    T1] init: [libfs_mgr] __mount(source=share(missing),target=/mnt/vendor/shared,type=9p)=-1: No such file or directory
-[    8.087960][  T102] init: Unable to set property 'ro.boottime.init.fsck.shared' from uid:0 gid:0 pid:1: Read-only property was already set
-[    8.094279][    T1] init: [libfs_mgr] fsck on /mnt/vendor/shared took 7ms
-[    8.099654][    T1] 9pnet_virtio: no channels available for device share
-[    8.104776][    T1] init: [libfs_mgr] __mount(source=share(missing),target=/mnt/vendor/shared,type=9p)=-1: No such file or directory
-[    8.110426][    T1] init: [libfs_mgr] Ignoring failure to mount an un-encryptable, interrupted, or wiped partition on share at /mnt/vendor/shared options: : No such file or directory
-[    8.120879][    T1] init: [libfs_mgr] superblock s_max_mnt_count:65535,/dev/block/by-name/cache
-[    8.130792][    T1] EXT4-fs (vda5): mounted filesystem 22b74bf8-ed3e-5458-bc6a-53779012d742 r/w with ordered data mode. Quota mode: none.
-[    8.136652][    T1] init: [libfs_mgr] check_fs(): mount(/dev/block/by-name/cache,/cache,ext4)=0: Success
-[    8.145858][    T1] EXT4-fs (vda5): unmounting filesystem 22b74bf8-ed3e-5458-bc6a-53779012d742.
-[    8.155664][    T1] init: [libfs_mgr] umount_retry(): unmount(/cache) succeeded
-[    8.161187][    T1] init: [libfs_mgr] Running /system/bin/e2fsck on /dev/block/vda5
-[    8.272201][    T1] e2fsck: cache: clean, 11/12800 files, 1833/12800 blocks
-[    8.280477][    T1] init: [libfs_mgr] fsck on /cache took 153ms
-[    8.292662][    T1] EXT4-fs (vda5): mounted filesystem 22b74bf8-ed3e-5458-bc6a-53779012d742 r/w with ordered data mode. Quota mode: none.
-[    8.298307][    T1] init: [libfs_mgr] __mount(source=/dev/block/by-name/cache,target=/cache,type=ext4)=0: Success
-[    8.305034][    T1] init: [libfs_mgr] mount_with_alternatives(): skipping fstab dup mountpoint=/cache rec[27].fs_type=f2fs already mounted as ext4
-[    8.312175][    T1] init: Command 'mount_all --early' action=fs (/vendor/etc/init/hw/init.virtio.rc:30) took 1097ms and succeeded
-[    8.317878][    T1] init: Service 'vendor.dlkm_loader_mainline' (pid 246) exited with status 0 oneshot service took 1.546000 seconds in background
-[    8.323440][    T1] init: Sending SIGKILL to service 'vendor.dlkm_loader_mainline' (pid 246) process group...
-[    8.330496][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_0/pid_246
-[    8.374427][    T1] init: processing action (fs) from (/system/etc/init/logd.rc:29)
-[    8.381359][    T1] init: processing action (fs) from (/system/etc/init/wifi.rc:25)
-[    8.388084][    T1] init: processing action (post-fs) from (/system/etc/init/hw/init.rc:595)
-[    8.394329][    T1] init: starting service 'exec 2 (/system/bin/vdc checkpoint markBootAttempt)'...
-[    8.412372][    T1] init: ... started service 'exec 2 (/system/bin/vdc checkpoint markBootAttempt)' has pid 271
-[    8.418026][    T1] init: SVC_EXEC service 'exec 2 (/system/bin/vdc checkpoint markBootAttempt)' pid 271 (uid 1000 gid 1000+0 context default) started; waiting...
-[    8.540354][    T1] init: Service 'exec 2 (/system/bin/vdc checkpoint markBootAttempt)' (pid 271) exited with status 0 waiting took 0.136000 seconds
-[    8.546040][    T1] init: Sending SIGKILL to service 'exec 2 (/system/bin/vdc checkpoint markBootAttempt)' (pid 271) process group...
-[    8.552840][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_1000/pid_271
-[    8.629102][    T1] init: processing action (post-fs) from (/system/etc/init/aconfigd.rc:33)
-[    8.640198][    T1] init: starting service 'system_aconfigd_platform_init'...
-[    8.661949][    T1] init: ... started service 'system_aconfigd_platform_init' has pid 272
-[    8.668214][    T1] init: SVC_EXEC service 'system_aconfigd_platform_init' pid 272 (uid 1000 gid 1000+0 context default) started; waiting...
-[    8.932336][    T1] init: Service 'system_aconfigd_platform_init' (pid 272) exited with status 0 waiting took 0.281000 seconds
-[    8.938113][    T1] init: Sending SIGKILL to service 'system_aconfigd_platform_init' (pid 272) process group...
-[    8.944902][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_1000/pid_272
-[    8.953257][    T1] init: processing action (post-fs) from (/system/etc/init/gsid.rc:8)
-[    8.964568][    T1] init: processing action (late-fs) from (/system/etc/init/hw/init.rc:675)
-[    8.972383][    T1] init: starting service 'system_suspend'...
-[    8.993311][    T1] init: ... started service 'system_suspend' has pid 273
-[    8.999989][    T1] init: starting service 'keystore2'...
-[    9.029478][    T1] init: ... started service 'keystore2' has pid 274
-[    9.037530][    T1] init: starting service 'vendor.keymint-default'...
-[    9.060553][    T1] init: ... started service 'vendor.keymint-default' has pid 275
-[    9.068078][    T1] init: starting service 'suspend_blocker'...
-[    9.095406][    T1] init: ... started service 'suspend_blocker' has pid 276
-[    9.109896][    T1] init: starting service 'vendor.boot-default'...
-[    9.152441][    T1] init: ... started service 'vendor.boot-default' has pid 277
-[    9.160193][  T234] servicemanager: Caller(pid=273,uid=1000,sid=u:r:system_suspend:s0) Found android.system.suspend.ISystemSuspend/default in framework VINTF manifest.
-[    9.165983][    T1] init: starting service 'vendor.gatekeeper_nonsecure'...
-[    9.205151][    T1] init: ... started service 'vendor.gatekeeper_nonsecure' has pid 280
-[    9.211617][    T1] init: Command 'class_start early_hal' action=late-fs (/system/etc/init/hw/init.rc:682) took 240ms and succeeded
-[    9.217745][    T1] init: processing action (late-fs) from (/system/etc/init/hw/init.rc:693)
-[    9.225305][    T1] init: processing action (late-fs) from (/vendor/etc/init/hw/init.virtio.rc:32)
-[    9.242327][    T1] init: Calling: /system/bin/vdc checkpoint restoreCheckpoint /dev/block/vdb
-[    9.334024][  T234] servicemanager: Caller(pid=277,uid=1000,sid=u:r:hal_bootctl_default:s0) Found android.hardware.boot.IBootControl/default in device VINTF manifest.
-[    9.382557][  T234] servicemanager: Caller(pid=276,uid=0,sid=u:r:suspend_blocker:s0) Found android.system.suspend.ISystemSuspend/default in framework VINTF manifest.
-[    9.440830][  T234] servicemanager: Caller(pid=275,uid=9999,sid=u:r:hal_keymint_default:s0) Found android.hardware.security.keymint.IKeyMintDevice/default in device VINTF manifest.
-[    9.463726][  T234] servicemanager: Caller(pid=275,uid=9999,sid=u:r:hal_keymint_default:s0) Found android.hardware.security.secureclock.ISecureClock/default in device VINTF manifest.
-[    9.484384][  T281] libbinder.BackendUnifiedServiceManager: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: vold
-[    9.488821][  T234] servicemanager: Caller(pid=275,uid=9999,sid=u:r:hal_keymint_default:s0) Found android.hardware.security.sharedsecret.ISharedSecret/default in device VINTF manifest.
-[    9.496341][  T281] vdc: Waited 0ms for vold
-[    9.516234][  T247] Checkpoint: No magic
-[    9.517824][  T234] servicemanager: Caller(pid=275,uid=9999,sid=u:r:hal_keymint_default:s0) Found android.hardware.security.keymint.IRemotelyProvisionedComponent/default in device VINTF manifest.
-[    9.534473][  T281] vdc: Command: checkpoint restoreCheckpoint /dev/block/vdb Failed: Status(-8, EX_SERVICE_SPECIFIC): '22: No magic'
-[    9.547382][    T1] vdc: vdc terminated by exit(25)
-[    9.553320][    T1] vdc: 
-[    9.560045][    T1] init: vdc call failed with error code: 25
-[    9.561219][  T234] servicemanager: Caller(pid=274,uid=1017,sid=u:r:keystore:s0) Found android.system.keystore2.IKeystoreService/default in framework VINTF manifest.
-[    9.567466][    T1] init: Calling: /system/bin/vdc checkpoint needsCheckpoint
-[    9.587962][  T234] servicemanager: Caller(pid=280,uid=1000,sid=u:r:hal_gatekeeper_default:s0) Found android.hardware.security.sharedsecret.ISharedSecret/gatekeeper in device VINTF manifest.
-[    9.603737][  T234] servicemanager: Caller(pid=280,uid=1000,sid=u:r:hal_gatekeeper_default:s0) Found android.hardware.gatekeeper.IGatekeeper/default in device VINTF manifest.
-[    9.699734][  T289] libbinder.BackendUnifiedServiceManager: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: vold
-[    9.711995][  T289] vdc: Waited 0ms for vold
-[    9.720209][  T234] servicemanager: Caller(pid=247,uid=0,sid=u:r:vold:s0) Found android.hardware.boot.IBootControl/default in device VINTF manifest.
-[    9.742128][    T1] vdc: vdc terminated by exit(1)
-[    9.748037][    T1] vdc: 
-[    9.755271][    T1] init: /dev/block/vdb is not dm device: No such file or directory
-[    9.776153][    T1] init: [libfs_mgr] Failed to open '/dev/block/dm-56': No such file or directory
-[    9.782241][    T1] init: Mount point /dev/block/dm-56 @ /data uses metadata encryption, which means we need to unmount it later and call encryptFstab/encrypt_inplace. To avoid file operations before encryption, we will mount it as read-only first
-[    9.794824][    T1] EXT4-fs (dm-56): VFS: Can't find ext4 filesystem
-[    9.801577][    T1] init: [libfs_mgr] __mount(source=/dev/block/dm-56,target=/data,type=ext4)=-1: Invalid argument
-[    9.808067][    T1] init: [libfs_mgr] Running /system/bin/e2fsck on /dev/block/dm-56
-[    9.913279][    T1] e2fsck: e2fsck 1.47.2 (1-Jan-2025)
-[    9.919806][    T1] e2fsck: ext2fs_open2: Bad magic number in super-block
-[    9.926117][    T1] e2fsck: /system/bin/e2fsck: Superblock invalid, trying backup blocks...
-[    9.939452][    T1] e2fsck: /system/bin/e2fsck: Bad magic number in super-block while trying to open /dev/block/dm-56
-[    9.945907][    T1] e2fsck: 
-[    9.951822][    T1] e2fsck: The superblock could not be read or does not describe a valid ext2/ext3/ext4
-[    9.957902][    T1] e2fsck: filesystem.  If the device is valid and it really contains an ext2/ext3/ext4
-[    9.964143][    T1] e2fsck: filesystem (and not swap or ufs or something else), then the superblock
-[    9.970289][    T1] e2fsck: is corrupt, and you might try running e2fsck with an alternate superblock:
-[    9.976219][    T1] e2fsck:     e2fsck -b 8193 <device>
-[    9.982061][    T1] e2fsck:  or
-[    9.987484][    T1] e2fsck:     e2fsck -b 32768 <device>
-[    9.993091][    T1] e2fsck: 
-[    9.999515][    T1] e2fsck: e2fsck terminated by exit(8)
-[    9.999515][    T1] 
-[   10.010430][    T1] init: [libfs_mgr] e2fsck returned status 0x800
-[   10.018818][    T1] init: [libfs_mgr] fsck on /data took 211ms
-[   10.025246][    T1] EXT4-fs (dm-56): VFS: Can't find ext4 filesystem
-[   10.030922][    T1] init: [libfs_mgr] __mount(source=/dev/block/dm-56,target=/data,type=ext4)=-1: Invalid argument
-[   10.037489][    T1] init: [libfs_mgr] Invalid f2fs superblock on '/dev/block/vdb'
-[   10.042898][    T1] init: [libfs_mgr] mount_with_alternatives(): skipping mount due to invalid magic, mountpoint=/data blk_dev=/dev/block/vdb rec[8].fs_type=f2fs
-[   10.053243][    T1] init: [libfs_mgr] fs_mgr_mount_all(): /dev/block/dm-56 is wiped and /data ext4 is formattable. Format it.
-[   10.104947][    T1] device-mapper: table: 253:56: dm_table_destroy: dm_put_device call missing for 254:16
-[   10.133279][    T1] init: Calling: /system/bin/vdc cryptfs encryptFstab /dev/block/vdb /data true ext4 false 0  
-[   10.288642][  T293] libbinder.BackendUnifiedServiceManager: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: vold
-[   10.300271][  T293] vdc: Waited 0ms for vold
-[   10.365462][  T247] vold: keystore2 Keystore generateKey returned service specific error: -67
-[   10.371571][  T247] vold: Failed to generate rollback-resistant key.  This is expected if keystore doesn't support rollback resistance.  Falling back to non-rollback-resistant key.
-[   11.350880][  T247] EXT4-fs (dm-55): Using encoding defined by superblock: utf8-12.1.0 with flags 0x0
-[   11.364037][  T247] EXT4-fs (dm-55): mounted filesystem 86235d31-01a5-4f51-b04c-72b014991ac7 r/w with ordered data mode. Quota mode: journalled.
-[   11.371549][  T247] EXT4-fs (dm-55): unmounting filesystem 86235d31-01a5-4f51-b04c-72b014991ac7.
-[   11.492090][  T247] e2fsck: /dev/block/mapper/userdata: clean, 12/524288 files, 82077/2097152 blocks
-[   11.502693][  T102] init: Unable to set property 'ro.boottime.init.fsck.data' from uid:0 gid:0 pid:247: Read-only property was already set
-[   11.604818][  T247] tune2fs: tune2fs 1.47.2 (1-Jan-2025)
-[   11.625126][  T247] EXT4-fs (dm-55): Using encoding defined by superblock: utf8-12.1.0 with flags 0x0
-[   11.635893][  T247] EXT4-fs (dm-55): mounted filesystem 86235d31-01a5-4f51-b04c-72b014991ac7 r/w with ordered data mode. Quota mode: journalled.
-[   11.646466][  T247] libbinder.Binder: Binder transaction to android.os.IVold code 40 took 1337ms. Data bytes: 144 Reply bytes: 4 Flags: 48
-[   11.665008][  T102] init: Unable to set property 'ro.crypto.type' from uid:0 gid:0 pid:1: Read-only property was already set
-[   11.674021][    T1] init: Keyring created with id 499008315 in process 1
-[   11.681011][    T1] init: Command 'mount_all --late' action=late-fs (/vendor/etc/init/hw/init.virtio.rc:34) took 2448ms and succeeded
-[   11.697285][    T1] init: processing action (post-fs-data) from (/system/etc/init/hw/init.rc:707)
-[   11.703386][    T1] init: starting service 'exec 3 (/system/bin/vdc checkpoint prepareCheckpoint)'...
-[   11.721291][    T1] init: ... started service 'exec 3 (/system/bin/vdc checkpoint prepareCheckpoint)' has pid 307
-[   11.727230][    T1] init: SVC_EXEC service 'exec 3 (/system/bin/vdc checkpoint prepareCheckpoint)' pid 307 (uid 1000 gid 1000+0 context default) started; waiting...
-[   11.874160][  T247] vold: /dev/block/dm-55 is not dm device: No such file or directory
-[   11.882754][  T308] vold: /dev/block/dm-55 is not dm device: No such file or directory
-[   11.886668][    T1] init: Service 'exec 3 (/system/bin/vdc checkpoint prepareCheckpoint)' (pid 307) exited with status 0 waiting took 0.173000 seconds
-[   11.890617][  T234] servicemanager: Caller(pid=247,uid=0,sid=u:r:vold:s0) Found android.hardware.boot.IBootControl/default in device VINTF manifest.
-[   11.894857][    T1] init: Sending SIGKILL to service 'exec 3 (/system/bin/vdc checkpoint prepareCheckpoint)' (pid 307) process group...
-[   11.908839][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_1000/pid_307
-[   11.929553][    T1] init: starting service 'exec 4 (/system/bin/vdc --wait cryptfs enablefilecrypto)'...
-[   11.948195][    T1] init: ... started service 'exec 4 (/system/bin/vdc --wait cryptfs enablefilecrypto)' has pid 310
-[   11.954010][    T1] init: SVC_EXEC service 'exec 4 (/system/bin/vdc --wait cryptfs enablefilecrypto)' pid 310 (uid 0 gid 0+0 context default) started; waiting...
-[   12.063406][  T310] libbinder.BackendUnifiedServiceManager: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: vold
-[   12.075655][  T310] vdc: Waited 0ms for vold
-[   12.105805][  T247] vold: keystore2 Keystore generateKey returned service specific error: -67
-[   12.112044][  T247] vold: Failed to generate rollback-resistant key.  This is expected if keystore doesn't support rollback resistance.  Falling back to non-rollback-resistant key.
-[   12.165726][    T1] init: Service 'exec 4 (/system/bin/vdc --wait cryptfs enablefilecrypto)' (pid 310) exited with status 0 waiting took 0.225000 seconds
-[   12.171980][    T1] init: Sending SIGKILL to service 'exec 4 (/system/bin/vdc --wait cryptfs enablefilecrypto)' (pid 310) process group...
-[   12.179884][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_0/pid_310
-[   12.192226][    T1] init: Encryption policy of /data/bootchart set to c30da90eca4da1f9bee352eb917f3617 v2 modes 1/4 flags 0x2
-[   12.200434][    T1] fscrypt: AES-256-CBC-CTS using implementation "cts-cbc-aes-ce"
-[   12.208131][    T1] init: Command 'copy /data/system/entropy.dat /dev/urandom' action=post-fs-data (/system/etc/init/hw/init.rc:727) took 0ms and failed: Could not read input file '/data/system/entropy.dat': open() failed: No such file or directory
-[   12.221782][    T1] init: Encryption policy of /data/vendor set to c30da90eca4da1f9bee352eb917f3617 v2 modes 1/4 flags 0x2
-[   12.232050][    T1] init: Encryption policy of /data/anr set to c30da90eca4da1f9bee352eb917f3617 v2 modes 1/4 flags 0x2
-[   12.240301][    T1] init: Encryption policy of /data/tombstones set to c30da90eca4da1f9bee352eb917f3617 v2 modes 1/4 flags 0x2
-[   12.250672][    T1] init: starting service 'tombstoned'...
-[   12.258457][    T1] init: Created socket '/dev/socket/tombstoned_crash', mode 666, user 1000, group 1000
-[   12.265539][    T1] init: Created socket '/dev/socket/tombstoned_intercept', mode 666, user 1000, group 1000
-[   12.273011][    T1] init: Created socket '/dev/socket/tombstoned_java_trace', mode 666, user 1000, group 1000
-[   12.302226][    T1] init: ... started service 'tombstoned' has pid 312
-[   12.309246][    T1] init: Command 'start tombstoned' action=post-fs-data (/system/etc/init/hw/init.rc:737) took 59ms and succeeded
-[   12.317309][    T1] init: Switched to default mount namespace
-[   12.329238][    T1] init: Encryption policy of /data/misc set to c30da90eca4da1f9bee352eb917f3617 v2 modes 1/4 flags 0x2
-[   12.342885][    T1] init: starting service 'exec 5 (/system/bin/vdc keymaster earlyBootEnded)'...
-[   12.361443][    T1] init: ... started service 'exec 5 (/system/bin/vdc keymaster earlyBootEnded)' has pid 313
-[   12.368717][    T1] init: SVC_EXEC service 'exec 5 (/system/bin/vdc keymaster earlyBootEnded)' pid 313 (uid 1000 gid 1000+0 context default) started; waiting...
-[   12.524217][  T314] fscrypt: AES-256-XTS using implementation "xts-aes-ce"
-[   12.651833][    T1] init: Service 'exec 5 (/system/bin/vdc keymaster earlyBootEnded)' (pid 313) exited with status 0 waiting took 0.298000 seconds
-[   12.658100][    T1] init: Sending SIGKILL to service 'exec 5 (/system/bin/vdc keymaster earlyBootEnded)' (pid 313) process group...
-[   12.665395][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_1000/pid_313
-[   12.674332][    T1] init: Encryption policy of /data/property set to c30da90eca4da1f9bee352eb917f3617 v2 modes 1/4 flags 0x2
-[   12.682365][  T101] init: Could not load single persistent property file, trying legacy directory: Unable to read persistent property file: open() failed: No such file or directory
-[   12.701479][  T101] init: Wait for property 'ro.persistent_properties.ready=true' took 20ms
-[   12.709001][    T1] init: starting service 'logd-reinit'...
-[   12.732774][    T1] init: ... started service 'logd-reinit' has pid 316
-[   12.739894][    T1] init: Not setting encryption policy on: /data/apex
-[   12.753854][    T1] init: Encryption policy of /data/apex/decompressed set to c30da90eca4da1f9bee352eb917f3617 v2 modes 1/4 flags 0x2
-[   12.764403][    T1] init: Encryption policy of /data/app-staging set to c30da90eca4da1f9bee352eb917f3617 v2 modes 1/4 flags 0x2
-[   12.773068][    T1] init: Encryption policy of /data/apex/ota_reserved set to c30da90eca4da1f9bee352eb917f3617 v2 modes 1/4 flags 0x2
-[   12.782009][    T1] init: starting service 'apexd'...
-[   12.805244][    T1] init: ... started service 'apexd' has pid 317
-[   12.817402][    T1] init: Command 'copy /data/misc/recovery/ro.build.fingerprint /data/misc/recovery/ro.build.fingerprint.1' action=post-fs-data (/system/etc/init/hw/init.rc:799) took 0ms and failed: Could not read input file '/data/misc/recovery/ro.build.fingerprint': open() failed: No such file or directory
-[   12.834071][    T1] init: Command 'copy /data/misc/recovery/proc/version /data/misc/recovery/proc/version.1' action=post-fs-data (/system/etc/init/hw/init.rc:806) took 0ms and failed: Could not read input file '/data/misc/recovery/proc/version': open() failed: No such file or directory
-[   12.841489][  T242] logd: logd reinit
-[   12.853094][  T242] logd: Cannot read /data/misc/logd/event-log-tags
-[   12.863653][  T242] logd: FrameworkListener: read() failed (Connection reset by peer)
-[   12.864612][    T1] init: Service 'logd-reinit' (pid 316) exited with status 0 oneshot service took 0.144000 seconds in background
-[   12.878134][    T1] init: Sending SIGKILL to service 'logd-reinit' (pid 316) process group...
-[   12.886904][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_1036/pid_316
-[   12.933658][    T1] init: Encryption policy of /data/local set to c30da90eca4da1f9bee352eb917f3617 v2 modes 1/4 flags 0x2
-[   12.963821][  T317] apexd: Started. subcommand = (null)
-[   12.982760][  T317] libbinder.BackendUnifiedServiceManager: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: vold
-[   12.984611][    T1] init: starting service 'exec 6 (/bin/rm -rf /data/misc/virtualizationservice)'...
-[   12.997070][  T317] apexd: Scanning /system/apex for pre-installed ApexFiles
-[   13.008544][  T317] apexd: Found pre-installed APEX /system/apex/com.android.scheduling.capex
-[   13.014315][  T317] apexd: Found pre-installed APEX /system/apex/com.android.devicelock.apex
-[   13.020223][  T317] apexd: Found pre-installed APEX /system/apex/com.android.mediaprovider.capex
-[   13.021105][    T1] init: ... started service 'exec 6 (/bin/rm -rf /data/misc/virtualizationservice)' has pid 318
-[   13.026369][  T317] apexd: Found pre-installed APEX /system/apex/com.android.uprobestats.capex
-[   13.032610][    T1] init: SVC_EXEC service 'exec 6 (/bin/rm -rf /data/misc/virtualizationservice)' pid 318 (uid 1081 gid 1000+0 context default) started; waiting...
-[   13.037957][  T317] apexd: Found pre-installed APEX /system/apex/com.android.media.capex
-[   13.038624][    T1] init: Command 'exec - virtualizationservice system -- /bin/rm -rf /data/misc/virtualizationservice' action=post-fs-data (/system/etc/init/hw/init.rc:888) took 55ms and succeeded
-[   13.050147][  T317] apexd: Found pre-installed APEX /system/apex/com.android.telephonycore.capex
-[   13.070832][  T317] apexd: Found pre-installed APEX /system/apex/com.android.tzdata.apex
-[   13.076980][  T317] apexd: Found pre-installed APEX /system/apex/com.android.runtime.apex
-[   13.083188][  T317] apexd: Found pre-installed APEX /system/apex/com.android.i18n.apex
-[   13.091644][  T317] apexd: Found pre-installed APEX /system/apex/com.android.crashrecovery.capex
-[   13.098135][  T317] apexd: Found pre-installed APEX /system/apex/com.android.adbd.capex
-[   13.104080][  T317] apexd: Found pre-installed APEX /system/apex/com.android.ipsec.capex
-[   13.109836][  T317] apexd: Found pre-installed APEX /system/apex/com.android.nfcservices.capex
-[   13.115512][  T317] apexd: Found pre-installed APEX /system/apex/com.android.apex.cts.shim.apex
-[   13.121475][  T317] apexd: Found pre-installed APEX /system/apex/com.android.healthfitness.apex
-[   13.126781][  T317] apexd: Found pre-installed APEX /system/apex/com.android.ondevicepersonalization.capex
-[   13.131999][  T317] apexd: Found pre-installed APEX /system/apex/com.android.resolv.capex
-[   13.136950][  T317] apexd: Found pre-installed APEX /system/apex/com.android.os.statsd.apex
-[   13.141936][  T317] apexd: Found pre-installed APEX /system/apex/com.android.neuralnetworks.capex
-[   13.146164][    T1] init: Service 'exec 6 (/bin/rm -rf /data/misc/virtualizationservice)' (pid 318) exited with status 0 waiting took 0.141000 seconds
-[   13.146892][  T317] apexd: Found pre-installed APEX /system/apex/com.android.wifi.capex
-[   13.147091][  T317] apexd: Found pre-installed APEX /system/apex/com.android.virt.apex
-[   13.151501][    T1] init: Sending SIGKILL to service 'exec 6 (/bin/rm -rf /data/misc/virtualizationservice)' (pid 318) process group...
-[   13.157421][  T317] apexd: Found pre-installed APEX /system/apex/com.android.adservices.capex
-[   13.159705][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_1081/pid_318
-[   13.163742][  T317] apexd: Found pre-installed APEX /system/apex/com.android.uwb.capex
-[   13.170888][    T1] init: Not setting encryption policy on: /data/preloads
-[   13.172352][  T317] apexd: Found pre-installed APEX /system/apex/com.android.permission.capex
-[   13.185043][    T1] init: Encryption policy of /data/app-private set to c30da90eca4da1f9bee352eb917f3617 v2 modes 1/4 flags 0x2
-[   13.185736][  T317] apexd: Found pre-installed APEX /system/apex/com.android.media.swcodec.capex
-[   13.192835][    T1] init: Encryption policy of /data/app-ephemeral set to c30da90eca4da1f9bee352eb917f3617 v2 modes 1/4 flags 0x2
-[   13.195081][  T317] apexd: Found pre-installed APEX /system/apex/com.android.configinfrastructure.capex
-[   13.201602][    T1] init: Encryption policy of /data/app-asec set to c30da90eca4da1f9bee352eb917f3617 v2 modes 1/4 flags 0x2
-[   13.204130][  T317] apexd: Found pre-installed APEX /system/apex/com.android.extservices.capex
-[   13.210761][    T1] init: Encryption policy of /data/app-lib set to c30da90eca4da1f9bee352eb917f3617 v2 modes 1/4 flags 0x2
-[   13.213058][  T317] apexd: Found pre-installed APEX /system/apex/com.android.rkpd.apex
-[   13.215701][    T1] init: Encryption policy of /data/app set to c30da90eca4da1f9bee352eb917f3617 v2 modes 1/4 flags 0x2
-[   13.217973][  T317] apexd: Found pre-installed APEX /system/apex/com.android.art.capex
-[   13.224812][    T1] init: Encryption policy of /data/app-metadata set to c30da90eca4da1f9bee352eb917f3617 v2 modes 1/4 flags 0x2
-[   13.227203][  T317] apexd: Found pre-installed APEX /system/apex/com.android.tethering.capex
-[   13.233348][    T1] init: Encryption policy of /data/fonts set to c30da90eca4da1f9bee352eb917f3617 v2 modes 1/4 flags 0x2
-[   13.236272][  T317] apexd: Found pre-installed APEX /system/apex/com.android.sdkext.apex
-[   13.253034][  T317] apexd: Found pre-installed APEX /system/apex/com.android.appsearch.capex
-[   13.253409][    T1] init: Encryption policy of /data/dalvik-cache set to c30da90eca4da1f9bee352eb917f3617 v2 modes 1/4 flags 0x2
-[   13.258034][  T317] apexd: Found pre-installed APEX /system/apex/com.android.bt.capex
-[   13.264401][    T1] init: Encryption policy of /data/ota set to c30da90eca4da1f9bee352eb917f3617 v2 modes 1/4 flags 0x2
-[   13.267640][  T317] apexd: Found pre-installed APEX /system/apex/com.android.conscrypt.capex
-[   13.274025][    T1] init: Encryption policy of /data/ota_package set to c30da90eca4da1f9bee352eb917f3617 v2 modes 1/4 flags 0x2
-[   13.276138][  T317] apexd: Found pre-installed APEX /system/apex/com.android.profiling.capex
-[   13.278432][    T1] init: Encryption policy of /data/resource-cache set to c30da90eca4da1f9bee352eb917f3617 v2 modes 1/4 flags 0x2
-[   13.281815][  T317] apexd: Scanning /system_ext/apex for pre-installed ApexFiles
-[   13.287234][    T1] init: Not setting encryption policy on: /data/lost+found
-[   13.293142][  T317] apexd: Found pre-installed APEX /system_ext/apex/com.android.compos.apex
-[   13.306874][    T1] init: Encryption policy of /data/drm set to c30da90eca4da1f9bee352eb917f3617 v2 modes 1/4 flags 0x2
-[   13.309086][  T317] apexd: Scanning /product/apex for pre-installed ApexFiles
-[   13.316114][    T1] init: Encryption policy of /data/mediadrm set to c30da90eca4da1f9bee352eb917f3617 v2 modes 1/4 flags 0x2
-[   13.317869][  T317] apexd: /product/apex does not exist. Skipping
-[   13.326365][    T1] init: Encryption policy of /data/nfc set to c30da90eca4da1f9bee352eb917f3617 v2 modes 1/4 flags 0x2
-[   13.327690][  T317] apexd: Scanning /vendor/apex for pre-installed ApexFiles
-[   13.331905][    T1] init: Encryption policy of /data/backup set to c30da90eca4da1f9bee352eb917f3617 v2 modes 1/4 flags 0x2
-[   13.333131][  T317] apexd: Found pre-installed APEX /vendor/apex/com.android.hardware.gatekeeper.nonsecure.apex
-[   13.340350][    T1] init: Encryption policy of /data/ss set to c30da90eca4da1f9bee352eb917f3617 v2 modes 1/4 flags 0x2
-[   13.342157][  T317] apexd: Found pre-installed APEX /vendor/apex/com.android.hardware.power.apex
-[   13.349691][    T1] init: Encryption policy of /data/system set to c30da90eca4da1f9bee352eb917f3617 v2 modes 1/4 flags 0x2
-[   13.352559][  T317] apexd: Found pre-installed APEX /vendor/apex/com.android.hardware.graphics.composer.drm_hwcomposer_upstream.apex
-[   13.364568][    T1] init: Not setting encryption policy on: /data/media
-[   13.366976][  T317] apexd: Found pre-installed APEX /vendor/apex/com.android.hardware.boot.grub.apex
-[   13.374376][    T1] init: Not setting encryption policy on: /data/misc_ce
-[   13.377684][  T317] apexd: Found pre-installed APEX /vendor/apex/com.google.cf.health.apex
-[   13.384859][    T1] init: Not setting encryption policy on: /data/misc_de
-[   13.388429][  T317] apexd: Found pre-installed APEX /vendor/apex/com.android.hardware.drm.clearkey.apex
-[   13.395676][    T1] init: Not setting encryption policy on: /data/system_ce
-[   13.398955][  T317] apexd: Found pre-installed APEX /vendor/apex/com.android.hardware.sensors.apex
-[   13.405891][    T1] init: Not setting encryption policy on: /data/system_de
-[   13.409532][  T317] apexd: Found pre-installed APEX /vendor/apex/org.lineageos.device.gralloc.minigbm_upstream.apex
-[   13.416701][    T1] init: Not setting encryption policy on: /data/user
-[   13.420330][  T317] apexd: Found pre-installed APEX /vendor/apex/com.android.hardware.wpa_supplicant.mainline_common.apex
-[   13.429522][    T1] init: Not setting encryption policy on: /data/user_de
-[   13.433718][  T317] apexd: Found pre-installed APEX /vendor/apex/com.android.hardware.memtrack.apex
-[   13.445226][    T1] init: Not setting encryption policy on: /data/vendor_ce
-[   13.451992][  T317] apexd: Found pre-installed APEX /vendor/apex/com.android.hardware.audio.apex
-[   13.456918][    T1] init: Not setting encryption policy on: /data/vendor_de
-[   13.460915][  T317] apexd: Found pre-installed APEX /vendor/apex/com.android.hardware.cas.apex
-[   13.467309][    T1] init: Not setting encryption policy on: /data/storage_area
-[   13.471487][  T317] apexd: Scanning /odm/apex for pre-installed ApexFiles
-[   13.479326][    T1] init: starting service 'exec 7 (/system/bin/chattr +F /data/media)'...
-[   13.481481][  T317] apexd: /odm/apex does not exist. Skipping
-[   13.512836][    T1] init: ... started service 'exec 7 (/system/bin/chattr +F /data/media)' has pid 319
-[   13.523316][    T1] init: SVC_EXEC service 'exec 7 (/system/bin/chattr +F /data/media)' pid 319 (uid 1023 gid 1023+0 context default) started; waiting...
-[   13.530329][    T1] init: Command 'exec - media_rw media_rw -- /system/bin/chattr +F /data/media' action=post-fs-data (/system/etc/init/hw/init.rc:1003) took 51ms and succeeded
-[   13.589472][  T317] apexd: Populating APEX database from mounts...
-[   13.601199][  T317] apexd: 0 packages restored.
-[   13.607660][  T317] apexd: Marking APEXd as starting
-[   13.619437][  T317] apexd: No sessions to revert/activate.
-[   13.624999][  T317] apexd: Scanning /data/apex/active for data ApexFiles
-[   13.631452][  T317] apexd: Processing compressed APEX /system/apex/com.android.conscrypt.capex
-[   13.638388][  T317] apexd: Decompressing/system/apex/com.android.conscrypt.capex to /data/apex/decompressed/com.android.conscrypt@361099999.decompressed.apex
-[   13.645684][    T1] init: Service 'exec 7 (/system/bin/chattr +F /data/media)' (pid 319) exited with status 0 waiting took 0.153000 seconds
-[   13.651317][    T1] init: Sending SIGKILL to service 'exec 7 (/system/bin/chattr +F /data/media)' (pid 319) process group...
-[   13.658011][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_1023/pid_319
-[   13.747500][    T1] init: Encryption policy of /data/cache set to c30da90eca4da1f9bee352eb917f3617 v2 modes 1/4 flags 0x2
-[   13.762385][    T1] init: Encryption policy of /data/rollback set to c30da90eca4da1f9bee352eb917f3617 v2 modes 1/4 flags 0x2
-[   13.770957][    T1] init: Encryption policy of /data/rollback-observer set to c30da90eca4da1f9bee352eb917f3617 v2 modes 1/4 flags 0x2
-[   13.779970][    T1] init: Encryption policy of /data/rollback-history set to c30da90eca4da1f9bee352eb917f3617 v2 modes 1/4 flags 0x2
-[   13.787975][    T1] init: Encryption policy of /data/incremental set to c30da90eca4da1f9bee352eb917f3617 v2 modes 1/4 flags 0x2
-[   14.225843][  T317] SELinux: SELinux: Loaded file context from:
-[   14.232228][  T317] SELinux: 		/system/etc/selinux/plat_file_contexts
-[   14.237365][  T317] SELinux: 		/system_ext/etc/selinux/system_ext_file_contexts
-[   14.242531][  T317] SELinux: 		/product/etc/selinux/product_file_contexts
-[   14.247770][  T317] SELinux: 		/vendor/etc/selinux/vendor_file_contexts
-[   14.252567][  T317] SELinux: 		/odm/etc/selinux/odm_file_contexts
+	/odm/etc/selinux/odm_file_contexts
 [   14.285987][  T317] apexd: Processing compressed APEX /system/apex/com.android.ipsec.capex
 [   14.291573][  T317] apexd: Decompressing/system/apex/com.android.ipsec.capex to /data/apex/decompressed/com.android.ipsec@361099999.decompressed.apex
 [   14.393587][  T317] apexd: Processing compressed APEX /system/apex/com.android.bt.capex
@@ -1529,6 +1129,280 @@
 [  135.306429][  T234] servicemanager: Caller(pid=1289,uid=1068,sid=u:r:secure_element:s0:c44,c260,c512,c768) Could not find android.hardware.secure_element.ISecureElement/eSE1 in the VINTF manifest. No alternative instances declared in VINTF.
 [  135.417462][  T234] servicemanager: Caller(pid=1289,uid=1068,sid=u:r:secure_element:s0:c44,c260,c512,c768) Could not find android.hardware.secure_element.ISecureElement/SIM1 in the VINTF manifest. No alternative instances declared in VINTF.
 [  135.853974][  T234] servicemanager: Caller(pid=1301,uid=1000,sid=u:r:system_app:s0) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+[  135.992124][  T234] servicemanager: Caller(pid=1301,uid=1000,sid=u:r:system_app:s0) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+[  136.017354][  T234] servicemanager: Caller(pid=1301,uid=1000,sid=u:r:system_app:s0) Found mapper/minigbm_upstream in device VINTF manifest.
+[  138.192865][    T1] init: starting service 'idmap2d'...
+[  138.245149][    T1] init: ... started service 'idmap2d' has pid 1372
+[  138.253158][    T1] init: Control message: Processed ctl.start for 'idmap2d' from pid: 738 (system_server)
+[  138.678555][  T234] servicemanager: Caller(pid=1139,uid=10102,sid=u:r:platform_app:s0:c512,c768) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+[  138.699685][  T234] servicemanager: Caller(pid=1139,uid=10102,sid=u:r:platform_app:s0:c512,c768) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+[  138.724361][  T234] servicemanager: Caller(pid=1139,uid=10102,sid=u:r:platform_app:s0:c512,c768) Found mapper/minigbm_upstream in device VINTF manifest.
+[  139.840910][  T245] type=1400 audit(1789626401.348:78): avc:  denied  { read } for  comm="watchdog" name="transactions" dev="binder" ino=1048589 scontext=u:r:system_server:s0 tcontext=u:object_r:binderfs_logs_transactions:s0 tclass=file permissive=1
+[  139.861614][  T245] type=1400 audit(1789626401.348:79): avc:  denied  { open } for  comm="watchdog" path="/dev/binderfs/binder_logs/transactions" dev="binder" ino=1048589 scontext=u:r:system_server:s0 tcontext=u:object_r:binderfs_logs_transactions:s0 tclass=file permissive=1
+[  139.892107][  T245] logd: HexToBytes: Invalid characters: ", /
+[  139.907691][  T245] type=1400 audit(1789626401.348:80): avc:  denied  { getattr } for  comm="watchdog" path="/dev/binderfs/binder_logs/transactions" dev="binder" ino=1048589 scontext=u:r:system_server:s0 tcontext=u:object_r:binderfs_logs_transactions:s0 tclass=file permissive=1
+[  139.940486][  T245] logd: HexToBytes: Invalid characters: ", /
+[  140.371405][  T234] servicemanager: Caller(pid=738,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.input.processor.IInputProcessor/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  140.623570][    T1] init: Untracked process (pid: 1385 name: (crash_dump64) ppid: 1 pgrp: 1383 state: Z) exited with status 0
+[  140.631463][    T1] init: Untracked process (pid: 1385 name: (crash_dump64) ppid: 1 pgrp: 1383 state: Z) did not have an associated service entry and will not be reaped
+[  140.665758][    T1] init: Untracked process (pid: 1389 name: (binder:515_4) ppid: 1 pgrp: 1389 state: Z) exited with status 0
+[  140.684155][    T1] init: Untracked process (pid: 1389 name: (binder:515_4) ppid: 1 pgrp: 1389 state: Z) did not have an associated service entry and will not be reaped
+[  141.156331][    T1] init: Untracked process (pid: 1397 name: (crash_dump64) ppid: 1 pgrp: 1394 state: Z) exited with status 0
+[  141.164047][    T1] init: Untracked process (pid: 1397 name: (crash_dump64) ppid: 1 pgrp: 1394 state: Z) did not have an associated service entry and will not be reaped
+[  141.181364][    T1] init: Untracked process (pid: 1400 name: (binder:516_2) ppid: 1 pgrp: 1400 state: Z) exited with status 0
+[  141.191272][    T1] init: Untracked process (pid: 1400 name: (binder:516_2) ppid: 1 pgrp: 1400 state: Z) did not have an associated service entry and will not be reaped
+[  141.670752][  T234] servicemanager: Notifying artd they don't (previously: do) have clients when we now have no record of a client
+[  141.709903][  T234] servicemanager: Caller(pid=890,uid=1082,sid=u:r:artd:s0) Unregistering artd
+[  141.722338][  T234] libbinder.BpBinder: onLastStrongRef automatically unlinking death recipients for descriptor: '(not cached)'
+[  141.773367][    T1] init: Untracked process (pid: 1414 name: (crash_dump64) ppid: 1 pgrp: 1410 state: Z) exited with status 0
+[  141.790268][    T1] init: Untracked process (pid: 1414 name: (crash_dump64) ppid: 1 pgrp: 1410 state: Z) did not have an associated service entry and will not be reaped
+[  141.806270][    T1] init: Service 'artd' (pid 890) exited with status 0 oneshot service took 51.205002 seconds in background
+[  141.815460][    T1] init: Sending SIGKILL to service 'artd' (pid 890) process group...
+[  141.825792][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_1082/pid_890
+[  141.840645][    T1] init: Untracked process (pid: 1417 name: (binder:650_2) ppid: 1 pgrp: 1417 state: Z) exited with status 0
+[  141.850353][    T1] init: Untracked process (pid: 1417 name: (binder:650_2) ppid: 1 pgrp: 1417 state: Z) did not have an associated service entry and will not be reaped
+[  142.498810][    T1] init: Untracked process (pid: 1423 name: (crash_dump64) ppid: 1 pgrp: 1422 state: Z) exited with status 0
+[  142.515405][    T1] init: Untracked process (pid: 1423 name: (crash_dump64) ppid: 1 pgrp: 1422 state: Z) did not have an associated service entry and will not be reaped
+[  142.536417][    T1] init: Untracked process (pid: 1425 name: (android.system.) ppid: 1 pgrp: 1425 state: Z) exited with status 0
+[  142.547467][    T1] init: Untracked process (pid: 1425 name: (android.system.) ppid: 1 pgrp: 1425 state: Z) did not have an associated service entry and will not be reaped
+[  142.748109][  T245] type=1400 audit(1789626404.252:81): avc:  denied  { ptrace } for  comm="crash_dump64" scontext=u:r:crash_dump:s0 tcontext=u:r:keystore:s0 tclass=process permissive=1 bug=b/376065666
+[  143.009569][    T1] init: Untracked process (pid: 1430 name: (crash_dump64) ppid: 1 pgrp: 1429 state: Z) exited with status 0
+[  143.022642][    T1] init: Untracked process (pid: 1430 name: (crash_dump64) ppid: 1 pgrp: 1429 state: Z) did not have an associated service entry and will not be reaped
+[  143.040366][    T1] init: Untracked process (pid: 1432 name: (binder:274_2) ppid: 1 pgrp: 1432 state: Z) exited with status 0
+[  143.048212][    T1] init: Untracked process (pid: 1432 name: (binder:274_2) ppid: 1 pgrp: 1432 state: Z) did not have an associated service entry and will not be reaped
+[  143.130059][  T245] type=1400 audit(1789626404.636:82): avc:  denied  { read } for  comm="watchdog" name="transactions" dev="binder" ino=1048589 scontext=u:r:system_server:s0 tcontext=u:object_r:binderfs_logs_transactions:s0 tclass=file permissive=1
+[  143.152824][  T245] type=1400 audit(1789626404.648:83): avc:  denied  { open } for  comm="watchdog" path="/dev/binderfs/binder_logs/transactions" dev="binder" ino=1048589 scontext=u:r:system_server:s0 tcontext=u:object_r:binderfs_logs_transactions:s0 tclass=file permissive=1
+[  143.167525][  T245] logd: HexToBytes: Invalid characters: ", /
+[  143.174906][  T245] type=1400 audit(1789626404.648:84): avc:  denied  { getattr } for  comm="watchdog" path="/dev/binderfs/binder_logs/transactions" dev="binder" ino=1048589 scontext=u:r:system_server:s0 tcontext=u:object_r:binderfs_logs_transactions:s0 tclass=file permissive=1
+[  143.191868][  T245] logd: HexToBytes: Invalid characters: ", /
+[  143.985174][    T1] init: Untracked process (pid: 1448 name: (crash_dump64) ppid: 1 pgrp: 1444 state: Z) exited with status 0
+[  143.999719][    T1] init: Untracked process (pid: 1448 name: (crash_dump64) ppid: 1 pgrp: 1444 state: Z) did not have an associated service entry and will not be reaped
+[  144.108753][    T1] init: Untracked process (pid: 1450 name: (android.hardwar) ppid: 1 pgrp: 1450 state: Z) exited with status 0
+[  144.119343][    T1] init: Untracked process (pid: 1450 name: (android.hardwar) ppid: 1 pgrp: 1450 state: Z) did not have an associated service entry and will not be reaped
+[  144.586168][    T1] init: Untracked process (pid: 1457 name: (crash_dump64) ppid: 1 pgrp: 1454 state: Z) exited with status 0
+[  144.597775][    T1] init: Untracked process (pid: 1457 name: (crash_dump64) ppid: 1 pgrp: 1454 state: Z) did not have an associated service entry and will not be reaped
+[  144.617107][    T1] init: Untracked process (pid: 1468 name: (android.hardwar) ppid: 1 pgrp: 1468 state: Z) exited with status 0
+[  144.624686][    T1] init: Untracked process (pid: 1468 name: (android.hardwar) ppid: 1 pgrp: 1468 state: Z) did not have an associated service entry and will not be reaped
+[  145.082105][  T245] type=1400 audit(1789626406.584:85): avc:  denied  { getopt } for  comm="server_socket" laddr=::ffff:10.0.2.15 lport=5555 faddr=::ffff:10.0.2.2 fport=54312 scontext=u:r:su:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
+[  145.101760][  T245] type=1400 audit(1789626406.608:86): avc:  denied  { write } for  comm="server_socket" name="fwmarkd" dev="tmpfs" ino=944 scontext=u:r:su:s0 tcontext=u:object_r:fwmarkd_socket:s0 tclass=sock_file permissive=1
+[  145.117271][  T245] type=1400 audit(1789626406.608:87): avc:  denied  { connectto } for  comm="server_socket" path="/dev/socket/fwmarkd" scontext=u:r:su:s0 tcontext=u:r:netd:s0 tclass=unix_stream_socket permissive=1
+[  145.134494][  T245] logd: HexToBytes: Invalid size: 21
+[  145.141723][  T245] type=1400 audit(1789626406.616:88): avc:  denied  { use } for  comm="binder:515_2" path="socket:[8468]" dev="sockfs" ino=8468 scontext=u:r:netd:s0 tcontext=u:r:su:s0 tclass=fd permissive=1
+[  145.156362][  T245] logd: HexToBytes: Invalid size: 15
+[  145.163166][  T245] type=1400 audit(1789626406.616:89): avc:  denied  { read write } for  comm="binder:515_2" path="socket:[8468]" dev="sockfs" ino=8468 scontext=u:r:netd:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
+[  145.175946][  T245] logd: HexToBytes: Invalid size: 15
+[  145.182479][  T245] type=1400 audit(1789626406.616:90): avc:  denied  { getopt } for  comm="binder:515_2" laddr=::ffff:10.0.2.15 lport=5555 faddr=::ffff:10.0.2.2 fport=54312 scontext=u:r:netd:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
+[  145.195661][  T245] type=1400 audit(1789626406.616:91): avc:  denied  { setopt } for  comm="binder:515_2" laddr=::ffff:10.0.2.15 lport=5555 faddr=::ffff:10.0.2.2 fport=54312 scontext=u:r:netd:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
+[  145.209083][  T245] type=1400 audit(1789626406.616:92): avc:  denied  { setopt } for  comm="server_socket" laddr=::ffff:10.0.2.15 lport=5555 faddr=::ffff:10.0.2.2 fport=54312 scontext=u:r:su:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
+[  145.223275][  T245] type=1400 audit(1789626406.616:93): avc:  denied  { accept } for  comm="server_socket" lport=5555 scontext=u:r:su:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
+[  145.233386][    T1] init: Untracked process (pid: 1480 name: (crash_dump64) ppid: 1 pgrp: 1476 state: Z) exited with status 0
+[  145.238903][  T245] type=1400 audit(1789626406.640:94): avc:  denied  { read } for  comm="adbd" path="socket:[8468]" dev="sockfs" ino=8468 scontext=u:r:su:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
+[  145.244267][    T1] init: Untracked process (pid: 1480 name: (crash_dump64) ppid: 1 pgrp: 1476 state: Z) did not have an associated service entry and will not be reaped
+[  145.259815][  T245] logd: HexToBytes: Invalid size: 15
+[  145.273200][    T1] init: Untracked process (pid: 1483 name: (drmserver) ppid: 1 pgrp: 1483 state: Z) exited with status 0
+[  145.277935][  T245] type=1400 audit(1789626406.648:95): avc:  denied  { read } for  comm="adbd" name="u:object_r:persist_debug_prop:s0" dev="tmpfs" ino=291 scontext=u:r:su:s0 tcontext=u:object_r:persist_debug_prop:s0 tclass=file permissive=1
+[  145.285112][    T1] init: Untracked process (pid: 1483 name: (drmserver) ppid: 1 pgrp: 1483 state: Z) did not have an associated service entry and will not be reaped
+[  145.300174][  T245] type=1400 audit(1789626406.648:96): avc:  denied  { open } for  comm="adbd" path="/dev/__properties__/u:object_r:persist_debug_prop:s0" dev="tmpfs" ino=291 scontext=u:r:su:s0 tcontext=u:object_r:persist_debug_prop:s0 tclass=file permissive=1
+[  145.327573][  T245] logd: HexToBytes: Invalid characters: ", /
+[  145.334644][  T245] type=1400 audit(1789626406.648:97): avc:  denied  { getattr } for  comm="adbd" path="/dev/__properties__/u:object_r:persist_debug_prop:s0" dev="tmpfs" ino=291 scontext=u:r:su:s0 tcontext=u:object_r:persist_debug_prop:s0 tclass=file permissive=1
+[  145.348075][  T245] logd: HexToBytes: Invalid characters: ", /
+[  145.354863][  T245] type=1400 audit(1789626406.648:98): avc:  denied  { map } for  comm="adbd" path="/dev/__properties__/u:object_r:persist_debug_prop:s0" dev="tmpfs" ino=291 scontext=u:r:su:s0 tcontext=u:object_r:persist_debug_prop:s0 tclass=file permissive=1
+[  145.372005][  T245] logd: HexToBytes: Invalid characters: ", /
+[  145.379461][  T245] type=1400 audit(1789626406.672:99): avc:  denied  { write } for  comm="adbd" path="socket:[8468]" dev="sockfs" ino=8468 scontext=u:r:su:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
+[  145.396009][  T245] logd: HexToBytes: Invalid size: 15
+[  145.414477][  T245] type=1400 audit(1789626406.752:100): avc:  denied  { read } for  comm="adbd" name="u:object_r:device_logging_prop:s0" dev="tmpfs" ino=181 scontext=u:r:su:s0 tcontext=u:object_r:device_logging_prop:s0 tclass=file permissive=1
+[  145.429646][  T245] type=1400 audit(1789626406.752:101): avc:  denied  { open } for  comm="adbd" path="/dev/__properties__/u:object_r:device_logging_prop:s0" dev="tmpfs" ino=181 scontext=u:r:su:s0 tcontext=u:object_r:device_logging_prop:s0 tclass=file permissive=1
+[  145.448388][  T245] logd: HexToBytes: Invalid size: 55
+[  145.456752][  T245] type=1400 audit(1789626406.752:102): avc:  denied  { getattr } for  comm="adbd" path="/dev/__properties__/u:object_r:device_logging_prop:s0" dev="tmpfs" ino=181 scontext=u:r:su:s0 tcontext=u:object_r:device_logging_prop:s0 tclass=file permissive=1
+[  145.474156][  T245] logd: HexToBytes: Invalid size: 55
+[  145.483406][  T245] type=1400 audit(1789626406.752:103): avc:  denied  { map } for  comm="adbd" path="/dev/__properties__/u:object_r:device_logging_prop:s0" dev="tmpfs" ino=181 scontext=u:r:su:s0 tcontext=u:object_r:device_logging_prop:s0 tclass=file permissive=1
+[  145.519452][  T245] logd: HexToBytes: Invalid size: 55
+[  145.531776][  T245] type=1400 audit(1789626406.984:104): avc:  denied  { write } for  comm="server_socket" name="fwmarkd" dev="tmpfs" ino=944 scontext=u:r:su:s0 tcontext=u:object_r:fwmarkd_socket:s0 tclass=sock_file permissive=1
+[  145.571799][  T245] type=1400 audit(1789626407.008:105): avc:  denied  { shutdown } for  comm="adbd" laddr=::ffff:10.0.2.15 lport=5555 faddr=::ffff:10.0.2.2 fport=54322 scontext=u:r:su:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
+[  145.600789][  T245] type=1400 audit(1797918662.059:106): avc:  denied  { dac_override } for  comm="sh" capability=1  scontext=u:r:su:s0 tcontext=u:r:su:s0 tclass=capability permissive=1
+[  145.631926][  T245] type=1400 audit(1797918662.059:107): avc:  denied  { write search } for  comm="sh" name="tmp" dev="dm-55" ino=409602 scontext=u:r:su:s0 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=1
+[  145.651509][  T245] type=1400 audit(1797918662.059:108): avc:  denied  { getattr } for  comm="sh" path="/data/local/tmp" dev="dm-55" ino=409602 scontext=u:r:su:s0 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=1
+[  145.673539][  T245] logd: HexToBytes: Invalid size: 17
+[  145.695492][  T245] type=1400 audit(1797918662.087:109): avc:  denied  { getattr } for  comm="sh" path="/system/bin/logcat" dev="dm-3" ino=391 scontext=u:r:su:s0 tcontext=u:object_r:logcat_exec:s0 tclass=file permissive=1
+[  145.709625][  T245] logd: HexToBytes: Invalid characters: ", /
+[  145.718787][  T245] type=1400 audit(1797918662.087:110): avc:  denied  { execute } for  comm="sh" name="logcat" dev="dm-3" ino=391 scontext=u:r:su:s0 tcontext=u:object_r:logcat_exec:s0 tclass=file permissive=1
+[  145.735791][  T245] type=1400 audit(1797918662.091:111): avc:  denied  { read open } for  comm="sh" path="/system/bin/logcat" dev="dm-3" ino=391 scontext=u:r:su:s0 tcontext=u:object_r:logcat_exec:s0 tclass=file permissive=1
+[  145.751260][  T245] logd: HexToBytes: Invalid characters: ", /
+[  145.759162][  T245] type=1400 audit(1797918662.095:112): avc:  denied  { execute_no_trans } for  comm="sh" path="/system/bin/logcat" dev="dm-3" ino=391 scontext=u:r:su:s0 tcontext=u:object_r:logcat_exec:s0 tclass=file permissive=1
+[  145.775911][  T245] logd: HexToBytes: Invalid characters: ", /
+[  145.790293][  T245] type=1400 audit(1797918662.099:113): avc:  denied  { map } for  comm="logcat" path="/system/bin/logcat" dev="dm-3" ino=391 scontext=u:r:su:s0 tcontext=u:object_r:logcat_exec:s0 tclass=file permissive=1
+[  145.803167][  T240] logd: logdr: UID=0 GID=0 PID=1487 b tail=0 logMask=bf pid=0 start=0ns deadline=0ns
+[  145.854562][  T245] logd: HexToBytes: Invalid characters: ", /
+[  145.903583][  T245] type=1400 audit(1797918662.263:114): avc:  denied  { read } for  comm="logcat" name="u:object_r:default_prop:s0" dev="tmpfs" ino=147 scontext=u:r:su:s0 tcontext=u:object_r:default_prop:s0 tclass=file permissive=1
+[  145.960206][  T245] type=1400 audit(1797918662.263:115): avc:  denied  { open } for  comm="logcat" path="/dev/__properties__/u:object_r:default_prop:s0" dev="tmpfs" ino=147 scontext=u:r:su:s0 tcontext=u:object_r:default_prop:s0 tclass=file permissive=1
+[  145.992444][  T245] logd: HexToBytes: Invalid characters: ", /
+[  146.004079][  T245] type=1400 audit(1797918662.263:116): avc:  denied  { getattr } for  comm="logcat" path="/dev/__properties__/u:object_r:default_prop:s0" dev="tmpfs" ino=147 scontext=u:r:su:s0 tcontext=u:object_r:default_prop:s0 tclass=file permissive=1
+[  146.030751][  T245] logd: HexToBytes: Invalid characters: ", /
+[  146.055465][  T245] type=1400 audit(1797918662.263:117): avc:  denied  { map } for  comm="logcat" path="/dev/__properties__/u:object_r:default_prop:s0" dev="tmpfs" ino=147 scontext=u:r:su:s0 tcontext=u:object_r:default_prop:s0 tclass=file permissive=1
+[  146.081683][  T245] logd: HexToBytes: Invalid characters: ", /
+[  146.096218][  T245] type=1400 audit(1797918662.271:118): avc:  denied  { write } for  comm="logcat" name="logdr" dev="tmpfs" ino=919 scontext=u:r:su:s0 tcontext=u:object_r:logdr_socket:s0 tclass=sock_file permissive=1
+[  146.127505][  T245] type=1400 audit(1797918662.275:119): avc:  denied  { connectto } for  comm="logcat" path="/dev/socket/logdr" scontext=u:r:su:s0 tcontext=u:r:logd:s0 tclass=unix_stream_socket permissive=1
+[  146.178624][  T245] logd: HexToBytes: Invalid size: 19
+[  146.377008][    T1] init: Untracked process (pid: 1499 name: (crash_dump64) ppid: 1 pgrp: 1490 state: Z) exited with status 0
+[  146.388079][    T1] init: Untracked process (pid: 1499 name: (crash_dump64) ppid: 1 pgrp: 1490 state: Z) did not have an associated service entry and will not be reaped
+[  146.406136][    T1] init: Untracked process (pid: 1507 name: (binder:539_2) ppid: 1 pgrp: 1507 state: Z) exited with status 0
+[  146.415492][    T1] init: Untracked process (pid: 1507 name: (binder:539_2) ppid: 1 pgrp: 1507 state: Z) did not have an associated service entry and will not be reaped
+[  146.548312][  T234] servicemanager: Caller(pid=1279,uid=1002,sid=u:r:bluetooth:s0) Found android.hardware.bluetooth.IBluetoothHci/default in device VINTF manifest.
+[  146.764236][  T245] type=1400 audit(1797918663.239:120): avc:  denied  { read } for  comm="adbd" path="socket:[8468]" dev="sockfs" ino=8468 scontext=u:r:su:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
+[  146.778045][  T245] logd: HexToBytes: Invalid size: 15
+[  146.784695][  T245] type=1400 audit(1797918663.239:121): avc:  denied  { write } for  comm="adbd" path="socket:[8468]" dev="sockfs" ino=8468 scontext=u:r:su:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
+[  146.799819][  T245] logd: HexToBytes: Invalid size: 15
+[  147.022579][    T1] init: Untracked process (pid: 1526 name: (crash_dump64) ppid: 1 pgrp: 1520 state: Z) exited with status 0
+[  147.029425][    T1] init: Untracked process (pid: 1526 name: (crash_dump64) ppid: 1 pgrp: 1520 state: Z) did not have an associated service entry and will not be reaped
+[  147.045313][    T1] init: Untracked process (pid: 1528 name: (android.hardwar) ppid: 1 pgrp: 1528 state: Z) exited with status 0
+[  147.052309][    T1] init: Untracked process (pid: 1528 name: (android.hardwar) ppid: 1 pgrp: 1528 state: Z) did not have an associated service entry and will not be reaped
+[  147.636687][  T245] type=1400 audit(1797918664.111:122): avc:  denied  { read } for  comm="watchdog" name="transactions" dev="binder" ino=1048589 scontext=u:r:system_server:s0 tcontext=u:object_r:binderfs_logs_transactions:s0 tclass=file permissive=1
+[  147.664864][  T245] type=1400 audit(1797918664.111:123): avc:  denied  { open } for  comm="watchdog" path="/dev/binderfs/binder_logs/transactions" dev="binder" ino=1048589 scontext=u:r:system_server:s0 tcontext=u:object_r:binderfs_logs_transactions:s0 tclass=file permissive=1
+[  147.695588][  T245] logd: HexToBytes: Invalid characters: ", /
+[  147.708148][  T245] type=1400 audit(1797918664.111:124): avc:  denied  { getattr } for  comm="watchdog" path="/dev/binderfs/binder_logs/transactions" dev="binder" ino=1048589 scontext=u:r:system_server:s0 tcontext=u:object_r:binderfs_logs_transactions:s0 tclass=file permissive=1
+[  147.737106][  T245] logd: HexToBytes: Invalid characters: ", /
+[  147.739941][    T1] init: Untracked process (pid: 1531 name: (crash_dump64) ppid: 1 pgrp: 1530 state: Z) exited with status 0
+[  147.771486][    T1] init: Untracked process (pid: 1531 name: (crash_dump64) ppid: 1 pgrp: 1530 state: Z) did not have an associated service entry and will not be reaped
+[  147.804364][    T1] init: Untracked process (pid: 1533 name: (cameraserver) ppid: 1 pgrp: 1533 state: Z) exited with status 0
+[  147.813699][    T1] init: Untracked process (pid: 1533 name: (cameraserver) ppid: 1 pgrp: 1533 state: Z) did not have an associated service entry and will not be reaped
+[  148.114933][    T1] init: Untracked process (pid: 1538 name: (crash_dump64) ppid: 1 pgrp: 1537 state: Z) exited with status 0
+[  148.134493][    T1] init: Untracked process (pid: 1538 name: (crash_dump64) ppid: 1 pgrp: 1537 state: Z) did not have an associated service entry and will not be reaped
+[  148.153826][    T1] init: Untracked process (pid: 1540 name: (android.hardwar) ppid: 1 pgrp: 1540 state: Z) exited with status 0
+[  148.161781][    T1] init: Untracked process (pid: 1540 name: (android.hardwar) ppid: 1 pgrp: 1540 state: Z) did not have an associated service entry and will not be reaped
+[  148.375985][    T1] init: Untracked process (pid: 1543 name: (crash_dump64) ppid: 1 pgrp: 1542 state: Z) exited with status 0
+[  148.383835][    T1] init: Untracked process (pid: 1543 name: (crash_dump64) ppid: 1 pgrp: 1542 state: Z) did not have an associated service entry and will not be reaped
+[  148.403979][    T1] init: Untracked process (pid: 1545 name: (android.hardwar) ppid: 1 pgrp: 1545 state: Z) exited with status 0
+[  148.419343][    T1] init: Untracked process (pid: 1545 name: (android.hardwar) ppid: 1 pgrp: 1545 state: Z) did not have an associated service entry and will not be reaped
+[  148.546103][    T1] init: Sending SIGKILL to service 'idmap2d' (pid 1372) process group...
+[  148.572696][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_1000/pid_1372
+[  148.606902][    T1] init: Control message: Processed ctl.stop for 'idmap2d' from pid: 738 (system_server)
+[  148.615913][    T1] init: Service 'idmap2d' (pid 1372) received SIGKILL
+[  148.623124][    T1] init: Sending SIGKILL to service 'idmap2d' (pid 1372) process group...
+[  148.637159][    T1] libprocessgroup: Failed to write 1 to /sys/fs/cgroup/system/uid_1000/pid_1372/cgroup.kill: No such file or directory
+[  148.644891][    T1] libprocessgroup: Failed to open /sys/fs/cgroup/system/uid_1000/pid_1372/cgroup.procs: No such file or directory
+[  148.692460][    T1] init: Untracked process (pid: 1548 name: (crash_dump64) ppid: 1 pgrp: 1547 state: Z) exited with status 0
+[  148.702042][    T1] init: Untracked process (pid: 1548 name: (crash_dump64) ppid: 1 pgrp: 1547 state: Z) did not have an associated service entry and will not be reaped
+[  148.719866][    T1] init: Untracked process (pid: 1550 name: (android.hardwar) ppid: 1 pgrp: 1550 state: Z) exited with status 0
+[  148.726140][    T1] init: Untracked process (pid: 1550 name: (android.hardwar) ppid: 1 pgrp: 1550 state: Z) did not have an associated service entry and will not be reaped
+[  149.034428][  T245] type=1400 audit(1797918665.507:125): avc:  denied  { add_name } for  comm="binder:515_3" name="globalAlert" scontext=u:r:netd:s0 tcontext=u:object_r:proc_net:s0 tclass=dir permissive=1
+[  149.051440][  T245] type=1400 audit(1797918665.523:126): avc:  denied  { create } for  comm="binder:515_3" name="globalAlert" scontext=u:r:netd:s0 tcontext=u:object_r:proc_net:s0 tclass=file permissive=1
+[  149.074189][    T1] init: Untracked process (pid: 1553 name: (crash_dump64) ppid: 1 pgrp: 1552 state: Z) exited with status 0
+[  149.081172][    T1] init: Untracked process (pid: 1553 name: (crash_dump64) ppid: 1 pgrp: 1552 state: Z) did not have an associated service entry and will not be reaped
+[  149.094891][    T1] init: Untracked process (pid: 1555 name: (android.hardwar) ppid: 1 pgrp: 1555 state: Z) exited with status 0
+[  149.101628][    T1] init: Untracked process (pid: 1555 name: (android.hardwar) ppid: 1 pgrp: 1555 state: Z) did not have an associated service entry and will not be reaped
+[  149.482758][    T1] init: Untracked process (pid: 1558 name: (crash_dump64) ppid: 1 pgrp: 1557 state: Z) exited with status 0
+[  149.499530][    T1] init: Untracked process (pid: 1558 name: (crash_dump64) ppid: 1 pgrp: 1557 state: Z) did not have an associated service entry and will not be reaped
+[  149.519733][  T245] type=1400 audit(1797918665.951:127): avc:  denied  { getopt } for  comm="server_socket" laddr=::ffff:10.0.2.15 lport=5555 faddr=::ffff:10.0.2.2 fport=35298 scontext=u:r:su:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
+[  149.528355][    T1] init: Untracked process (pid: 1560 name: (servicemanager) ppid: 1 pgrp: 1560 state: Z) exited with status 0
+[  149.540652][  T245] type=1400 audit(1797918665.955:128): avc:  denied  { connectto } for  comm="server_socket" path="/dev/socket/fwmarkd" scontext=u:r:su:s0 tcontext=u:r:netd:s0 tclass=unix_stream_socket permissive=1
+[  149.559378][    T1] init: Untracked process (pid: 1560 name: (servicemanager) ppid: 1 pgrp: 1560 state: Z) did not have an associated service entry and will not be reaped
+[  149.568708][  T245] logd: HexToBytes: Invalid size: 21
+[  149.583598][  T245] type=1400 audit(1797918665.955:129): avc:  denied  { setopt } for  comm="server_socket" laddr=::ffff:10.0.2.15 lport=5555 faddr=::ffff:10.0.2.2 fport=35298 scontext=u:r:su:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
+[  149.602042][  T245] type=1400 audit(1797918665.955:130): avc:  denied  { accept } for  comm="server_socket" lport=5555 scontext=u:r:su:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
+[  149.619132][  T245] type=1400 audit(1797918665.959:131): avc:  denied  { shutdown } for  comm="adbd" laddr=::ffff:10.0.2.15 lport=5555 faddr=::ffff:10.0.2.2 fport=35298 scontext=u:r:su:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
+[  153.256629][  T245] type=1400 audit(1797918669.731:132): avc:  denied  { write } for  comm="adbd" path="socket:[8468]" dev="sockfs" ino=8468 scontext=u:r:su:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
+[  153.271611][  T245] logd: HexToBytes: Invalid size: 15
+[  153.283500][  T245] type=1400 audit(1797918669.731:133): avc:  denied  { read } for  comm="adbd" path="socket:[8468]" dev="sockfs" ino=8468 scontext=u:r:su:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
+[  153.298599][  T245] logd: HexToBytes: Invalid size: 15
+[  153.479598][  T245] type=1400 audit(1797918669.947:134): avc:  denied  { getopt } for  comm="server_socket" laddr=::ffff:10.0.2.15 lport=5555 faddr=::ffff:10.0.2.2 fport=56314 scontext=u:r:su:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
+[  153.493309][  T245] type=1400 audit(1797918669.947:135): avc:  denied  { write } for  comm="server_socket" name="fwmarkd" dev="tmpfs" ino=944 scontext=u:r:su:s0 tcontext=u:object_r:fwmarkd_socket:s0 tclass=sock_file permissive=1
+[  153.596426][  T245] type=1400 audit(1797918669.951:136): avc:  denied  { read write } for  comm="binder:515_2" path="socket:[16409]" dev="sockfs" ino=16409 scontext=u:r:netd:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
+[  153.614015][  T245] logd: HexToBytes: Invalid characters: ", s
+[  153.625431][  T245] type=1400 audit(1797918669.951:137): avc:  denied  { getopt } for  comm="binder:515_2" laddr=::ffff:10.0.2.15 lport=5555 faddr=::ffff:10.0.2.2 fport=56314 scontext=u:r:netd:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
+[  153.656035][  T245] type=1400 audit(1797918669.951:138): avc:  denied  { setopt } for  comm="binder:515_2" laddr=::ffff:10.0.2.15 lport=5555 faddr=::ffff:10.0.2.2 fport=56314 scontext=u:r:netd:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
+[  153.668652][    T1] init: starting service 'idmap2d'...
+[  153.683268][  T245] type=1400 audit(1797918669.951:139): avc:  denied  { setopt } for  comm="server_socket" laddr=::ffff:10.0.2.15 lport=5555 faddr=::ffff:10.0.2.2 fport=56314 scontext=u:r:su:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
+[  153.736829][  T245] type=1400 audit(1797918669.955:140): avc:  denied  { accept } for  comm="server_socket" lport=5555 scontext=u:r:su:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
+[  153.738001][    T1] init: ... started service 'idmap2d' has pid 1587
+[  153.763921][  T245] type=1400 audit(1797918669.955:141): avc:  denied  { shutdown } for  comm="adbd" laddr=::ffff:10.0.2.15 lport=5555 faddr=::ffff:10.0.2.2 fport=56314 scontext=u:r:su:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
+[  153.775427][    T1] init: Control message: Processed ctl.start for 'idmap2d' from pid: 738 (system_server)
+[  154.874054][  T240] logd: logdr: UID=1002 GID=1002 PID=1565 n tail=500 logMask=8 pid=1279 start=0ns deadline=0ns
+[  154.900284][  T240] logd: logdr: UID=1002 GID=1002 PID=1565 n tail=500 logMask=1 pid=1279 start=0ns deadline=0ns
+[  154.935508][  T234] servicemanager: Caller(pid=738,uid=1000,sid=u:r:system_server:s0) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+[  154.953591][  T234] servicemanager: Caller(pid=738,uid=1000,sid=u:r:system_server:s0) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+[  154.988529][  T234] servicemanager: Caller(pid=738,uid=1000,sid=u:r:system_server:s0) Found mapper/minigbm_upstream in device VINTF manifest.
+[  155.287683][    T1] init: Untracked process (pid: 1570 name: (crash_dump64) ppid: 1 pgrp: 1567 state: Z) exited with status 0
+[  155.299370][    T1] init: Untracked process (pid: 1570 name: (crash_dump64) ppid: 1 pgrp: 1567 state: Z) did not have an associated service entry and will not be reaped
+[  155.316252][    T1] init: Untracked process (pid: 1572 name: (android.hardwar) ppid: 1 pgrp: 1572 state: Z) exited with status 0
+[  155.327318][    T1] init: Untracked process (pid: 1572 name: (android.hardwar) ppid: 1 pgrp: 1572 state: Z) did not have an associated service entry and will not be reaped
+[  155.375220][    T1] init: Untracked process (pid: 1580 name: (crash_dump64) ppid: 1 pgrp: 1578 state: Z) exited with status 0
+[  155.384473][    T1] init: Untracked process (pid: 1580 name: (crash_dump64) ppid: 1 pgrp: 1578 state: Z) did not have an associated service entry and will not be reaped
+[  155.400486][    T1] init: Untracked process (pid: 1565 name: (crash_dump64) ppid: 1 pgrp: 1564 state: Z) exited with status 0
+[  155.408086][    T1] init: Untracked process (pid: 1565 name: (crash_dump64) ppid: 1 pgrp: 1564 state: Z) did not have an associated service entry and will not be reaped
+[  155.421841][    T1] init: Untracked process (pid: 1583 name: (mediametrics) ppid: 1 pgrp: 1583 state: Z) exited with status 0
+[  155.428589][    T1] init: Untracked process (pid: 1583 name: (mediametrics) ppid: 1 pgrp: 1583 state: Z) did not have an associated service entry and will not be reaped
+[  155.496034][    T1] init: Untracked process (pid: 1588 name: (crash_dump64) ppid: 1 pgrp: 1586 state: Z) exited with status 0
+[  155.504911][    T1] init: Untracked process (pid: 1588 name: (crash_dump64) ppid: 1 pgrp: 1586 state: Z) did not have an associated service entry and will not be reaped
+[  155.524806][    T1] init: Untracked process (pid: 1569 name: (droid.bluetooth) ppid: 1 pgrp: 1569 state: Z) exited with status 0
+[  155.539361][    T1] init: Untracked process (pid: 1569 name: (droid.bluetooth) ppid: 1 pgrp: 1569 state: Z) did not have an associated service entry and will not be reaped
+[  155.565648][    T1] init: Untracked process (pid: 1590 name: (audioserver) ppid: 1 pgrp: 1590 state: Z) exited with status 0
+[  155.572635][    T1] init: Untracked process (pid: 1590 name: (audioserver) ppid: 1 pgrp: 1590 state: Z) did not have an associated service entry and will not be reaped
+[  155.776012][   T62] binder: release 1279:1517 transaction 28109 out, still active
+[  156.410516][    T1] init: Untracked process (pid: 1606 name: (pbtombstone) ppid: 1 pgrp: 517 state: Z) exited with status 1
+[  156.423300][    T1] init: Untracked process (pid: 1606 name: (pbtombstone) ppid: 1 pgrp: 517 state: Z) did not have an associated service entry and will not be reaped
+[  157.293947][  T245] type=1400 audit(1797918673.731:142): avc:  denied  { write } for  comm="adbd" path="socket:[8468]" dev="sockfs" ino=8468 scontext=u:r:su:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
+[  157.310830][  T245] logd: HexToBytes: Invalid size: 15
+[  157.691899][  T245] type=1400 audit(1797918674.167:143): avc:  denied  { read } for  comm="adbd" path="socket:[8468]" dev="sockfs" ino=8468 scontext=u:r:su:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
+[  157.715606][  T245] logd: HexToBytes: Invalid size: 15
+[  158.351785][  T234] servicemanager: Caller(pid=1615,uid=1002,sid=u:r:bluetooth:s0) Found android.hardware.bluetooth.IBluetoothHci/default in device VINTF manifest.
+[  160.038834][  T245] type=1400 audit(1797918676.507:144): avc:  denied  { getopt } for  comm="server_socket" laddr=::ffff:10.0.2.15 lport=5555 faddr=::ffff:10.0.2.2 fport=55108 scontext=u:r:su:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
+[  160.064183][  T245] type=1400 audit(1797918676.511:145): avc:  denied  { write } for  comm="server_socket" name="fwmarkd" dev="tmpfs" ino=944 scontext=u:r:su:s0 tcontext=u:object_r:fwmarkd_socket:s0 tclass=sock_file permissive=1
+[  160.097678][  T245] type=1400 audit(1797918676.511:146): avc:  denied  { connectto } for  comm="server_socket" path="/dev/socket/fwmarkd" scontext=u:r:su:s0 tcontext=u:r:netd:s0 tclass=unix_stream_socket permissive=1
+[  160.124485][  T245] logd: HexToBytes: Invalid size: 21
+[  160.135767][  T245] type=1400 audit(1797918676.519:147): avc:  denied  { use } for  comm="binder:515_2" path="socket:[16537]" dev="sockfs" ino=16537 scontext=u:r:netd:s0 tcontext=u:r:su:s0 tclass=fd permissive=1
+[  160.156209][  T245] logd: HexToBytes: Invalid characters: ", s
+[  160.168106][  T245] type=1400 audit(1797918676.519:148): avc:  denied  { read write } for  comm="binder:515_2" path="socket:[16537]" dev="sockfs" ino=16537 scontext=u:r:netd:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
+[  160.187116][  T245] logd: HexToBytes: Invalid characters: ", s
+[  160.198776][  T245] type=1400 audit(1797918676.519:149): avc:  denied  { getopt } for  comm="binder:515_2" laddr=::ffff:10.0.2.15 lport=5555 faddr=::ffff:10.0.2.2 fport=55108 scontext=u:r:netd:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
+[  160.213068][  T245] type=1400 audit(1797918676.519:150): avc:  denied  { setopt } for  comm="binder:515_2" laddr=::ffff:10.0.2.15 lport=5555 faddr=::ffff:10.0.2.2 fport=55108 scontext=u:r:netd:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
+[  160.231863][  T245] type=1400 audit(1797918676.519:151): avc:  denied  { setopt } for  comm="server_socket" laddr=::ffff:10.0.2.15 lport=5555 faddr=::ffff:10.0.2.2 fport=55108 scontext=u:r:su:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
+[  160.247138][  T245] type=1400 audit(1797918676.523:152): avc:  denied  { accept } for  comm="server_socket" lport=5555 scontext=u:r:su:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
+[  160.261186][  T245] type=1400 audit(1797918676.571:153): avc:  denied  { shutdown } for  comm="adbd" laddr=::ffff:10.0.2.15 lport=5555 faddr=::ffff:10.0.2.2 fport=55108 scontext=u:r:su:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
+[  160.275737][  T245] type=1400 audit(1797918676.683:154): avc:  denied  { dac_override } for  comm="sh" capability=1  scontext=u:r:su:s0 tcontext=u:r:su:s0 tclass=capability permissive=1
+[  160.289667][  T245] type=1400 audit(1797918676.683:155): avc:  denied  { write search } for  comm="sh" name="tmp" dev="dm-55" ino=409602 scontext=u:r:su:s0 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=1
+[  160.304336][  T245] type=1400 audit(1797918676.683:156): avc:  denied  { getattr } for  comm="sh" path="/data/local/tmp" dev="dm-55" ino=409602 scontext=u:r:su:s0 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=1
+[  160.318818][  T245] logd: HexToBytes: Invalid size: 17
+[  160.325860][  T245] type=1400 audit(1797918676.795:157): avc:  denied  { read } for  comm="getprop" name="u:object_r:boot_status_prop:s0" dev="tmpfs" ino=82 scontext=u:r:su:s0 tcontext=u:object_r:boot_status_prop:s0 tclass=file permissive=1
+[  160.341720][  T245] type=1400 audit(1797918676.795:158): avc:  denied  { open } for  comm="getprop" path="/dev/__properties__/u:object_r:boot_status_prop:s0" dev="tmpfs" ino=82 scontext=u:r:su:s0 tcontext=u:object_r:boot_status_prop:s0 tclass=file permissive=1
+[  160.357459][  T245] logd: HexToBytes: Invalid characters: ", /
+[  160.365173][  T245] type=1400 audit(1797918676.795:159): avc:  denied  { getattr } for  comm="getprop" path="/dev/__properties__/u:object_r:boot_status_prop:s0" dev="tmpfs" ino=82 scontext=u:r:su:s0 tcontext=u:object_r:boot_status_prop:s0 tclass=file permissive=1
+[  160.379724][  T245] logd: HexToBytes: Invalid characters: ", /
+[  160.386901][  T245] type=1400 audit(1797918676.795:160): avc:  denied  { map } for  comm="getprop" path="/dev/__properties__/u:object_r:boot_status_prop:s0" dev="tmpfs" ino=82 scontext=u:r:su:s0 tcontext=u:object_r:boot_status_prop:s0 tclass=file permissive=1
+[  160.401057][  T245] logd: HexToBytes: Invalid characters: ", /
+[  164.206882][    T1] init: Sending SIGKILL to service 'idmap2d' (pid 1587) process group...
+[  164.247955][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_1000/pid_1587
+[  164.260162][    T1] init: Control message: Processed ctl.stop for 'idmap2d' from pid: 738 (system_server)
+[  164.272727][    T1] init: Service 'idmap2d' (pid 1587) received SIGKILL
+[  164.279836][    T1] init: Sending SIGKILL to service 'idmap2d' (pid 1587) process group...
+[  164.287645][    T1] libprocessgroup: Failed to write 1 to /sys/fs/cgroup/system/uid_1000/pid_1587/cgroup.kill: No such file or directory
+[  164.296049][    T1] libprocessgroup: Failed to open /sys/fs/cgroup/system/uid_1000/pid_1587/cgroup.procs: No such file or directory
+[  164.715695][  T240] logd: logdr: UID=1002 GID=1002 PID=1657 n tail=500 logMask=8 pid=1615 start=0ns deadline=0ns
+[  164.744488][  T240] logd: logdr: UID=1002 GID=1002 PID=1657 n tail=500 logMask=1 pid=1615 start=0ns deadline=0ns
+[  165.120440][    T1] init: Untracked process (pid: 1657 name: (crash_dump64) ppid: 1 pgrp: 1655 state: Z) exited with status 0
+[  165.135356][    T1] init: Untracked process (pid: 1657 name: (crash_dump64) ppid: 1 pgrp: 1655 state: Z) did not have an associated service entry and will not be reaped
+[  165.213184][   T62] binder: release 1615:1647 transaction 30229 out, still active
+[  165.219581][   T62] binder: undelivered TRANSACTION_COMPLETE
+[  165.322180][    T1] init: Untracked process (pid: 1659 name: (droid.bluetooth) ppid: 1 pgrp: 1659 state: Z) exited with status 0
+[  165.332289][    T1] init: Untracked process (pid: 1659 name: (droid.bluetooth) ppid: 1 pgrp: 1659 state: Z) did not have an associated service entry and will not be reaped
+[  165.769215][    T1] init: Untracked process (pid: 1666 name: (pbtombstone) ppid: 1 pgrp: 517 state: Z) exited with status 1
+[  165.783420][    T1] init: Untracked process (pid: 1666 name: (pbtombstone) ppid: 1 pgrp: 517 state: Z) did not have an associated service entry and will not be reaped
+[  181.251655][  T245] type=1400 audit(1797918697.723:161): avc:  denied  { write } for  comm="server_socket" name="fwmarkd" dev="tmpfs" ino=944 scontext=u:r:su:s0 tcontext=u:object_r:fwmarkd_socket:s0 tclass=sock_file permissive=1
+[  181.342363][  T245] type=1400 audit(1797918697.727:162): avc:  denied  { use } for  comm="binder:515_2" path="socket:[19000]" dev="sockfs" ino=19000 scontext=u:r:netd:s0 tcontext=u:r:su:s0 tclass=fd permissive=1
+[  181.356993][  T245] logd: HexToBytes: Invalid characters: ", s
+[  181.369503][  T245] type=1400 audit(1797918697.727:163): avc:  denied  { read write } for  comm="binder:515_2" path="socket:[19000]" dev="sockfs" ino=19000 scontext=u:r:netd:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
+[  181.385424][  T245] logd: HexToBytes: Invalid characters: ", s
+[  181.392469][  T245] type=1400 audit(1797918697.727:164): avc:  denied  { getopt } for  comm="binder:515_2" laddr=::ffff:10.0.2.15 lport=5555 faddr=::ffff:10.0.2.2 fport=47930 scontext=u:r:netd:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
+[  181.405577][  T245] type=1400 audit(1797918697.727:165): avc:  denied  { setopt } for  comm="binder:515_2" laddr=::ffff:10.0.2.15 lport=5555 faddr=::ffff:10.0.2.2 fport=47930 scontext=u:r:netd:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
+[  181.569003][  T245] type=1400 audit(1797918698.043:166): avc:  denied  { read } for  comm="getprop" name="u:object_r:boot_status_prop:s0" dev="tmpfs" ino=82 scontext=u:r:su:s0 tcontext=u:object_r:boot_status_prop:s0 tclass=file permissive=1
+[  181.582841][  T245] type=1400 audit(1797918698.043:167): avc:  denied  { open } for  comm="getprop" path="/dev/__properties__/u:object_r:boot_status_prop:s0" dev="tmpfs" ino=82 scontext=u:r:su:s0 tcontext=u:object_r:boot_status_prop:s0 tclass=file permissive=1
+[  181.596719][  T245] logd: HexToBytes: Invalid characters: ", /
+[  181.608613][  T245] type=1400 audit(1797918698.043:168): avc:  denied  { getattr } for  comm="getprop" path="/dev/__properties__/u:object_r:boot_status_prop:s0" dev="tmpfs" ino=82 scontext=u:r:su:s0 tcontext=u:object_r:boot_status_prop:s0 tclass=file permissive=1
+[  181.620668][  T245] logd: HexToBytes: Invalid characters: ", /
+[  181.627299][  T245] type=1400 audit(1797918698.043:169): avc:  denied  { map } for  comm="getprop" path="/dev/__properties__/u:object_r:boot_status_prop:s0" dev="tmpfs" ino=82 scontext=u:r:su:s0 tcontext=u:object_r:boot_status_prop:s0 tclass=file permissive=1
+[  181.638857][  T245] logd: HexToBytes: Invalid characters: ", /
+[  182.396166][    T1] init: Service 'bootanim' (pid 690) exited with status 0 oneshot service took 117.539001 seconds in background
+[  182.402463][    T1] init: Sending SIGKILL to service 'bootanim' (pid 690) process group...
+[  182.409703][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_1003/pid_690
 
 HEARTBEAT seq=1 mono=130.576 utc=2026-12-22T05:46:50Z
 CANARY d414b530c9b24a97 serial
@@ -1649,3 +1523,40 @@ HEARTBEAT seq=97 mono=365.975 utc=2026-12-22T05:50:46Z
 HEARTBEAT seq=98 mono=367.978 utc=2026-12-22T05:50:48Z
 HEARTBEAT seq=99 mono=369.987 utc=2026-12-22T05:50:50Z
 HEARTBEAT seq=100 mono=371.990 utc=2026-12-22T05:50:52Z
+HEARTBEAT seq=101 mono=373.992 utc=2026-12-22T05:50:54Z
+HEARTBEAT seq=102 mono=375.997 utc=2026-12-22T05:50:56Z
+HEARTBEAT seq=103 mono=378.000 utc=2026-12-22T05:50:58Z
+HEARTBEAT seq=104 mono=380.005 utc=2026-12-22T05:51:00Z
+HEARTBEAT seq=105 mono=382.009 utc=2026-12-22T05:51:02Z
+HEARTBEAT seq=106 mono=384.011 utc=2026-12-22T05:51:04Z
+HEARTBEAT seq=107 mono=386.014 utc=2026-12-22T05:51:06Z
+HEARTBEAT seq=108 mono=388.018 utc=2026-12-22T05:51:08Z
+HEARTBEAT seq=109 mono=390.021 utc=2026-12-22T05:51:10Z
+HEARTBEAT seq=110 mono=392.024 utc=2026-12-22T05:51:12Z
+HEARTBEAT seq=111 mono=394.026 utc=2026-12-22T05:51:14Z
+HEARTBEAT seq=112 mono=396.028 utc=2026-12-22T05:51:16Z
+HEARTBEAT seq=113 mono=398.030 utc=2026-12-22T05:51:18Z
+HEARTBEAT seq=114 mono=400.036 utc=2026-12-22T05:51:20Z
+HEARTBEAT seq=115 mono=402.038 utc=2026-12-22T05:51:22Z
+HEARTBEAT seq=116 mono=404.043 utc=2026-12-22T05:51:24Z
+HEARTBEAT seq=117 mono=406.045 utc=2026-12-22T05:51:26Z
+HEARTBEAT seq=118 mono=408.047 utc=2026-12-22T05:51:28Z
+HEARTBEAT seq=119 mono=410.049 utc=2026-12-22T05:51:30Z
+HEARTBEAT seq=120 mono=412.051 utc=2026-12-22T05:51:32Z
+HEARTBEAT seq=121 mono=414.056 utc=2026-12-22T05:51:34Z
+HEARTBEAT seq=122 mono=416.058 utc=2026-12-22T05:51:36Z
+HEARTBEAT seq=123 mono=418.060 utc=2026-12-22T05:51:38Z
+HEARTBEAT seq=124 mono=420.062 utc=2026-12-22T05:51:40Z
+HEARTBEAT seq=125 mono=422.065 utc=2026-12-22T05:51:42Z
+HEARTBEAT seq=126 mono=424.067 utc=2026-12-22T05:51:44Z
+HEARTBEAT seq=127 mono=426.069 utc=2026-12-22T05:51:46Z
+HEARTBEAT seq=128 mono=428.071 utc=2026-12-22T05:51:48Z
+HEARTBEAT seq=129 mono=430.073 utc=2026-12-22T05:51:50Z
+HEARTBEAT seq=130 mono=432.075 utc=2026-12-22T05:51:52Z
+HEARTBEAT seq=131 mono=434.077 utc=2026-12-22T05:51:54Z
+HEARTBEAT seq=132 mono=436.079 utc=2026-12-22T05:51:56Z
+HEARTBEAT seq=133 mono=438.081 utc=2026-12-22T05:51:58Z
+HEARTBEAT seq=134 mono=440.083 utc=2026-12-22T05:52:00Z
+HEARTBEAT seq=135 mono=442.086 utc=2026-12-22T05:52:02Z
+HEARTBEAT seq=136 mono=444.087 utc=2026-12-22T05:52:04Z
+HEARTBEAT seq=137 mono=446.093 utc=2026-12-22T05:52:06Z
