@@ -244,6 +244,7 @@ jobs:
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 180
     steps:
+      - uses: actions/checkout@v4
       - name: Environment evidence
         run: |
           uname -a; nproc; free -g; df -h /
@@ -1033,7 +1034,7 @@ jobs:
             https://api.github.com/repos/${{ github.repository }}/issues/1/comments \
             -d "{\"body\": \"VNC-LIVE run ${{ github.run_id }} $URL/vnc.html?autoconnect=true&resize=scale\"}" > /dev/null
       - name: Guest full logcat stream (adb tcp, feeds Loki)
-        if: inputs.variant == 'interactive-live-control'
+        if: inputs.variant == 'interactive-live-control' || inputs.variant == 'control'
         run: |
           cat > /tmp/logcat-pull.sh <<'EOS'
           #!/bin/bash
@@ -1130,6 +1131,16 @@ jobs:
           python3 -m py_compile /tmp/live-bridge.py
           nohup python3 /tmp/live-bridge.py > /tmp/live-bridge.log 2>&1 &
           echo "live bridge pid $!"
+      - name: Section-15 live-log gate (mandatory, no lane without PASS)
+        if: inputs.variant == 'control'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 loggate.py gate --root /mnt/romtest --run "$GITHUB_RUN_ID"
+          grep -q '"gate": "PASS"' /mnt/romtest/loggate/verdict.json
+          nohup python3 loggate.py daemon --root /mnt/romtest --run "$GITHUB_RUN_ID" > /tmp/loggate-daemon.log 2>&1 &
+          echo "loggate daemon pid $!"
+          sleep 2; cat /tmp/loggate-daemon.log || true
       - name: Boot pass — untouched GSI as system (harness run-pass.sh, control)
         continue-on-error: true
         env:
@@ -1145,6 +1156,7 @@ jobs:
           VARIANT: ${{ inputs.variant || 'push-main' }}
         run: |
           set -o pipefail
+          if [ "$VARIANT" = "control" ]; then grep -q '"gate": "PASS"' /mnt/romtest/loggate/verdict.json || { echo 'LOGGATE_FAIL boot refused: no PASS verdict'; exit 1; }; echo LOGGATE_PASS_VERIFIED; fi
           # Win evidence (Muhammad race terms 2026-12-20): on image
           # boot_completed, guest-side adb screencap of Settings > About
           # phone (ROM version visible), concurrent with the pass so the
@@ -1199,6 +1211,12 @@ jobs:
             echo "IMAGE_GATE_FAIL image never reached boot_completed (base boot does not count)"
             exit 1
           fi
+      - name: Loggate verdict and alerts
+        if: always() && inputs.variant == 'control'
+        run: |
+          cat /mnt/romtest/loggate/verdict.json || echo "no verdict.json"
+          tail -20 /mnt/romtest/loggate/alerts.jsonl || true
+          tail -20 /tmp/loggate-daemon.log || true
       - name: Serial evidence into the run summary
         if: always()
         run: |
