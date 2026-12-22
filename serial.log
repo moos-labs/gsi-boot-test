@@ -1,10 +1,4 @@
-zygote' onrestart>:8) took 55ms and succeeded
-[  546.315377][    T1] init: Sending SIGKILL to service 'wificond' (pid 4009) process group...
-[  546.342567][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_1010/pid_4009
-[  546.355552][    T1] init: Service 'cameraserver' (pid 4003) received SIGKILL
-[  546.361855][    T1] init: Sending SIGKILL to service 'cameraserver' (pid 4003) process group...
-[  546.371547][    T1] libprocessgroup: Failed to write 1 to /sys/fs/cgroup/system/uid_1047/pid_4003/cgroup.kill: No such file or directory
-[  546.377493][    T1] libprocessgroup: Failed to open /sys/fs/cgroup/system/uid_1047/pid_4003/cgroup.procs: No such file or directory
+bprocessgroup: Failed to open /sys/fs/cgroup/system/uid_1047/pid_4003/cgroup.procs: No such file or directory
 [  546.391202][    T1] init: Service 'media' (pid 4004) received SIGKILL
 [  546.397478][    T1] init: Sending SIGKILL to service 'media' (pid 4004) process group...
 [  546.404056][    T1] libprocessgroup: Failed to write 1 to /sys/fs/cgroup/system/uid_1013/pid_4004/cgroup.kill: No such file or directory
@@ -1371,46 +1365,12 @@ zygote' onrestart>:8) took 55ms and succeeded
 [  736.466614][  T272] logd: HexToBytes: Invalid characters: ", p
 [  741.396597][  T263] logd: Skipping entries from slow reader, pid 3392, fd 14, from LogBuffer::Prune()
 [  741.412744][  T263] logd: Skipping entries from slow reader, pid 3392, fd 14, from LogBuffer::Prune()
+[  969.005454][  T272] type=1400 audit(1797919920.162:719): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  969.029790][  T272] logd: HexToBytes: Invalid size: 11
+[  969.038068][  T272] type=1400 audit(1797919920.162:720): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  969.053249][  T272] logd: HexToBytes: Invalid size: 11
 
-81 utc=2026-12-22T06:00:08Z
-HEARTBEAT seq=377 mono=930.285 utc=2026-12-22T06:00:10Z
-HEARTBEAT seq=378 mono=932.288 utc=2026-12-22T06:00:12Z
-HEARTBEAT seq=379 mono=934.290 utc=2026-12-22T06:00:14Z
-HEARTBEAT seq=380 mono=936.292 utc=2026-12-22T06:00:16Z
-HEARTBEAT seq=381 mono=938.297 utc=2026-12-22T06:00:18Z
-HEARTBEAT seq=382 mono=940.298 utc=2026-12-22T06:00:20Z
-HEARTBEAT seq=383 mono=942.303 utc=2026-12-22T06:00:22Z
-HEARTBEAT seq=384 mono=944.305 utc=2026-12-22T06:00:24Z
-HEARTBEAT seq=385 mono=946.309 utc=2026-12-22T06:00:26Z
-HEARTBEAT seq=386 mono=948.311 utc=2026-12-22T06:00:28Z
-HEARTBEAT seq=387 mono=950.314 utc=2026-12-22T06:00:30Z
-HEARTBEAT seq=388 mono=952.316 utc=2026-12-22T06:00:32Z
-HEARTBEAT seq=389 mono=954.321 utc=2026-12-22T06:00:34Z
-HEARTBEAT seq=390 mono=956.322 utc=2026-12-22T06:00:36Z
-HEARTBEAT seq=391 mono=958.325 utc=2026-12-22T06:00:38Z
-HEARTBEAT seq=392 mono=960.327 utc=2026-12-22T06:00:40Z
-HEARTBEAT seq=393 mono=962.329 utc=2026-12-22T06:00:42Z
-HEARTBEAT seq=394 mono=964.331 utc=2026-12-22T06:00:44Z
-HEARTBEAT seq=395 mono=966.333 utc=2026-12-22T06:00:46Z
-HEARTBEAT seq=396 mono=968.335 utc=2026-12-22T06:00:48Z
-HEARTBEAT seq=397 mono=970.337 utc=2026-12-22T06:00:50Z
-HEARTBEAT seq=398 mono=972.340 utc=2026-12-22T06:00:52Z
-HEARTBEAT seq=399 mono=974.342 utc=2026-12-22T06:00:54Z
-HEARTBEAT seq=400 mono=976.346 utc=2026-12-22T06:00:56Z
-HEARTBEAT seq=401 mono=978.349 utc=2026-12-22T06:00:58Z
-HEARTBEAT seq=402 mono=980.351 utc=2026-12-22T06:01:00Z
-HEARTBEAT seq=403 mono=982.353 utc=2026-12-22T06:01:02Z
-HEARTBEAT seq=404 mono=984.362 utc=2026-12-22T06:01:04Z
-HEARTBEAT seq=405 mono=986.364 utc=2026-12-22T06:01:06Z
-HEARTBEAT seq=406 mono=988.367 utc=2026-12-22T06:01:08Z
-HEARTBEAT seq=407 mono=990.371 utc=2026-12-22T06:01:10Z
-HEARTBEAT seq=408 mono=992.374 utc=2026-12-22T06:01:12Z
-HEARTBEAT seq=409 mono=994.376 utc=2026-12-22T06:01:14Z
-HEARTBEAT seq=410 mono=996.379 utc=2026-12-22T06:01:16Z
-HEARTBEAT seq=411 mono=998.381 utc=2026-12-22T06:01:18Z
-HEARTBEAT seq=412 mono=1000.383 utc=2026-12-22T06:01:20Z
-HEARTBEAT seq=413 mono=1002.385 utc=2026-12-22T06:01:22Z
-HEARTBEAT seq=414 mono=1004.388 utc=2026-12-22T06:01:24Z
+AT seq=414 mono=1004.388 utc=2026-12-22T06:01:24Z
 HEARTBEAT seq=415 mono=1006.390 utc=2026-12-22T06:01:26Z
 HEARTBEAT seq=416 mono=1008.394 utc=2026-12-22T06:01:28Z
 HEARTBEAT seq=417 mono=1010.397 utc=2026-12-22T06:01:30Z
@@ -1724,3 +1684,40 @@ HEARTBEAT seq=724 mono=1625.442 utc=2026-12-22T06:11:45Z
 HEARTBEAT seq=725 mono=1627.444 utc=2026-12-22T06:11:47Z
 HEARTBEAT seq=726 mono=1629.447 utc=2026-12-22T06:11:49Z
 HEARTBEAT seq=727 mono=1631.449 utc=2026-12-22T06:11:51Z
+HEARTBEAT seq=728 mono=1633.451 utc=2026-12-22T06:11:53Z
+HEARTBEAT seq=729 mono=1635.454 utc=2026-12-22T06:11:55Z
+HEARTBEAT seq=730 mono=1637.456 utc=2026-12-22T06:11:57Z
+HEARTBEAT seq=731 mono=1639.459 utc=2026-12-22T06:11:59Z
+HEARTBEAT seq=732 mono=1641.461 utc=2026-12-22T06:12:01Z
+HEARTBEAT seq=733 mono=1643.464 utc=2026-12-22T06:12:03Z
+HEARTBEAT seq=734 mono=1645.467 utc=2026-12-22T06:12:05Z
+HEARTBEAT seq=735 mono=1647.470 utc=2026-12-22T06:12:07Z
+HEARTBEAT seq=736 mono=1649.471 utc=2026-12-22T06:12:09Z
+HEARTBEAT seq=737 mono=1651.473 utc=2026-12-22T06:12:11Z
+HEARTBEAT seq=738 mono=1653.475 utc=2026-12-22T06:12:13Z
+HEARTBEAT seq=739 mono=1655.478 utc=2026-12-22T06:12:15Z
+HEARTBEAT seq=740 mono=1657.481 utc=2026-12-22T06:12:17Z
+HEARTBEAT seq=741 mono=1659.483 utc=2026-12-22T06:12:19Z
+HEARTBEAT seq=742 mono=1661.485 utc=2026-12-22T06:12:21Z
+HEARTBEAT seq=743 mono=1663.488 utc=2026-12-22T06:12:23Z
+HEARTBEAT seq=744 mono=1665.490 utc=2026-12-22T06:12:25Z
+HEARTBEAT seq=745 mono=1667.492 utc=2026-12-22T06:12:27Z
+HEARTBEAT seq=746 mono=1669.494 utc=2026-12-22T06:12:29Z
+HEARTBEAT seq=747 mono=1671.497 utc=2026-12-22T06:12:31Z
+HEARTBEAT seq=748 mono=1673.500 utc=2026-12-22T06:12:33Z
+HEARTBEAT seq=749 mono=1675.502 utc=2026-12-22T06:12:35Z
+HEARTBEAT seq=750 mono=1677.505 utc=2026-12-22T06:12:37Z
+HEARTBEAT seq=751 mono=1679.508 utc=2026-12-22T06:12:39Z
+HEARTBEAT seq=752 mono=1681.511 utc=2026-12-22T06:12:41Z
+HEARTBEAT seq=753 mono=1683.513 utc=2026-12-22T06:12:43Z
+HEARTBEAT seq=754 mono=1685.518 utc=2026-12-22T06:12:45Z
+HEARTBEAT seq=755 mono=1687.520 utc=2026-12-22T06:12:47Z
+HEARTBEAT seq=756 mono=1689.522 utc=2026-12-22T06:12:49Z
+HEARTBEAT seq=757 mono=1691.526 utc=2026-12-22T06:12:51Z
+HEARTBEAT seq=758 mono=1693.528 utc=2026-12-22T06:12:53Z
+HEARTBEAT seq=759 mono=1695.531 utc=2026-12-22T06:12:55Z
+HEARTBEAT seq=760 mono=1697.534 utc=2026-12-22T06:12:57Z
+HEARTBEAT seq=761 mono=1699.536 utc=2026-12-22T06:12:59Z
+HEARTBEAT seq=762 mono=1701.608 utc=2026-12-22T06:13:01Z
+HEARTBEAT seq=763 mono=1703.611 utc=2026-12-22T06:13:03Z
+HEARTBEAT seq=764 mono=1705.614 utc=2026-12-22T06:13:05Z
