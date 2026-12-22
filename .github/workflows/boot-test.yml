@@ -326,7 +326,7 @@ jobs:
           old = 'milestone "$OUT" reboot-to-fastbootd "budget ${STAGE_FASTBOOT}s"'
           new = ('kill "$(cat "$OUT/fail-fast.pid" 2>/dev/null)" 2>/dev/null || true\n'
                  'milestone "$OUT" fail-fast-paused "shutdown SIGABRT must not kill the pass (run 50519188088)"\n' + old)
-          assert old in t, 'reboot milestone not found'
+          assert old in t or 'fail-fast-paused' in t, 'reboot milestone not found'
           t = t.replace(old, new, 1)
           old2 = 'milestone "$OUT" fastbootd-up'
           new2 = (old2 + '\nnohup ./fail-fast.sh "$OUT" "$OUT/serial.log" "$$" > "$OUT/fail-fast2.log" 2>&1 &\n'
@@ -342,6 +342,8 @@ jobs:
           python3 - <<'PYEOF29'
           import pathlib
           p = pathlib.Path('harness/scripts/fail-fast.sh'); t = p.read_text()
+          if 'capture-window-protected' in t:
+              print('v29 already in harness'); raise SystemExit(0)
           old = 'mkdir -p "$OUT/live-state"'
           assert t.count(old) == 1
           t = t.replace(old, old + '\nprotected=0', 1)
