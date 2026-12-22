@@ -1,516 +1,4 @@
-in/mtk-sms-fwk-ready slot2)' (pid 5519) process group...
-[  418.085864][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_0/pid_5519
-[  418.093987][    T1] init: processing action (sys.boot_completed=1) from (/system/etc/init/phh-ota.rc:11)
-[  418.101539][    T1] init: starting service 'exec 38 (/system/bin/phh-ota delete-other-slot)'...
-[  418.164981][  T263] logd: Skipping entries from slow reader, pid 3392, fd 14, from LogBuffer::Prune()
-[  418.212241][ T5486] apexd: destroyCeSnapshotsNotSpecified() received by ApexService user_id : 0 retain_rollback_ids : []
-[  418.236747][    T1] init: ... started service 'exec 38 (/system/bin/phh-ota delete-other-slot)' has pid 5536
-[  418.245342][    T1] init: SVC_EXEC service 'exec 38 (/system/bin/phh-ota delete-other-slot)' pid 5536 (uid 0 gid 0+0 context u:r:phhsu_daemon:s0) started; waiting...
-[  418.259958][    T1] init: Command 'exec u:r:phhsu_daemon:s0 root -- /system/bin/phh-ota delete-other-slot' action=sys.boot_completed=1 (/system/etc/init/phh-ota.rc:12) took 159ms and succeeded
-[  418.696808][    T1] init: Service 'exec 38 (/system/bin/phh-ota delete-other-slot)' (pid 5536) exited with status 0 waiting took 0.577000 seconds
-[  418.712197][    T1] init: Sending SIGKILL to service 'exec 38 (/system/bin/phh-ota delete-other-slot)' (pid 5536) process group...
-[  418.742346][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_0/pid_5536
-[  418.753229][    T1] init: processing action (sys.boot_completed=1) from (/system/etc/init/profcollectd.rc:28)
-[  418.767709][    T1] init: starting service 'profcollectctl_set_property'...
-[  418.846711][    T1] init: ... started service 'profcollectctl_set_property' has pid 5547
-[  418.857385][    T1] init: Command 'start profcollectctl_set_property' action=sys.boot_completed=1 (/system/etc/init/profcollectd.rc:29) took 93ms and succeeded
-[  418.872170][    T1] init: processing action (sys.boot_completed=1) from (/system/etc/init/slsi-booted.rc:1)
-[  418.881577][    T1] init: starting service 'exec 39 (/system/bin/slsi-booted)'...
-[  419.005760][    T1] init: ... started service 'exec 39 (/system/bin/slsi-booted)' has pid 5550
-[  419.017583][    T1] init: SVC_EXEC service 'exec 39 (/system/bin/slsi-booted)' pid 5550 (uid 0 gid 0+0 context u:r:phhsu_daemon:s0) started; waiting...
-[  419.038551][    T1] init: Command 'exec u:r:phhsu_daemon:s0 root -- /system/bin/slsi-booted' action=sys.boot_completed=1 (/system/etc/init/slsi-booted.rc:2) took 157ms and succeeded
-[  419.273578][    T1] init: Service 'exec 39 (/system/bin/slsi-booted)' (pid 5550) exited with status 0 waiting took 0.292000 seconds
-[  419.293274][    T1] init: Sending SIGKILL to service 'exec 39 (/system/bin/slsi-booted)' (pid 5550) process group...
-[  419.313860][  T272] type=1400 audit(1797919370.478:358): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  419.314392][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_0/pid_5550
-[  419.353387][  T272] logd: HexToBytes: Invalid size: 11
-[  419.357868][    T1] init: Service 'profcollectctl_set_property' (pid 5547) exited with status 0 oneshot service took 0.568000 seconds in background
-[  419.366451][    T1] init: Sending SIGKILL to service 'profcollectctl_set_property' (pid 5547) process group...
-[  419.367594][  T272] type=1400 audit(1797919370.478:359): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  419.376534][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_0/pid_5547
-[  419.399245][    T1] init: processing action (sys.boot_completed=1) from (/system/etc/init/vndk.rc:23)
-[  419.405767][    T1] init: Command 'start phh_on_boot' action=sys.boot_completed=1 (/system/etc/init/vndk.rc:24) took 0ms and failed: service phh_on_boot not found
-[  419.409455][  T272] logd: HexToBytes: Invalid size: 11
-[  419.418522][    T1] init: Command 'start power_mode_monitor' action=sys.boot_completed=1 (/system/etc/init/vndk.rc:25) took 0ms and failed: service power_mode_monitor not found
-[  419.438762][    T1] init: processing action (sys.boot_completed=1) from (/vendor/etc/init/zz-harness-serial.rc:67)
-[  419.457518][    T1] init: File /system/bin/sh (labeled "u:object_r:shell_exec:s0") has incorrect label or no domain transition from u:r:init:s0 to another SELinux domain defined. Have you configured your service correctly? https://source.android.com/security/selinux/device-policy#label_new_services_and_address_denials
-[  419.487731][    T1] init: starting service 'harness-input-observe'...
-[  419.529081][  T272] type=1400 audit(1797919370.698:360): avc:  denied  { execute_no_trans } for  comm="init" path="/system/bin/sh" dev="dm-2" ino=604 scontext=u:r:init:s0 tcontext=u:object_r:shell_exec:s0 tclass=file permissive=1
-[  419.533174][    T1] init: ... started service 'harness-input-observe' has pid 5561
-[  419.546846][  T272] logd: HexToBytes: Invalid characters: ", /
-[  419.549283][    T1] init: Command 'start harness-input-observe' action=sys.boot_completed=1 (/vendor/etc/init/zz-harness-serial.rc:68) took 103ms and succeeded
-[  419.568752][    T1] init: processing action (bootreceiver.enable=1 && dmesgd.start=1 && ro.product.cpu.abilist64=*) from (/system/etc/init/dmesgd.rc:12)
-[  419.580115][    T1] init: starting service 'dmesgd'...
-[  419.638481][    T1] init: ... started service 'dmesgd' has pid 5563
-[  419.651507][    T1] init: Command 'start dmesgd' action=bootreceiver.enable=1 && dmesgd.start=1 && ro.product.cpu.abilist64=* (/system/etc/init/dmesgd.rc:13) took 72ms and succeeded
-[  419.690730][    T1] init: processing action (sys.user.0.ce_available=true) from (/system/etc/init/wifi.rc:21)
-[  419.715427][    T1] selinux: SELinux: Skipping restorecon on directory(/data/misc_ce/0/apexdata/com.android.wifi)
-[  419.756304][  T272] type=1400 audit(1797919370.922:361): avc:  denied  { write } for  comm="logcat" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:logpersist:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
-[  419.772863][    T1] init: Service 'harness-input-observe' (pid 5561) exited with status 0 oneshot service took 0.266000 seconds in background
-[  419.782425][    T1] init: Sending SIGKILL to service 'harness-input-observe' (pid 5561) process group...
-[  419.787955][  T272] logd: HexToBytes: Invalid characters: ", p
-[  419.794495][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_0/pid_5561
-[  419.798158][  T272] type=1400 audit(1797919370.962:362): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
-[  419.827507][  T272] logd: HexToBytes: Invalid characters: ", p
-[  420.166157][ T5573] audit: audit_lost=14 audit_rate_limit=5 audit_backlog_limit=64
-[  420.175271][ T5573] audit: rate limit exceeded
-[  420.318215][  T263] logd: Skipping entries from slow reader, pid 3392, fd 14, from LogBuffer::Prune()
-[  420.372060][  T272] type=1400 audit(1797919371.538:365): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
-[  420.385561][  T272] logd: HexToBytes: Invalid characters: ", p
-[  421.151714][  T272] type=1400 audit(1797919372.322:366): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  421.175764][  T272] logd: HexToBytes: Invalid size: 11
-[  421.186523][  T272] type=1400 audit(1797919372.334:367): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  421.200451][  T272] logd: HexToBytes: Invalid size: 11
-[  421.910646][  T263] logd: Skipping entries from slow reader, pid 3392, fd 14, from LogBuffer::Prune()
-[  422.487808][  T272] type=1400 audit(1797919373.654:368): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
-[  422.521400][  T272] logd: HexToBytes: Invalid characters: ", p
-[  422.854090][  T272] type=1400 audit(1797919374.022:369): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  422.883424][  T272] logd: HexToBytes: Invalid size: 11
-[  422.895895][  T272] type=1400 audit(1797919374.022:370): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  422.911643][  T272] logd: HexToBytes: Invalid size: 11
-[  422.919541][  T272] type=1400 audit(1797919374.070:371): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
-[  422.943375][  T272] logd: HexToBytes: Invalid characters: ", p
-[  423.566104][  T272] type=1400 audit(1797919374.734:372): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  423.584840][  T272] logd: HexToBytes: Invalid size: 11
-[  423.595745][  T272] type=1400 audit(1797919374.734:373): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  423.619554][  T272] logd: HexToBytes: Invalid size: 11
-[  423.627465][  T272] type=1400 audit(1797919374.758:374): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
-[  423.651294][  T272] logd: HexToBytes: Invalid characters: ", p
-[  424.480932][  T272] type=1400 audit(1797919375.650:375): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  424.503596][  T272] logd: HexToBytes: Invalid size: 11
-[  424.515962][  T272] type=1400 audit(1797919375.650:376): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  424.541568][  T272] logd: HexToBytes: Invalid size: 11
-[  424.556053][  T272] type=1400 audit(1797919375.662:377): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
-[  424.575415][  T272] logd: HexToBytes: Invalid characters: ", p
-[  424.606657][    T1] init: Service 'dmesgd' (pid 5563) exited with status 0 oneshot service took 5.004000 seconds in background
-[  424.620586][    T1] init: Sending SIGKILL to service 'dmesgd' (pid 5563) process group...
-[  424.628940][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_1086/pid_5563
-[  424.731913][  T260] servicemanager: Caller(pid=5522,uid=10107,sid=u:r:untrusted_app:s0:c107,c256,c512,c768) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
-[  424.761309][  T260] servicemanager: Caller(pid=5522,uid=10107,sid=u:r:untrusted_app:s0:c107,c256,c512,c768) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
-[  424.777458][  T260] servicemanager: Caller(pid=5522,uid=10107,sid=u:r:untrusted_app:s0:c107,c256,c512,c768) Found mapper/minigbm_upstream in device VINTF manifest.
-[  425.136892][  T272] type=1400 audit(1797919376.306:378): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  425.167772][  T272] logd: HexToBytes: Invalid size: 11
-[  425.172474][ T5705] audit: audit_lost=16 audit_rate_limit=5 audit_backlog_limit=64
-[  425.175540][  T272] type=1400 audit(1797919376.306:379): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  425.180546][ T5705] audit: rate limit exceeded
-[  425.181012][  T272] logd: HexToBytes: Invalid size: 11
-[  426.125743][  T260] servicemanager: Caller(pid=5616,uid=1000,sid=u:r:system_app:s0) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
-[  426.189919][  T260] servicemanager: Caller(pid=5616,uid=1000,sid=u:r:system_app:s0) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
-[  426.206711][  T260] servicemanager: Caller(pid=5616,uid=1000,sid=u:r:system_app:s0) Found mapper/minigbm_upstream in device VINTF manifest.
-[  426.302358][  T272] type=1400 audit(1797919377.470:381): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  426.321618][  T272] logd: HexToBytes: Invalid size: 11
-[  426.329834][  T272] type=1400 audit(1797919377.486:382): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  426.344168][  T272] logd: HexToBytes: Invalid size: 11
-[  426.351284][  T272] type=1400 audit(1797919377.502:383): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
-[  426.364364][  T272] logd: HexToBytes: Invalid characters: ", p
-[  426.526377][  T260] servicemanager: Caller(pid=5556,uid=10147,sid=u:r:mediaprovider_app:s0:c147,c256,c512,c768) Found android.hardware.media.c2.IComponentStore/software in framework VINTF manifest.
-[  426.875667][  T272] type=1400 audit(1797919378.042:384): avc:  denied  { write } for  comm="logcat" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:logpersist:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
-[  426.899512][  T272] logd: HexToBytes: Invalid characters: ", p
-[  428.300438][  T272] type=1400 audit(1797919379.470:385): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  428.341149][  T272] logd: HexToBytes: Invalid size: 11
-[  428.351823][  T272] type=1400 audit(1797919379.490:386): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  428.371503][  T272] logd: HexToBytes: Invalid size: 11
-[  428.502585][  T272] type=1400 audit(1797919379.670:387): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
-[  428.516678][  T272] logd: HexToBytes: Invalid characters: ", p
-[  428.540293][  T263] logd: Skipping entries from slow reader, pid 3392, fd 14, from LogBuffer::Prune()
-[  429.081383][  T272] type=1400 audit(1797919380.250:388): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  429.095420][  T272] logd: HexToBytes: Invalid size: 11
-[  429.102866][  T272] type=1400 audit(1797919380.262:389): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  429.120053][  T272] logd: HexToBytes: Invalid size: 11
-[  429.703341][  T272] type=1400 audit(1797919380.870:390): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
-[  429.722196][  T272] logd: HexToBytes: Invalid characters: ", p
-[  430.434816][    T1] init: Sending SIGKILL to service 'idmap2d' (pid 5290) process group...
-[  430.468629][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_1000/pid_5290
-[  430.485635][    T1] init: Control message: Processed ctl.stop for 'idmap2d' from pid: 4154 (system_server)
-[  430.500981][    T1] init: Service 'idmap2d' (pid 5290) received SIGKILL
-[  430.509386][    T1] init: Sending SIGKILL to service 'idmap2d' (pid 5290) process group...
-[  430.516240][    T1] libprocessgroup: Failed to write 1 to /sys/fs/cgroup/system/uid_1000/pid_5290/cgroup.kill: No such file or directory
-[  430.523423][    T1] libprocessgroup: Failed to open /sys/fs/cgroup/system/uid_1000/pid_5290/cgroup.procs: No such file or directory
-[  430.590543][  T272] type=1400 audit(1797919381.758:391): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  430.607473][  T272] logd: HexToBytes: Invalid size: 11
-[  430.733180][  T272] type=1400 audit(1797919381.902:392): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  430.751382][  T272] logd: HexToBytes: Invalid size: 11
-[  431.098790][  T272] type=1400 audit(1797919382.266:393): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
-[  431.112347][  T272] logd: HexToBytes: Invalid characters: ", p
-[  431.514453][  T272] type=1400 audit(1797919382.682:394): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  431.534486][ T5869] audit: audit_lost=17 audit_rate_limit=5 audit_backlog_limit=64
-[  431.535396][  T272] logd: HexToBytes: Invalid size: 11
-[  431.540313][ T5869] audit: rate limit exceeded
-[  431.559444][  T272] type=1400 audit(1797919382.682:395): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  431.583318][  T272] logd: HexToBytes: Invalid size: 11
-[  432.943627][  T272] type=1400 audit(1797919384.098:397): avc:  denied  { write } for  comm="logcat" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:logpersist:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
-[  432.974400][  T272] logd: HexToBytes: Invalid characters: ", p
-[  434.607701][  T272] type=1400 audit(1797919385.774:398): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  434.624972][  T272] logd: HexToBytes: Invalid size: 11
-[  434.635690][  T272] type=1400 audit(1797919385.774:399): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  434.649359][  T272] logd: HexToBytes: Invalid size: 11
-[  434.656449][  T272] type=1400 audit(1797919385.806:400): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
-[  434.679502][  T272] logd: HexToBytes: Invalid characters: ", p
-[  435.097282][  T263] logd: Skipping entries from slow reader, pid 3392, fd 14, from LogBuffer::Prune()
-[  435.664870][  T272] type=1400 audit(1797919386.830:401): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  435.690990][  T272] logd: HexToBytes: Invalid size: 11
-[  435.699656][  T272] type=1400 audit(1797919386.850:402): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  435.718103][  T272] logd: HexToBytes: Invalid size: 11
-[  435.725776][  T272] type=1400 audit(1797919386.870:403): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
-[  435.738449][  T272] logd: HexToBytes: Invalid characters: ", p
-[  437.752797][  T272] type=1400 audit(1797919388.922:404): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  437.779530][  T272] logd: HexToBytes: Invalid size: 11
-[  437.807479][  T272] type=1400 audit(1797919388.922:405): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  437.859497][  T272] logd: HexToBytes: Invalid size: 11
-[  438.160072][  T272] type=1400 audit(1797919389.330:406): avc:  denied  { write } for  comm="logcat" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:logpersist:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
-[  438.203545][  T272] logd: HexToBytes: Invalid characters: ", p
-[  438.618740][  T272] type=1400 audit(1797919389.786:407): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
-[  438.635616][  T272] logd: HexToBytes: Invalid characters: ", p
-[  438.823452][  T260] servicemanager: Notifying apexservice they don't (previously: do) have clients when we now have no record of a client
-[  438.840589][ T5486] libbinder.AidlLazyServiceRegistrar: Process has 0 (of 1 available) client(s) in use after notification apexservice has clients: 0
-[  438.859302][ T5486] libbinder.AidlLazyServiceRegistrar: Trying to shut down the service. No clients in use for any service in process.
-[  438.882212][  T260] servicemanager: Caller(pid=5412,uid=0,sid=u:r:apexd:s0) Unregistering apexservice
-[  438.895849][  T260] libbinder.BpBinder: onLastStrongRef automatically unlinking death recipients for descriptor: '(not cached)'
-[  438.906750][ T5486] libbinder.AidlLazyServiceRegistrar: Unregistered all clients and exiting
-[  438.972509][    T1] init: Service 'apexd' (pid 5412) exited with status 0 oneshot service took 24.211000 seconds in background
-[  438.983672][    T1] init: Sending SIGKILL to service 'apexd' (pid 5412) process group...
-[  439.002021][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_0/pid_5412
-[  439.605381][  T272] type=1400 audit(1797919390.774:408): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  439.626714][  T272] logd: HexToBytes: Invalid size: 11
-[  439.643799][  T272] type=1400 audit(1797919390.774:409): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  439.683550][  T272] logd: HexToBytes: Invalid size: 11
-[  440.598431][  T272] type=1400 audit(1797919391.766:410): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
-[  440.612542][  T272] logd: HexToBytes: Invalid characters: ", p
-[  440.900463][  T272] type=1400 audit(1797919392.066:411): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  440.919740][  T272] logd: HexToBytes: Invalid size: 11
-[  441.033903][  T272] type=1400 audit(1797919392.202:412): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  441.053503][  T272] logd: HexToBytes: Invalid size: 11
-[  441.475316][  T272] type=1400 audit(1797919392.642:413): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
-[  441.495558][  T272] logd: HexToBytes: Invalid characters: ", p
-[  442.730461][  T263] logd: Skipping entries from slow reader, pid 3392, fd 14, from LogBuffer::Prune()
-[  442.745558][  T263] logd: Skipping entries from slow reader, pid 3392, fd 14, from LogBuffer::Prune()
-[  443.599698][  T272] type=1400 audit(1797919394.754:414): avc:  denied  { write } for  comm="logcat" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:logpersist:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
-[  443.634581][  T272] logd: HexToBytes: Invalid characters: ", p
-[  446.000579][    T1] init: starting service 'idmap2d'...
-[  446.112811][    T1] init: ... started service 'idmap2d' has pid 6072
-[  446.119340][    T1] init: Control message: Processed ctl.start for 'idmap2d' from pid: 4154 (system_server)
-[  447.216614][  T263] logd: Skipping entries from slow reader, pid 3392, fd 14, from LogBuffer::Prune()
-[  447.234362][  T263] logd: Skipping entries from slow reader, pid 3392, fd 14, from LogBuffer::Prune()
-[  447.866753][  T272] type=1400 audit(1797919399.034:415): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  447.891831][  T272] logd: HexToBytes: Invalid size: 11
-[  447.989634][  T272] type=1400 audit(1797919399.158:416): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  448.011441][  T272] logd: HexToBytes: Invalid size: 11
-[  448.909572][  T272] type=1400 audit(1797919400.078:417): avc:  denied  { write } for  comm="logcat" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:logpersist:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
-[  448.931469][  T272] logd: HexToBytes: Invalid characters: ", p
-[  449.246509][  T272] type=1400 audit(1797919400.414:418): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
-[  449.264145][  T272] logd: HexToBytes: Invalid characters: ", p
-[  452.655318][  T272] type=1400 audit(1797919403.822:419): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  452.677755][  T272] logd: HexToBytes: Invalid size: 11
-[  452.693088][  T272] type=1400 audit(1797919403.826:420): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  452.705853][  T272] logd: HexToBytes: Invalid size: 11
-[  452.983967][  T272] type=1400 audit(1797919404.150:421): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
-[  453.009404][  T272] logd: HexToBytes: Invalid characters: ", p
-[  453.531160][  T272] type=1400 audit(1797919404.698:422): avc:  denied  { write } for  comm="logcat" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:logpersist:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
-[  453.556064][  T272] logd: HexToBytes: Invalid characters: ", p
-[  455.199411][  T263] logd: Skipping entries from slow reader, pid 3392, fd 14, from LogBuffer::Prune()
-[  455.232473][  T263] logd: Skipping entries from slow reader, pid 3392, fd 14, from LogBuffer::Prune()
-[  455.337891][  T272] type=1400 audit(1797919406.502:423): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  455.351795][  T272] logd: HexToBytes: Invalid size: 11
-[  455.357864][  T272] type=1400 audit(1797919406.522:424): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  455.370310][  T272] logd: HexToBytes: Invalid size: 11
-[  455.666544][  T272] type=1400 audit(1797919406.834:425): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
-[  455.693301][  T272] logd: HexToBytes: Invalid characters: ", p
-[  456.529848][    T1] init: Sending SIGKILL to service 'idmap2d' (pid 6072) process group...
-[  456.551650][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_1000/pid_6072
-[  456.565840][    T1] init: Control message: Processed ctl.stop for 'idmap2d' from pid: 4154 (system_server)
-[  456.577578][    T1] init: Service 'idmap2d' (pid 6072) received SIGKILL
-[  456.583460][    T1] init: Sending SIGKILL to service 'idmap2d' (pid 6072) process group...
-[  456.589527][    T1] libprocessgroup: Failed to write 1 to /sys/fs/cgroup/system/uid_1000/pid_6072/cgroup.kill: No such file or directory
-[  456.596911][    T1] libprocessgroup: Failed to open /sys/fs/cgroup/system/uid_1000/pid_6072/cgroup.procs: No such file or directory
-[  457.457312][  T263] logd: Skipping entries from slow reader, pid 3392, fd 14, from LogBuffer::Prune()
-[  457.795562][  T272] type=1400 audit(1797919408.962:426): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  457.900097][  T272] logd: HexToBytes: Invalid size: 11
-[  457.931881][  T272] type=1400 audit(1797919408.962:427): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  457.949246][  T272] logd: HexToBytes: Invalid size: 11
-[  457.996549][  T272] type=1400 audit(1797919409.162:428): avc:  denied  { write } for  comm="logcat" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:logpersist:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
-[  458.011498][  T272] logd: HexToBytes: Invalid characters: ", p
-[  458.017842][  T272] type=1400 audit(1797919409.170:429): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
-[  458.029873][  T272] logd: HexToBytes: Invalid characters: ", p
-[  460.066432][  T260] servicemanager: Caller(pid=6243,uid=1000,sid=u:r:system_app:s0) Could not find vendor.lineage.touch.ITouchscreenGesture/default in the VINTF manifest. No alternative instances declared in VINTF.
-[  460.361602][  T260] servicemanager: Caller(pid=6243,uid=1000,sid=u:r:system_app:s0) Could not find vendor.lineage.touch.IKeyDisabler/default in the VINTF manifest. No alternative instances declared in VINTF.
-[  460.385954][  T260] servicemanager: Caller(pid=6243,uid=1000,sid=u:r:system_app:s0) Could not find vendor.lineage.touch.IKeySwapper/default in the VINTF manifest. No alternative instances declared in VINTF.
-[  460.537764][    T1] init: starting service 'idmap2d'...
-[  460.550871][  T272] type=1400 audit(1797919411.718:430): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  460.574074][    T1] init: ... started service 'idmap2d' has pid 6306
-[  460.580446][    T1] init: Control message: Processed ctl.start for 'idmap2d' from pid: 4154 (system_server)
-[  460.605865][  T272] logd: HexToBytes: Invalid size: 11
-[  460.715664][  T272] type=1400 audit(1797919411.882:431): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  460.744405][  T272] logd: HexToBytes: Invalid size: 11
-[  460.754270][  T272] type=1400 audit(1797919411.922:432): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
-[  460.771531][  T272] logd: HexToBytes: Invalid characters: ", p
-[  461.573175][ T4310] binder: 4154:4310 ioctl 400c620e 7979df64bc returned -11
-[  461.581925][ T4310] binder: 4154:4310 ioctl 400c620e 7979df64bc returned -11
-[  462.089649][   T10] binder_debug: 29 callbacks suppressed
-[  462.089731][   T10] binder: undelivered TRANSACTION_COMPLETE
-[  462.091506][  T272] type=1400 audit(1797919413.258:433): avc:  denied  { write } for  comm="logcat" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:logpersist:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
-[  462.095841][   T10] binder: undelivered transaction 121410, process died.
-[  462.124543][  T272] logd: HexToBytes: Invalid characters: ", p
-[  462.564561][  T263] logd: Skipping entries from slow reader, pid 3392, fd 14, from LogBuffer::Prune()
-[  462.581305][  T263] logd: Skipping entries from slow reader, pid 3392, fd 14, from LogBuffer::Prune()
-[  464.529440][  T272] type=1400 audit(1797919415.698:434): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  464.567380][  T272] logd: HexToBytes: Invalid size: 11
-[  464.583800][  T272] type=1400 audit(1797919415.698:435): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  464.608811][  T272] logd: HexToBytes: Invalid size: 11
-[  464.619972][  T272] type=1400 audit(1797919415.722:436): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
-[  464.634693][  T272] logd: HexToBytes: Invalid characters: ", p
-[  467.973738][  T272] type=1400 audit(1797919419.130:437): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  468.067177][  T272] logd: HexToBytes: Invalid size: 11
-[  468.096306][  T272] type=1400 audit(1797919419.134:438): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  468.137723][  T272] logd: HexToBytes: Invalid size: 11
-[  468.194519][  T272] type=1400 audit(1797919419.362:439): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
-[  468.237790][  T272] logd: HexToBytes: Invalid characters: ", p
-[  468.404335][  T272] type=1400 audit(1797919419.562:440): avc:  denied  { write } for  comm="logcat" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:logpersist:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
-[  468.534049][  T272] logd: HexToBytes: Invalid characters: ", p
-[  469.037560][  T272] type=1400 audit(1797919420.206:441): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  469.069986][  T272] logd: HexToBytes: Invalid size: 11
-[  469.161147][  T272] type=1400 audit(1797919420.330:442): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  469.187454][  T272] logd: HexToBytes: Invalid size: 11
-[  469.569065][  T272] type=1400 audit(1797919420.734:443): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
-[  469.591383][  T272] logd: HexToBytes: Invalid characters: ", p
-[  470.376798][  T272] type=1400 audit(1797919421.546:444): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  470.388832][  T272] logd: HexToBytes: Invalid size: 11
-[  470.395867][  T272] type=1400 audit(1797919421.546:445): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  470.411427][  T272] logd: HexToBytes: Invalid size: 11
-[  471.479453][  T272] type=1400 audit(1797919422.646:446): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
-[  471.492207][  T272] logd: HexToBytes: Invalid characters: ", p
-[  472.326145][  T272] type=1400 audit(1797919423.494:447): avc:  denied  { write } for  comm="logcat" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:logpersist:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
-[  472.347522][  T272] logd: HexToBytes: Invalid characters: ", p
-[  472.368760][    T1] init: Sending SIGKILL to service 'idmap2d' (pid 6306) process group...
-[  472.400582][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_1000/pid_6306
-[  472.430161][    T1] init: Control message: Processed ctl.stop for 'idmap2d' from pid: 4154 (system_server)
-[  472.441348][    T1] init: Service 'idmap2d' (pid 6306) received SIGKILL
-[  472.455454][    T1] init: Sending SIGKILL to service 'idmap2d' (pid 6306) process group...
-[  472.462885][    T1] libprocessgroup: Failed to write 1 to /sys/fs/cgroup/system/uid_1000/pid_6306/cgroup.kill: No such file or directory
-[  472.470584][    T1] libprocessgroup: Failed to open /sys/fs/cgroup/system/uid_1000/pid_6306/cgroup.procs: No such file or directory
-[  472.668841][    T1] init: starting service 'adbd'...
-[  472.689652][    T1] init: Created socket '/dev/socket/adbd', mode 660, user 1000, group 1000
-[  472.757249][    T1] init: ... started service 'adbd' has pid 6479
-[  472.771342][    T1] init: Control message: Processed ctl.start for 'adbd' from pid: 4154 (system_server)
-[  472.857654][    T1] init: processing action (sys.usb.config=none && sys.usb.configfs=0) from (/system/etc/init/hw/init.usb.rc:32)
-[  472.879647][    T1] init: Sending SIGKILL to service 'adbd' (pid 6479) process group...
-[  472.895339][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_0/pid_6479
-[  472.903800][    T1] init: Service 'adbd' (pid 6479) received SIGKILL
-[  472.910524][    T1] init: Sending SIGKILL to service 'adbd' (pid 6479) process group...
-[  472.917009][    T1] libprocessgroup: Failed to write 1 to /sys/fs/cgroup/system/uid_0/pid_6479/cgroup.kill: No such file or directory
-[  472.924066][    T1] libprocessgroup: Failed to open /sys/fs/cgroup/system/uid_0/pid_6479/cgroup.procs: No such file or directory
-[  472.938594][    T1] init: processing action (init.svc.adbd=stopped) from (/system/etc/init/hw/init.usb.configfs.rc:14)
-[  473.017891][    T1] init: processing action (sys.usb.config=adb && sys.usb.configfs=0) from (/system/etc/init/hw/init.usb.rc:41)
-[  473.040953][    T1] init: starting service 'adbd'...
-[  473.057539][    T1] init: Created socket '/dev/socket/adbd', mode 660, user 1000, group 1000
-[  473.209438][    T1] init: ... started service 'adbd' has pid 6490
-[  473.220012][    T1] init: Command 'start adbd' action=sys.usb.config=adb && sys.usb.configfs=0 (/system/etc/init/hw/init.usb.rc:47) took 179ms and succeeded
-[  473.503643][  T272] type=1400 audit(1797919424.674:448): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  473.523632][  T272] logd: HexToBytes: Invalid size: 11
-[  473.530348][  T272] type=1400 audit(1797919424.674:449): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  473.541560][  T272] logd: HexToBytes: Invalid size: 11
-[  473.628200][    T1] init: starting service 'mdnsd'...
-[  473.635738][    T1] init: Created socket '/dev/socket/mdnsd', mode 660, user 1020, group 3003
-[  473.706283][    T1] init: ... started service 'mdnsd' has pid 6504
-[  473.714692][  T263] logd: Skipping entries from slow reader, pid 3392, fd 14, from LogBuffer::Prune()
-[  473.721152][    T1] init: Control message: Processed ctl.start for 'mdnsd' from pid: 6490 (/apex/com.android.adbd/bin/adbd --root_seclabel=u:r:su:s0 --tim_seclabel=u:r:adbd_tradeinmode:s0)
-[  473.811809][  T272] type=1400 audit(1797919424.982:450): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
-[  473.848459][  T272] logd: HexToBytes: Invalid characters: ", p
-[  475.054506][  T263] logd: Skipping entries from slow reader, pid 3392, fd 14, from LogBuffer::Prune()
-[  475.072409][  T263] logd: Skipping entries from slow reader, pid 3392, fd 14, from LogBuffer::Prune()
-[  475.088651][  T263] logd: Skipping entries from slow reader, pid 3392, fd 14, from LogBuffer::Prune()
-[  476.967876][  T272] type=1400 audit(1797919428.130:451): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  476.979258][  T272] logd: HexToBytes: Invalid size: 11
-[  476.986041][  T272] type=1400 audit(1797919428.134:452): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  477.003596][  T272] logd: HexToBytes: Invalid size: 11
-[  477.241699][  T272] type=1400 audit(1797919428.410:453): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  477.261124][  T272] logd: HexToBytes: Invalid size: 11
-[  477.268251][  T272] type=1400 audit(1797919428.410:454): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  477.280965][  T272] logd: HexToBytes: Invalid size: 11
-[  477.296720][  T272] type=1400 audit(1797919428.422:455): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
-[  477.309480][  T272] logd: HexToBytes: Invalid characters: ", p
-[  477.677622][  T272] type=1400 audit(1797919428.830:456): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
-[  477.722537][  T272] logd: HexToBytes: Invalid characters: ", p
-[  478.788606][  T272] type=1400 audit(1797919429.954:457): avc:  denied  { write } for  comm="logcat" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:logpersist:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
-[  478.803454][  T272] logd: HexToBytes: Invalid characters: ", p
-[  481.008890][  T272] type=1400 audit(1797919432.178:458): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  481.052813][  T272] logd: HexToBytes: Invalid size: 11
-[  481.070912][  T272] type=1400 audit(1797919432.178:459): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  481.095906][  T272] logd: HexToBytes: Invalid size: 11
-[  481.107775][  T272] type=1400 audit(1797919432.238:460): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
-[  481.123621][  T272] logd: HexToBytes: Invalid characters: ", p
-[  482.299451][  T272] type=1400 audit(1797919433.466:461): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  482.326334][  T272] logd: HexToBytes: Invalid size: 11
-[  482.343444][  T272] type=1400 audit(1797919433.470:462): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  482.364591][  T272] logd: HexToBytes: Invalid size: 11
-[  482.375674][  T272] type=1400 audit(1797919433.486:463): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
-[  482.391440][  T272] logd: HexToBytes: Invalid characters: ", p
-[  483.333527][  T272] type=1400 audit(1797919434.502:464): avc:  denied  { write } for  comm="logcat" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:logpersist:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
-[  483.352148][  T272] logd: HexToBytes: Invalid characters: ", p
-[  484.129494][  T272] type=1400 audit(1797919435.298:465): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  484.148060][  T272] logd: HexToBytes: Invalid size: 11
-[  484.164369][  T272] type=1400 audit(1797919435.298:466): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  484.187691][  T272] logd: HexToBytes: Invalid size: 11
-[  484.196088][  T272] type=1400 audit(1797919435.326:467): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
-[  484.215447][  T272] logd: HexToBytes: Invalid characters: ", p
-[  485.832717][  T272] type=1400 audit(1797919436.998:468): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  485.883502][  T272] logd: HexToBytes: Invalid size: 11
-[  485.895943][  T272] type=1400 audit(1797919436.998:469): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  485.928186][  T272] logd: HexToBytes: Invalid size: 11
-[  485.948022][  T272] type=1400 audit(1797919437.022:470): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
-[  485.971512][  T272] logd: HexToBytes: Invalid characters: ", p
-[  487.498538][  T272] type=1400 audit(1797919438.666:471): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  487.527356][  T272] logd: HexToBytes: Invalid size: 11
-[  487.538063][  T272] type=1400 audit(1797919438.682:472): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  487.569222][  T272] logd: HexToBytes: Invalid size: 11
-[  487.577030][  T272] type=1400 audit(1797919438.710:473): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
-[  487.591545][  T272] logd: HexToBytes: Invalid characters: ", p
-[  488.307199][  T263] logd: Skipping entries from slow reader, pid 3392, fd 14, from LogBuffer::Prune()
-[  488.348852][  T263] logd: Skipping entries from slow reader, pid 3392, fd 14, from LogBuffer::Prune()
-[  488.756583][    T1] init: Untracked process (pid: 6683 name: (crash_dump64) ppid: 1 pgrp: 6680 state: Z) exited with status 0
-[  488.764384][    T1] init: Untracked process (pid: 6683 name: (crash_dump64) ppid: 1 pgrp: 6680 state: Z) did not have an associated service entry and will not be reaped
-[  488.790080][    T1] init: Untracked process (pid: 6691 name: (servicemanager) ppid: 1 pgrp: 6691 state: Z) exited with status 0
-[  488.807286][    T1] init: Untracked process (pid: 6691 name: (servicemanager) ppid: 1 pgrp: 6691 state: Z) did not have an associated service entry and will not be reaped
-[  489.191515][    T1] init: Untracked process (pid: 6669 name: (crash_dump64) ppid: 1 pgrp: 6648 state: Z) exited with status 0
-[  489.207307][    T1] init: Untracked process (pid: 6669 name: (crash_dump64) ppid: 1 pgrp: 6648 state: Z) did not have an associated service entry and will not be reaped
-[  489.301770][    T1] init: Untracked process (pid: 6671 name: (cameraserver) ppid: 1 pgrp: 6671 state: Z) exited with status 0
-[  489.314785][    T1] init: Untracked process (pid: 6671 name: (cameraserver) ppid: 1 pgrp: 6671 state: Z) did not have an associated service entry and will not be reaped
-[  489.509952][    T1] init: Untracked process (pid: 6717 name: (crash_dump64) ppid: 1 pgrp: 6711 state: Z) exited with status 0
-[  489.519511][    T1] init: Untracked process (pid: 6717 name: (crash_dump64) ppid: 1 pgrp: 6711 state: Z) did not have an associated service entry and will not be reaped
-[  489.544380][    T1] init: Untracked process (pid: 6721 name: (binder:4006_4) ppid: 1 pgrp: 6721 state: Z) exited with status 0
-[  489.559314][    T1] init: Untracked process (pid: 6721 name: (binder:4006_4) ppid: 1 pgrp: 6721 state: Z) did not have an associated service entry and will not be reaped
-[  489.690439][  T272] type=1400 audit(1797919440.858:474): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
-[  489.704705][  T272] logd: HexToBytes: Invalid characters: ", p
-[  489.829419][    T1] init: Untracked process (pid: 6624 name: (crash_dump64) ppid: 1 pgrp: 6615 state: Z) exited with status 0
-[  489.848897][  T272] type=1400 audit(1797919441.018:475): avc:  denied  { write } for  comm="logcat" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:logpersist:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
-[  489.851233][    T1] init: Untracked process (pid: 6624 name: (crash_dump64) ppid: 1 pgrp: 6615 state: Z) did not have an associated service entry and will not be reaped
-[  489.875915][  T272] logd: HexToBytes: Invalid characters: ", p
-[  489.965326][    T1] init: Untracked process (pid: 6638 name: (audioserver) ppid: 1 pgrp: 6638 state: Z) exited with status 0
-[  489.975300][    T1] init: Untracked process (pid: 6638 name: (audioserver) ppid: 1 pgrp: 6638 state: Z) did not have an associated service entry and will not be reaped
-[  490.281379][  T272] type=1400 audit(1797919441.450:476): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  490.308618][  T272] logd: HexToBytes: Invalid size: 11
-[  490.321077][  T272] type=1400 audit(1797919441.450:477): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  490.344316][  T272] logd: HexToBytes: Invalid size: 11
-[  491.080319][  T272] type=1400 audit(1797919442.250:478): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
-[  491.272137][  T272] logd: HexToBytes: Invalid characters: ", p
-[  491.834820][    T1] init: Untracked process (pid: 6742 name: (crash_dump64) ppid: 1 pgrp: 6737 state: Z) exited with status 0
-[  491.847521][    T1] init: Untracked process (pid: 6742 name: (crash_dump64) ppid: 1 pgrp: 6737 state: Z) did not have an associated service entry and will not be reaped
-[  491.878429][    T1] init: Untracked process (pid: 6746 name: (binder:4010_2) ppid: 1 pgrp: 6746 state: Z) exited with status 0
-[  491.884946][    T1] init: Untracked process (pid: 6746 name: (binder:4010_2) ppid: 1 pgrp: 6746 state: Z) did not have an associated service entry and will not be reaped
-[  492.845903][  T272] type=1400 audit(1797919444.010:479): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  492.872476][  T272] logd: HexToBytes: Invalid size: 11
-[  492.886389][  T272] type=1400 audit(1797919444.010:480): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  492.911782][  T272] logd: HexToBytes: Invalid size: 11
-[  494.199804][  T272] type=1400 audit(1797919445.366:481): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
-[  494.230206][  T272] logd: HexToBytes: Invalid characters: ", p
-[  495.290851][  T272] type=1400 audit(1797919446.458:482): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  495.318293][  T272] logd: HexToBytes: Invalid size: 11
-[  495.347692][  T272] type=1400 audit(1797919446.478:483): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  495.388368][  T272] logd: HexToBytes: Invalid size: 11
-[  495.402232][  T272] type=1400 audit(1797919446.486:484): avc:  denied  { write } for  comm="logcat" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:logpersist:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
-[  495.416807][  T272] logd: HexToBytes: Invalid characters: ", p
-[  495.427327][  T272] type=1400 audit(1797919446.518:485): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
-[  495.447911][  T272] logd: HexToBytes: Invalid characters: ", p
-[  495.530560][  T272] type=1400 audit(1797919446.698:486): avc:  denied  { connectto } for  comm=4144422D4A44575020436F6E6E6563 path=006A6477702D636F6E74726F6C scontext=u:r:system_app:s0 tcontext=u:r:adbd_tradeinmode:s0 tclass=unix_stream_socket permissive=1
-[  495.548597][  T272] Decoded path for audit(1797919446.698:486): \x00jdwp-control
-[  495.829144][  T260] servicemanager: Caller(pid=6748,uid=10156,sid=u:r:rkpdapp:s0:c156,c256,c512,c768) Found android.hardware.security.keymint.IRemotelyProvisionedComponent/default in device VINTF manifest.
-[  495.882156][  T260] servicemanager: Caller(pid=6748,uid=10156,sid=u:r:rkpdapp:s0:c156,c256,c512,c768) Found android.hardware.security.keymint.IRemotelyProvisionedComponent/avf in framework VINTF manifest.
-[  495.907500][  T260] servicemanager: Caller(pid=6748,uid=10156,sid=u:r:rkpdapp:s0:c156,c256,c512,c768) Since 'android.hardware.security.keymint.IRemotelyProvisionedComponent/avf' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
-[  495.961731][    T1] init: starting service 'virtualizationservice'...
-[  496.024869][    T1] init: ... started service 'virtualizationservice' has pid 6827
-[  496.038365][    T1] init: Control message: Processed ctl.interface_start for 'aidl/android.hardware.security.keymint.IRemotelyProvisionedComponent/avf' from pid: 260 (/system/bin/servicemanager)
-[  496.398394][  T260] servicemanager: Caller(pid=6827,uid=1000,sid=u:r:virtualizationservice:s0) Could not find android.hardware.security.secretkeeper.ISecretkeeper/default in the VINTF manifest. No alternative instances declared in VINTF.
-[  496.447690][  T260] servicemanager: Caller(pid=6827,uid=1000,sid=u:r:virtualizationservice:s0) Found android.hardware.security.keymint.IRemotelyProvisionedComponent/avf in framework VINTF manifest.
-[  496.464842][  T260] servicemanager: Caller(pid=6827,uid=1000,sid=u:r:virtualizationservice:s0) Found android.hardware.security.keymint.IRemotelyProvisionedComponent/avf in framework VINTF manifest.
-[  496.487579][  T260] libbinder.BpBinder: onLastStrongRef automatically unlinking death recipients for descriptor: '(not cached)'
-[  496.500459][  T260] servicemanager: Notifying android.hardware.security.keymint.IRemotelyProvisionedComponent/avf they do (previously: don't) have clients when we now have a record of a client
-[  496.638074][  T272] type=1400 audit(1797919447.806:487): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  496.659500][  T272] logd: HexToBytes: Invalid size: 11
-[  496.676942][  T272] type=1400 audit(1797919447.806:488): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  496.734750][  T272] logd: HexToBytes: Invalid size: 11
-[  497.375909][  T272] type=1400 audit(1797919448.542:489): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
-[  497.412654][  T272] logd: HexToBytes: Invalid characters: ", p
-[  498.213174][  T272] type=1400 audit(1797919449.382:490): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  498.253215][  T272] logd: HexToBytes: Invalid size: 11
-[  498.281605][  T272] type=1400 audit(1797919449.382:491): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  498.300498][  T272] logd: HexToBytes: Invalid size: 11
-[  498.334471][    T1] init: starting service 'idmap2d'...
-[  498.381030][    T1] init: ... started service 'idmap2d' has pid 6868
-[  498.389483][    T1] init: Control message: Processed ctl.start for 'idmap2d' from pid: 4154 (system_server)
-[  499.153253][  T272] type=1400 audit(1797919450.318:492): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  499.172426][  T272] logd: HexToBytes: Invalid size: 11
-[  499.190663][  T272] type=1400 audit(1797919450.318:493): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  499.208538][  T272] logd: HexToBytes: Invalid size: 11
-[  499.712765][    T1] init: processing action (persist.bluetooth.system_audio_hal.enabled=*) from (/system/etc/init/vndk.rc:96)
-[  499.729012][    T1] init: starting service 'exec 40 (/system/bin/phh-prop-handler.sh persist.bluetooth.system_audio_hal.enabled)'...
-[  499.765796][    T1] init: ... started service 'exec 40 (/system/bin/phh-prop-handler.sh persist.bluetooth.system_audio_hal.enabled)' has pid 6892
-[  499.780439][    T1] init: SVC_EXEC service 'exec 40 (/system/bin/phh-prop-handler.sh persist.bluetooth.system_audio_hal.enabled)' pid 6892 (uid 0 gid 0+0 context u:r:phhsu_daemon:s0) started; waiting...
-[  499.796642][    T1] init: Command 'exec u:r:phhsu_daemon:s0 root -- /system/bin/phh-prop-handler.sh persist.bluetooth.system_audio_hal.enabled' action=persist.bluetooth.system_audio_hal.enabled=* (/system/etc/init/vndk.rc:97) took 74ms and succeeded
-[  499.854495][  T263] logd: Skipping entries from slow reader, pid 3392, fd 14, from LogBuffer::Prune()
-[  499.934573][  T260] servicemanager: Caller(pid=6810,uid=1000,sid=u:r:system_app:s0) Could not find vendor.xiaomi.hw.touchfeature.ITouchFeature/default in the VINTF manifest. No alternative instances declared in VINTF.
-[  499.998196][  T260] servicemanager: Caller(pid=6810,uid=1000,sid=u:r:system_app:s0) Could not find vendor.mediatek.hardware.agolddaemon.IAgoldDaemon/default in the VINTF manifest. No alternative instances declared in VINTF.
-[  501.148194][    T1] init: Sending SIGKILL to service 'audioserver' (pid 4001) process group...
-[  501.459692][   T10] binder: send failed reply for transaction 146789 to 6810:6855
-[  501.464357][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_1041/pid_4001
-[  501.494498][    T1] init: Control message: Processed ctl.restart for 'audioserver' from pid: 6904 (setprop ctl.restart audioserver)
-[  501.506122][    T1] init: Service 'audioserver' (pid 4001) received SIGKILL
-[  501.519596][    T1] init: Sending SIGKILL to service 'audioserver' (pid 4001) process group...
-[  501.534636][    T1] libprocessgroup: Failed to write 1 to /sys/fs/cgroup/system/uid_1041/pid_4001/cgroup.kill: No such file or directory
-[  501.551769][    T1] libprocessgroup: Failed to open /sys/fs/cgroup/system/uid_1041/pid_4001/cgroup.procs: No such file or directory
-[  501.564761][    T1] init: Command 'restart vendor.audio-hal' action=onrestart (<Service 'audioserver' onrestart>:1) took 0ms and failed: service vendor.audio-hal not found
-[  501.591460][    T1] init: Sending SIGKILL to service 'vendor.audio-hal-aidl' (pid 4010) process group...
-[  501.668534][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_1041/pid_4010
-[  501.692814][    T1] init: Command 'restart vendor.audio-hal-aidl' action=onrestart (<Service 'audioserver' onrestart>:2) took 101ms and succeeded
-[  501.719664][    T1] init: Sending SIGKILL to service 'vendor.audio-effect-hal-aidl' (pid 4011) process group...
-[  501.830187][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_1041/pid_4011
-[  501.855141][    T1] init: Command 'restart vendor.audio-effect-hal-aidl' action=onrestart (<Service 'audioserver' onrestart>:3) took 135ms and succeeded
-[  501.872507][    T1] init: Command 'restart vendor.audio-hal-4-0-msd' action=onrestart (<Service 'audioserver' onrestart>:4) took 0ms and failed: service vendor.audio-hal-4-0-msd not found
-[  501.899419][  T272] type=1400 audit(1797919453.066:494): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  501.904361][    T1] init: Command 'restart audio_proxy_service' action=onrestart (<Service 'audioserver' onrestart>:5) took 0ms and failed: service audio_proxy_service not found
-[  501.947229][  T272] logd: HexToBytes: Invalid size: 11
-[  501.971781][  T272] type=1400 audit(1797919453.086:495): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  501.977536][    T1] init: Service 'vendor.audio-hal-aidl' (pid 4010) received SIGKILL
-[  501.997892][  T272] logd: HexToBytes: Invalid size: 11
-[  502.011328][    T1] init: Sending SIGKILL to service 'vendor.audio-hal-aidl' (pid 4010) process group...
-[  502.014314][  T272] type=1400 audit(1797919453.114:496): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
-[  502.031501][    T1] libprocessgroup: Failed to write 1 to /sys/fs/cgroup/system/uid_1041/pid_4010/cgroup.kill: No such file or directory
-[  502.045691][  T272] logd: HexToBytes: Invalid characters: ", p
-[  502.051460][    T1] libprocessgroup: Failed to open /sys/fs/cgroup/system/uid_1041/pid_4010/cgroup.procs: No such file or directory
-[  502.072036][    T1] init: Service 'vendor.audio-effect-hal-aidl' (pid 4011) received SIGKILL
-[  502.089693][    T1] init: Sending SIGKILL to service 'vendor.audio-effect-hal-aidl' (pid 4011) process group...
-[  502.102258][    T1] libprocessgroup: Failed to write 1 to /sys/fs/cgroup/system/uid_1041/pid_4011/cgroup.kill: No such file or directory
-[  502.117808][    T1] libprocessgroup: Failed to open /sys/fs/cgroup/system/uid_1041/pid_4011/cgroup.procs: No such file or directory
-[  502.137838][    T1] init: Control message: Could not find 'system.bt-audio-hal
-[  502.144688][    T1] init: vendor.audio-hal-aidl' for ctl.restart from pid: 6918 (setprop ctl.restart system.bt-audio-hal
-[  502.155215][    T1] init: vendor.audio-hal-aidl)
-[  502.165847][    T1] init: starting service 'audioserver'...
-[  502.185490][  T272] type=1400 audit(1797919453.354:497): avc:  denied  { write } for  comm="logcat" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:logpersist:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
-[  502.223232][  T272] logd: HexToBytes: Invalid characters: ", p
-[  502.237601][    T1] init: ... started service 'audioserver' has pid 6921
-[  502.257224][    T1] init: starting service 'vendor.audio-hal-aidl'...
-[  502.330684][    T1] init: ... started service 'vendor.audio-hal-aidl' has pid 6923
-[  502.349446][    T1] init: starting service 'vendor.audio-effect-hal-aidl'...
-[  502.411601][    T1] init: ... started service 'vendor.audio-effect-hal-aidl' has pid 6924
-[  502.425123][    T1] init: Control message: Could not find 'vendor.audio-hal-2-0' for ctl.restart from pid: 6920 (setprop ctl.restart vendor.audio-hal-2-0)
-[  502.595615][    T1] init: Control message: Could not find 'audio-hal-2-0' for ctl.restart from pid: 6925 (setprop ctl.restart audio-hal-2-0)
-[  502.631530][    T1] init: Service 'exec 40 (/system/bin/phh-prop-handler.sh persist.bluetooth.system_audio_hal.enabled)' (pid 6892) exited with status 1 waiting took 2.886000 seconds
-[  502.657674][    T1] init: Sending SIGKILL to service 'exec 40 (/system/bin/phh-prop-handler.sh persist.bluetooth.system_audio_hal.enabled)' (pid 6892) process group...
-[  502.687898][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_0/pid_6892
-[  502.704492][    T1] init: processing action (persist.sys.phh.xiaomi.dt2w=*) from (/system/etc/init/vndk.rc:59)
-[  502.721081][    T1] init: starting service 'exec 41 (/system/bin/phh-prop-handler.sh persist.sys.phh.xiaomi.dt2w)'...
-[  502.814734][    T1] init: ... started service 'exec 41 (/system/bin/phh-prop-handler.sh persist.sys.phh.xiaomi.dt2w)' has pid 6928
-[  502.831718][    T1] init: SVC_EXEC service 'exec 41 (/system/bin/phh-prop-handler.sh persist.sys.phh.xiaomi.dt2w)' pid 6928 (uid 0 gid 0+0 context u:r:phhsu_daemon:s0) started; waiting...
-[  502.871895][    T1] init: Command 'exec u:r:phhsu_daemon:s0 root -- /system/bin/phh-prop-handler.sh persist.sys.phh.xiaomi.dt2w' action=persist.sys.phh.xiaomi.dt2w=* (/system/etc/init/vndk.rc:60) took 151ms and succeeded
-[  503.539543][  T272] type=1400 audit(1797919454.706:498): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  503.564373][  T272] logd: HexToBytes: Invalid size: 11
-[  503.576425][  T272] type=1400 audit(1797919454.726:499): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
-[  503.595655][  T272] logd: HexToBytes: Invalid size: 11
-[  503.607249][  T272] type=1400 audit(1797919454.754:500): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
-[  503.626856][  T272] logd: HexToBytes: Invalid characters: ", p
-[  503.919532][  T272] type=1400 audit(1797919455.086:501): avc:  denied  { connectto } for  comm=4144422D4A44575020436F6E6E6563 path=006A6477702D636F6E74726F6C scontext=u:r:system_app:s0 tcontext=u:r:adbd_tradeinmode:s0 tclass=unix_stream_socket permissive=1
-[  503.956629][  T272] Decoded path for audit(1797919455.086:501): \x00jdwp-control
-[  504.283627][    T1] init: Service 'bootanim' (pid 3971) exited with status 0 oneshot service took 170.251999 seconds in background
-[  504.307412][    T1] init: Sending SIGKILL to service 'bootanim' (pid 3971) process group...
-[  504.337869][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_1003/pid_3971
+s/fs/cgroup/system/uid_1003/pid_3971
 [  506.544182][    T1] init: Service 'exec 41 (/system/bin/phh-prop-handler.sh persist.sys.phh.xiaomi.dt2w)' (pid 6928) exited with status 1 waiting took 3.796000 seconds
 [  506.571964][    T1] init: Sending SIGKILL to service 'exec 41 (/system/bin/phh-prop-handler.sh persist.sys.phh.xiaomi.dt2w)' (pid 6928) process group...
 [  506.589859][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_0/pid_6928
@@ -1451,45 +939,514 @@ in/mtk-sms-fwk-ready slot2)' (pid 5519) process group...
 [  590.260790][  T260] servicemanager: Caller(pid=8160,uid=1001,sid=u:r:radio:s0) Could not find android.hardware.radio.data.IRadioData/slot1 in the VINTF manifest. No alternative instances declared in VINTF.
 [  590.281299][  T260] servicemanager: Caller(pid=8160,uid=1001,sid=u:r:radio:s0) Could not find android.hardware.radio.messaging.IRadioMessaging/slot1 in the VINTF manifest. No alternative instances declared in VINTF.
 [  590.305892][  T260] servicemanager: Caller(pid=8160,uid=1001,sid=u:r:radio:s0) Could not find android.hardware.radio.ims.IRadioIms/slot1 in the VINTF manifest. No alternative instances declared in VINTF.
+[  590.342350][  T260] servicemanager: Caller(pid=8160,uid=1001,sid=u:r:radio:s0) Could not find android.hardware.radio.data.IRadioData/slot1 in the VINTF manifest. No alternative instances declared in VINTF.
+[  590.371931][  T260] servicemanager: Caller(pid=8160,uid=1001,sid=u:r:radio:s0) Could not find android.hardware.radio.data.IRadioData/slot1 in the VINTF manifest. No alternative instances declared in VINTF.
+[  590.401941][  T260] servicemanager: Caller(pid=8160,uid=1001,sid=u:r:radio:s0) Could not find android.hardware.radio.messaging.IRadioMessaging/slot1 in the VINTF manifest. No alternative instances declared in VINTF.
+[  590.426745][  T260] servicemanager: Caller(pid=8160,uid=1001,sid=u:r:radio:s0) Could not find android.hardware.radio.messaging.IRadioMessaging/slot1 in the VINTF manifest. No alternative instances declared in VINTF.
+[  590.459878][  T260] servicemanager: Caller(pid=8160,uid=1001,sid=u:r:radio:s0) Could not find android.hardware.radio.modem.IRadioModem/slot1 in the VINTF manifest. No alternative instances declared in VINTF.
+[  590.479759][  T260] servicemanager: Caller(pid=8160,uid=1001,sid=u:r:radio:s0) Could not find android.hardware.radio.modem.IRadioModem/slot1 in the VINTF manifest. No alternative instances declared in VINTF.
+[  590.500127][  T260] servicemanager: Caller(pid=8160,uid=1001,sid=u:r:radio:s0) Could not find android.hardware.radio.network.IRadioNetwork/slot1 in the VINTF manifest. No alternative instances declared in VINTF.
+[  590.518769][  T260] servicemanager: Caller(pid=8160,uid=1001,sid=u:r:radio:s0) Could not find android.hardware.radio.network.IRadioNetwork/slot1 in the VINTF manifest. No alternative instances declared in VINTF.
+[  590.538720][  T260] servicemanager: Caller(pid=8160,uid=1001,sid=u:r:radio:s0) Could not find android.hardware.radio.sim.IRadioSim/slot1 in the VINTF manifest. No alternative instances declared in VINTF.
+[  590.558148][  T260] servicemanager: Caller(pid=8160,uid=1001,sid=u:r:radio:s0) Could not find android.hardware.radio.sim.IRadioSim/slot1 in the VINTF manifest. No alternative instances declared in VINTF.
+[  590.582668][  T260] servicemanager: Caller(pid=8160,uid=1001,sid=u:r:radio:s0) Could not find android.hardware.radio.voice.IRadioVoice/slot1 in the VINTF manifest. No alternative instances declared in VINTF.
+[  590.601642][  T260] servicemanager: Caller(pid=8160,uid=1001,sid=u:r:radio:s0) Could not find android.hardware.radio.voice.IRadioVoice/slot1 in the VINTF manifest. No alternative instances declared in VINTF.
+[  590.623588][  T260] servicemanager: Caller(pid=8160,uid=1001,sid=u:r:radio:s0) Could not find android.hardware.radio.ims.IRadioIms/slot1 in the VINTF manifest. No alternative instances declared in VINTF.
+[  590.831739][  T272] type=1400 audit(1797919541.998:563): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  590.853367][  T272] logd: HexToBytes: Invalid size: 11
+[  590.863606][  T272] type=1400 audit(1797919541.998:564): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  590.883903][  T272] logd: HexToBytes: Invalid size: 11
+[  590.964787][  T272] type=1400 audit(1797919542.134:565): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  590.981439][  T272] logd: HexToBytes: Invalid characters: ", p
+[  590.998691][  T263] logd: Skipping entries from slow reader, pid 3392, fd 14, from LogBuffer::Prune()
+[  592.148619][  T272] type=1400 audit(1797919543.314:566): avc:  denied  { write } for  comm="logcat" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:logpersist:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  592.166083][  T272] logd: HexToBytes: Invalid characters: ", p
+[  592.295630][  T272] type=1400 audit(1797919543.462:567): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  592.324916][  T272] logd: HexToBytes: Invalid size: 11
+[  592.335261][  T272] type=1400 audit(1797919543.462:568): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  592.365970][  T272] logd: HexToBytes: Invalid size: 11
+[  592.437353][  T272] type=1400 audit(1797919543.606:569): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  592.459609][  T272] logd: HexToBytes: Invalid characters: ", p
+[  593.020028][  T272] type=1400 audit(1797919544.190:570): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  593.043476][  T272] logd: HexToBytes: Invalid size: 11
+[  593.055406][  T272] type=1400 audit(1797919544.190:571): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  593.075301][  T272] logd: HexToBytes: Invalid size: 11
+[  593.359852][  T272] type=1400 audit(1797919544.526:572): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  593.381172][  T272] logd: HexToBytes: Invalid characters: ", p
+[  594.657154][  T272] type=1400 audit(1797919545.826:573): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  594.677577][  T272] logd: HexToBytes: Invalid size: 11
+[  594.787599][  T272] type=1400 audit(1797919545.954:574): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  594.807376][  T272] logd: HexToBytes: Invalid size: 11
+[  595.396965][  T260] servicemanager: Caller(pid=8160,uid=1001,sid=u:r:radio:s0) Could not find android.hardware.radio.config.IRadioConfig/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  596.159481][  T272] type=1400 audit(1797919547.326:575): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  596.183692][  T272] logd: HexToBytes: Invalid characters: ", p
+[  596.934060][  T263] logd: Skipping entries from slow reader, pid 3392, fd 14, from LogBuffer::Prune()
+[  597.232372][  T272] type=1400 audit(1797919548.402:576): avc:  denied  { write } for  comm="logcat" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:logpersist:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  597.255470][  T272] logd: HexToBytes: Invalid characters: ", p
+[  597.393154][  T260] servicemanager: Caller(pid=8160,uid=1001,sid=u:r:radio:s0) Could not find android.hardware.radio.config.IRadioConfig/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  597.427110][  T272] type=1400 audit(1797919548.594:577): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  597.448866][  T272] logd: HexToBytes: Invalid size: 11
+[  597.460269][  T272] type=1400 audit(1797919548.594:578): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  597.479463][  T272] logd: HexToBytes: Invalid size: 11
+[  598.288288][  T272] type=1400 audit(1797919549.458:579): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  598.315904][  T272] logd: HexToBytes: Invalid characters: ", p
+[  599.991776][  T272] type=1400 audit(1797919551.158:580): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  600.017470][  T272] logd: HexToBytes: Invalid size: 11
+[  600.031571][  T272] type=1400 audit(1797919551.158:581): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  600.051723][  T272] logd: HexToBytes: Invalid size: 11
+[  602.380771][  T260] servicemanager: Caller(pid=8480,uid=10132,sid=u:r:priv_app:s0:c512,c768) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+[  602.401957][  T260] servicemanager: Caller(pid=8480,uid=10132,sid=u:r:priv_app:s0:c512,c768) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+[  602.425572][  T260] servicemanager: Caller(pid=8480,uid=10132,sid=u:r:priv_app:s0:c512,c768) Found mapper/minigbm_upstream in device VINTF manifest.
+[  603.441734][  T272] type=1400 audit(1797919554.602:582): avc:  denied  { write } for  comm="logcat" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:logpersist:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  603.466244][  T272] logd: HexToBytes: Invalid characters: ", p
+[  603.985497][  T260] servicemanager: Caller(pid=8015,uid=10137,sid=u:r:platform_app:s0:c512,c768) Found android.hardware.media.c2.IComponentStore/software in framework VINTF manifest.
+[  604.596770][  T272] type=1400 audit(1797919555.766:583): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  604.623622][  T272] logd: HexToBytes: Invalid characters: ", p
+[  605.806801][  T263] logd: Skipping entries from slow reader, pid 3392, fd 14, from LogBuffer::Prune()
+[  610.852924][  T263] logd: Skipping entries from slow reader, pid 3392, fd 14, from LogBuffer::Prune()
+[  619.726113][  T260] servicemanager: Caller(pid=280,uid=0,sid=u:r:vold:s0) Found android.hardware.boot.IBootControl/default in device VINTF manifest.
+[  620.340897][  T272] type=1400 audit(1797919571.502:584): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  620.368030][  T272] logd: HexToBytes: Invalid characters: ", p
+[  620.383788][  T272] type=1400 audit(1797919571.506:585): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  620.407738][  T272] logd: HexToBytes: Invalid size: 11
+[  620.497615][  T272] type=1400 audit(1797919571.662:586): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  620.520053][  T272] logd: HexToBytes: Invalid size: 11
+[  621.029367][  T263] logd: Skipping entries from slow reader, pid 3392, fd 14, from LogBuffer::Prune()
+[  621.083546][  T260] servicemanager: Caller(pid=7561,uid=1000,sid=u:r:system_server:s0) Could not find vendor.lineage.livedisplay.IAdaptiveBacklight/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  621.109223][  T260] servicemanager: Caller(pid=7561,uid=1000,sid=u:r:system_server:s0) Could not find vendor.lineage.livedisplay.IColorEnhancement/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  621.134167][  T260] servicemanager: Caller(pid=7561,uid=1000,sid=u:r:system_server:s0) Could not find vendor.lineage.livedisplay.IAutoContrast/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  621.165771][  T260] servicemanager: Caller(pid=7561,uid=1000,sid=u:r:system_server:s0) Could not find vendor.lineage.livedisplay.IDisplayColorCalibration/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  621.189523][  T260] servicemanager: Caller(pid=7561,uid=1000,sid=u:r:system_server:s0) Could not find vendor.lineage.livedisplay.IDisplayModes/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  621.209672][  T260] servicemanager: Caller(pid=7561,uid=1000,sid=u:r:system_server:s0) Could not find vendor.lineage.livedisplay.IReadingEnhancement/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  621.229422][  T260] servicemanager: Caller(pid=7561,uid=1000,sid=u:r:system_server:s0) Could not find vendor.lineage.livedisplay.IAntiFlicker/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  621.270773][  T260] servicemanager: Caller(pid=7561,uid=1000,sid=u:r:system_server:s0) Could not find vendor.lineage.livedisplay.IColorBalance/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  621.298033][  T260] servicemanager: Caller(pid=7561,uid=1000,sid=u:r:system_server:s0) Could not find vendor.lineage.livedisplay.ISunlightEnhancement/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  621.324838][  T260] servicemanager: Caller(pid=7561,uid=1000,sid=u:r:system_server:s0) Could not find vendor.lineage.livedisplay.IPictureAdjustment/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  621.552386][  T260] servicemanager: Caller(pid=7561,uid=1000,sid=u:r:system_server:s0) Since 'apexservice' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[  621.591235][    T1] init: starting service 'apexd'...
+[  621.644206][    T1] init: ... started service 'apexd' has pid 8744
+[  621.655841][    T1] init: Control message: Processed ctl.interface_start for 'aidl/apexservice' from pid: 260 (/system/bin/servicemanager)
+[  621.973079][ T8744] apexd: Started. subcommand = (null)
+[  622.000602][ T8744] libbinder.BackendUnifiedServiceManager: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: vold
+[  622.018534][ T8744] apexd: Scanning /system/apex for pre-installed ApexFiles
+[  622.029360][ T8744] apexd: Found pre-installed APEX /system/apex/com.android.cellbroadcast.capex
+[  622.036718][ T8744] apexd: Found pre-installed APEX /system/apex/com.android.os.statsd.apex
+[  622.044753][ T8744] apexd: Found pre-installed APEX /system/apex/com.android.wifi.capex
+[  622.052801][ T8744] apexd: Found pre-installed APEX /system/apex/com.android.adbd.capex
+[  622.063797][ T8744] apexd: Found pre-installed APEX /system/apex/com.android.conscrypt.capex
+[  622.070618][ T8744] apexd: Found pre-installed APEX /system/apex/com.android.extservices.capex
+[  622.078099][ T8744] apexd: Found pre-installed APEX /system/apex/com.android.uprobestats.capex
+[  622.085065][ T8744] apexd: Found pre-installed APEX /system/apex/com.android.bt.capex
+[  622.093542][ T8744] apexd: Found pre-installed APEX /system/apex/com.android.runtime.apex
+[  622.100779][ T8744] apexd: Found pre-installed APEX /system/apex/com.android.crashrecovery.capex
+[  622.112081][ T8744] apexd: Found pre-installed APEX /system/apex/com.android.apex.cts.shim.apex
+[  622.119869][ T8744] apexd: Found pre-installed APEX /system/apex/com.android.virt.apex
+[  622.126667][ T8744] apexd: Found pre-installed APEX /system/apex/com.android.healthfitness.apex
+[  622.133780][ T8744] apexd: Found pre-installed APEX /system/apex/com.android.ondevicepersonalization.capex
+[  622.140084][ T8744] apexd: Found pre-installed APEX /system/apex/com.android.devicelock.apex
+[  622.146080][ T8744] apexd: Found pre-installed APEX /system/apex/com.android.media.swcodec.capex
+[  622.152424][ T8744] apexd: Found pre-installed APEX /system/apex/com.android.art.capex
+[  622.158439][ T8744] apexd: Found pre-installed APEX /system/apex/com.android.scheduling.capex
+[  622.165116][ T8744] apexd: Found pre-installed APEX /system/apex/com.android.neuralnetworks.capex
+[  622.171714][ T8744] apexd: Found pre-installed APEX /system/apex/com.android.uwb.capex
+[  622.179173][ T8744] apexd: Found pre-installed APEX /system/apex/com.android.permission.capex
+[  622.185910][ T8744] apexd: Found pre-installed APEX /system/apex/com.android.mediaprovider.capex
+[  622.192054][ T8744] apexd: Found pre-installed APEX /system/apex/com.android.tethering.capex
+[  622.198388][ T8744] apexd: Found pre-installed APEX /system/apex/com.android.configinfrastructure.capex
+[  622.204296][ T8744] apexd: Found pre-installed APEX /system/apex/com.android.rkpd.apex
+[  622.209906][ T8744] apexd: Found pre-installed APEX /system/apex/com.android.resolv.capex
+[  622.214940][ T8744] apexd: Found pre-installed APEX /system/apex/com.android.media.capex
+[  622.220963][ T8744] apexd: Found pre-installed APEX /system/apex/com.android.profiling.capex
+[  622.226439][ T8744] apexd: Found pre-installed APEX /system/apex/com.android.telephonycore.capex
+[  622.231777][ T8744] apexd: Found pre-installed APEX /system/apex/com.android.ipsec.capex
+[  622.236452][ T8744] apexd: Found pre-installed APEX /system/apex/com.android.nfcservices.capex
+[  622.241136][ T8744] apexd: Found pre-installed APEX /system/apex/com.android.adservices.capex
+[  622.245576][ T8744] apexd: Found pre-installed APEX /system/apex/com.android.i18n.apex
+[  622.250227][ T8744] apexd: Found pre-installed APEX /system/apex/com.android.appsearch.capex
+[  622.254409][ T8744] apexd: Found pre-installed APEX /system/apex/com.android.tzdata.apex
+[  622.258528][ T8744] apexd: Found pre-installed APEX /system/apex/com.android.sdkext.apex
+[  622.262176][ T8744] apexd: Scanning /system_ext/apex for pre-installed ApexFiles
+[  622.266746][ T8744] apexd: Found pre-installed APEX /system_ext/apex/com.android.vndk.v29.apex
+[  622.271385][ T8744] apexd: Found pre-installed APEX /system_ext/apex/com.android.compos.apex
+[  622.275586][ T8744] apexd: Found pre-installed APEX /system_ext/apex/com.android.vndk.v31.apex
+[  622.278879][ T8744] apexd: Found pre-installed APEX /system_ext/apex/com.android.vndk.v34.apex
+[  622.282084][ T8744] apexd: Found pre-installed APEX /system_ext/apex/com.android.vndk.v33.apex
+[  622.285463][ T8744] apexd: Found pre-installed APEX /system_ext/apex/com.android.vndk.v30.apex
+[  622.288757][ T8744] apexd: Found pre-installed APEX /system_ext/apex/com.android.vndk.v28.apex
+[  622.291767][ T8744] apexd: Found pre-installed APEX /system_ext/apex/com.android.vndk.v32.apex
+[  622.295303][ T8744] apexd: Scanning /product/apex for pre-installed ApexFiles
+[  622.298159][ T8744] apexd: /product/apex does not exist. Skipping
+[  622.300842][ T8744] apexd: Scanning /vendor/apex for pre-installed ApexFiles
+[  622.303522][ T8744] apexd: Found pre-installed APEX /vendor/apex/com.android.hardware.gatekeeper.nonsecure.apex
+[  622.306736][ T8744] apexd: Found pre-installed APEX /vendor/apex/com.android.hardware.power.apex
+[  622.309496][ T8744] apexd: Found pre-installed APEX /vendor/apex/com.android.hardware.graphics.composer.drm_hwcomposer_upstream.apex
+[  622.312386][ T8744] apexd: Found pre-installed APEX /vendor/apex/com.android.hardware.boot.grub.apex
+[  622.314782][ T8744] apexd: Found pre-installed APEX /vendor/apex/com.google.cf.health.apex
+[  622.319503][ T8744] apexd: Found pre-installed APEX /vendor/apex/com.android.hardware.drm.clearkey.apex
+[  622.321548][ T8744] apexd: Found pre-installed APEX /vendor/apex/com.android.hardware.sensors.apex
+[  622.324517][ T8744] apexd: Found pre-installed APEX /vendor/apex/org.lineageos.device.gralloc.minigbm_upstream.apex
+[  622.327682][ T8744] apexd: Found pre-installed APEX /vendor/apex/com.android.hardware.wpa_supplicant.mainline_common.apex
+[  622.330460][ T8744] apexd: Found pre-installed APEX /vendor/apex/com.android.hardware.memtrack.apex
+[  622.333785][ T8744] apexd: Found pre-installed APEX /vendor/apex/com.android.hardware.audio.apex
+[  622.336785][ T8744] apexd: Found pre-installed APEX /vendor/apex/com.android.hardware.cas.apex
+[  622.339278][ T8744] apexd: Scanning /odm/apex for pre-installed ApexFiles
+[  622.342420][ T8744] apexd: /odm/apex does not exist. Skipping
+[  622.500051][    T1] init: starting service 'idmap2d'...
+[  622.573738][ T8744] apexd: Populating APEX database from mounts...
+[  622.581882][    T1] init: ... started service 'idmap2d' has pid 8781
+[  622.591404][    T1] init: Control message: Processed ctl.start for 'idmap2d' from pid: 7561 (system_server)
+[  622.593309][ T8744] apexd: Found "/apex/com.android.hardware.wpa_supplicant@1" backed by file /vendor/apex/com.android.hardware.wpa_supplicant.mainline_common.apex
+[  622.612073][ T8744] apexd: Found "/apex/com.android.hardware.drm.clearkey@1" backed by file /vendor/apex/com.android.hardware.drm.clearkey.apex
+[  622.620211][ T8744] apexd: Found "/apex/com.google.cf.health@1" backed by file /vendor/apex/com.google.cf.health.apex
+[  622.642012][ T8744] apexd: Found "/apex/com.android.ondevicepersonalization@361099999" backed by file /data/apex/decompressed/com.android.ondevicepersonalization@361099999.decompressed.apex
+[  622.655685][ T8744] apexd: Found "/apex/com.android.hardware.power@1" backed by file /vendor/apex/com.android.hardware.power.apex
+[  622.659532][  T260] servicemanager: Caller(pid=7561,uid=1000,sid=u:r:system_server:s0) Since 'apexservice' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[  622.667692][ T8744] apexd: Found "/apex/com.android.hardware.boot@1" backed by file /vendor/apex/com.android.hardware.boot.grub.apex
+[  622.675617][ T8744] apexd: Found "/apex/com.android.virt@3" backed by file /system/apex/com.android.virt.apex
+[  622.681880][    T1] init: service 'apexd' requested start, but it is already running (flags: 134, pid: 8744, started 1072ms ago)
+[  622.683747][ T8744] apexd: Found "/apex/org.lineageos.device.gralloc@1" backed by file /vendor/apex/org.lineageos.device.gralloc.minigbm_upstream.apex
+[  622.686182][    T1] init: Control message: Processed ctl.interface_start for 'aidl/apexservice' from pid: 260 (/system/bin/servicemanager)
+[  622.691587][ T8744] apexd: Found "/apex/com.android.hardware.gatekeeper@1" backed by file /vendor/apex/com.android.hardware.gatekeeper.nonsecure.apex
+[  622.701136][ T8744] apexd: Found "/apex/com.android.vndk.v29@1" backed by file /system/system_ext/apex/com.android.vndk.v29.apex
+[  622.706655][ T8744] apexd: Found "/apex/com.android.hardware.memtrack@1" backed by file /vendor/apex/com.android.hardware.memtrack.apex
+[  622.712769][ T8744] apexd: Found "/apex/com.android.hardware.sensors@1" backed by file /vendor/apex/com.android.hardware.sensors.apex
+[  622.718541][ T8744] apexd: Found "/apex/com.android.vndk.v34@1" backed by file /system/system_ext/apex/com.android.vndk.v34.apex
+[  622.758676][ T8744] apexd: Found "/apex/com.android.i18n@1" backed by file /system/apex/com.android.i18n.apex
+[  622.768544][ T8744] apexd: Found "/apex/com.android.compos@3" backed by file /system/system_ext/apex/com.android.compos.apex
+[  622.774279][ T8744] apexd: Found "/apex/com.android.os.statsd@361099999" backed by file /system/apex/com.android.os.statsd.apex
+[  622.782538][ T8744] apexd: Found "/apex/com.android.nfcservices@361099999" backed by file /data/apex/decompressed/com.android.nfcservices@361099999.decompressed.apex
+[  622.794259][ T8744] apexd: Found "/apex/com.android.sdkext@361099999" backed by file /system/apex/com.android.sdkext.apex
+[  622.804125][ T8744] apexd: Found "/apex/com.android.vndk.v28@1" backed by file /system/system_ext/apex/com.android.vndk.v28.apex
+[  622.815420][ T8744] apexd: Found "/apex/com.android.tzdata@361099999" backed by file /system/apex/com.android.tzdata.apex
+[  622.827820][ T8744] apexd: Found "/apex/com.android.runtime@1" backed by file /system/apex/com.android.runtime.apex
+[  622.834687][ T8744] apexd: Found "/apex/com.android.devicelock@1" backed by file /system/apex/com.android.devicelock.apex
+[  622.842401][ T8744] apexd: Found "/apex/com.android.appsearch@361099999" backed by file /data/apex/decompressed/com.android.appsearch@361099999.decompressed.apex
+[  622.856024][ T8744] apexd: Found "/apex/com.android.configinfrastructure@361099999" backed by file /data/apex/decompressed/com.android.configinfrastructure@361099999.decompressed.apex
+[  622.870514][ T8744] apexd: Found "/apex/com.android.mediaprovider@361099999" backed by file /data/apex/decompressed/com.android.mediaprovider@361099999.decompressed.apex
+[  622.885777][ T8744] apexd: Found "/apex/com.android.hardware.graphics.composer@1" backed by file /vendor/apex/com.android.hardware.graphics.composer.drm_hwcomposer_upstream.apex
+[  622.899241][ T8744] apexd: Found "/apex/com.android.neuralnetworks@361099999" backed by file /data/apex/decompressed/com.android.neuralnetworks@361099999.decompressed.apex
+[  622.913073][ T8744] apexd: Found "/apex/com.android.crashrecovery@361099999" backed by file /data/apex/decompressed/com.android.crashrecovery@361099999.decompressed.apex
+[  622.925848][ T8744] apexd: Found "/apex/com.android.rkpd@361099999" backed by file /system/apex/com.android.rkpd.apex
+[  622.933377][ T8744] apexd: Found "/apex/com.android.healthfitness@361099999" backed by file /system/apex/com.android.healthfitness.apex
+[  622.941392][ T8744] apexd: Found "/apex/com.android.vndk.v30@1" backed by file /system/system_ext/apex/com.android.vndk.v30.apex
+[  622.952670][ T8744] apexd: Found "/apex/com.android.resolv@361099999" backed by file /data/apex/decompressed/com.android.resolv@361099999.decompressed.apex
+[  622.962068][ T8744] apexd: Found "/apex/com.android.uwb@361099999" backed by file /data/apex/decompressed/com.android.uwb@361099999.decompressed.apex
+[  622.971171][ T8744] apexd: Found "/apex/com.android.hardware.audio@1" backed by file /vendor/apex/com.android.hardware.audio.apex
+[  622.979891][ T8744] apexd: Found "/apex/com.android.extservices@361099999" backed by file /data/apex/decompressed/com.android.extservices@361099999.decompressed.apex
+[  622.994238][ T8744] apexd: Found "/apex/com.android.ipsec@361099999" backed by file /data/apex/decompressed/com.android.ipsec@361099999.decompressed.apex
+[  623.003922][ T8744] apexd: Found "/apex/com.android.adbd@361099999" backed by file /data/apex/decompressed/com.android.adbd@361099999.decompressed.apex
+[  623.012398][ T8744] apexd: Found "/apex/com.android.conscrypt@361099999" backed by file /data/apex/decompressed/com.android.conscrypt@361099999.decompressed.apex
+[  623.025989][ T8744] apexd: Found "/apex/com.android.vndk.v32@1" backed by file /system/system_ext/apex/com.android.vndk.v32.apex
+[  623.035712][ T8744] apexd: Found "/apex/com.android.hardware.cas@1" backed by file /vendor/apex/com.android.hardware.cas.apex
+[  623.042564][ T8744] apexd: Found "/apex/com.android.vndk.v33@1" backed by file /system/system_ext/apex/com.android.vndk.v33.apex
+[  623.051079][ T8744] apexd: Found "/apex/com.android.apex.cts.shim@1" backed by file /system/apex/com.android.apex.cts.shim.apex
+[  623.058523][ T8744] apexd: Found "/apex/com.android.uprobestats@361099999" backed by file /data/apex/decompressed/com.android.uprobestats@361099999.decompressed.apex
+[  623.071636][ T8744] apexd: Found "/apex/com.android.vndk.v31@1" backed by file /system/system_ext/apex/com.android.vndk.v31.apex
+[  623.080289][ T8744] apexd: Found "/apex/com.android.tethering@361099999" backed by file /data/apex/decompressed/com.android.tethering@361099999.decompressed.apex
+[  623.094300][ T8744] apexd: Found "/apex/com.android.scheduling@361099999" backed by file /data/apex/decompressed/com.android.scheduling@361099999.decompressed.apex
+[  623.111262][ T8744] apexd: Found "/apex/com.android.permission@361099999" backed by file /data/apex/decompressed/com.android.permission@361099999.decompressed.apex
+[  623.126202][ T8744] apexd: Found "/apex/com.android.media.swcodec@361099999" backed by file /data/apex/decompressed/com.android.media.swcodec@361099999.decompressed.apex
+[  623.143441][ T8744] apexd: Found "/apex/com.android.wifi@361099999" backed by file /data/apex/decompressed/com.android.wifi@361099999.decompressed.apex
+[  623.153474][ T8744] apexd: Found "/apex/com.android.bt@361099999" backed by file /data/apex/decompressed/com.android.bt@361099999.decompressed.apex
+[  623.161637][ T8744] apexd: Found "/apex/com.android.adservices@361099999" backed by file /data/apex/decompressed/com.android.adservices@361099999.decompressed.apex
+[  623.180324][ T8744] apexd: Found "/apex/com.android.profiling@361099999" backed by file /data/apex/decompressed/com.android.profiling@361099999.decompressed.apex
+[  623.195144][ T8744] apexd: Found "/apex/com.android.telephonycore@361099999" backed by file /data/apex/decompressed/com.android.telephonycore@361099999.decompressed.apex
+[  623.210434][ T8744] apexd: Found "/apex/com.android.media@361099999" backed by file /data/apex/decompressed/com.android.media@361099999.decompressed.apex
+[  623.218945][ T8744] apexd: Found "/apex/com.android.art@361099999" backed by file /data/apex/decompressed/com.android.art@361099999.decompressed.apex
+[  623.236373][ T8744] apexd: Found "/apex/com.android.cellbroadcast@361099999" backed by file /data/apex/decompressed/com.android.cellbroadcast@361099999.decompressed.apex
+[  623.252696][ T8744] apexd: 56 packages restored.
+[  623.262350][ T8744] libbinder.AidlLazyServiceRegistrar: Registering service apexservice
+[  623.276143][  T260] libbinder.BpBinder: onLastStrongRef automatically unlinking death recipients for descriptor: '(not cached)'
+[  623.290105][  T260] servicemanager: Notifying apexservice they do (previously: don't) have clients when service is guaranteed to be in use
+[  623.325184][ T8744] libbinder.AidlLazyServiceRegistrar: Trying to shut down the service. No clients in use for any service in process.
+[  623.334666][ T8816] apexd: markBootCompleted() received by ApexService
+[  623.345601][  T260] servicemanager: Caller(pid=8744,uid=0,sid=u:r:apexd:s0) Tried to unregister apexservice, but there are clients.
+[  623.366840][ T8744] libbinder.AidlLazyServiceRegistrar: Failed to unregister service apexservice (Status(-5, EX_ILLEGAL_STATE): 'Can't unregister, known client.')
+[  623.389309][ T8817] libbinder.AidlLazyServiceRegistrar: Process has 1 (of 1 available) client(s) in use after notification apexservice has clients: 1
+[  623.531014][  T260] servicemanager: Caller(pid=8719,uid=10107,sid=u:r:untrusted_app:s0:c107,c256,c512,c768) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+[  623.573922][  T260] servicemanager: Caller(pid=8719,uid=10107,sid=u:r:untrusted_app:s0:c107,c256,c512,c768) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+[  623.597801][  T260] servicemanager: Caller(pid=8719,uid=10107,sid=u:r:untrusted_app:s0:c107,c256,c512,c768) Found mapper/minigbm_upstream in device VINTF manifest.
+[  623.996605][  T272] type=1400 audit(1797919575.166:587): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  624.020062][  T272] logd: HexToBytes: Invalid size: 11
+[  624.029342][  T272] type=1400 audit(1797919575.166:588): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  624.092536][  T272] logd: HexToBytes: Invalid size: 11
+[  624.325103][  T260] servicemanager: Caller(pid=7561,uid=1000,sid=u:r:system_server:s0) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+[  624.393692][  T260] servicemanager: Caller(pid=7561,uid=1000,sid=u:r:system_server:s0) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+[  624.417220][  T260] servicemanager: Caller(pid=7561,uid=1000,sid=u:r:system_server:s0) Found mapper/minigbm_upstream in device VINTF manifest.
+[  625.137719][    T1] init: processing action (sys.boot_completed=1) from (/system/etc/init/hw/init.rc:1298)
+[  625.158406][    T1] init: starting service 'exec 45 (/bin/rm -rf /data/per_boot)'...
+[  625.232940][    T1] init: ... started service 'exec 45 (/bin/rm -rf /data/per_boot)' has pid 8838
+[  625.246477][    T1] init: SVC_EXEC service 'exec 45 (/bin/rm -rf /data/per_boot)' pid 8838 (uid 1000 gid 1000+0 context default) started; waiting...
+[  625.263371][    T1] init: Command 'exec - system system -- /bin/rm -rf /data/per_boot' action=sys.boot_completed=1 (/system/etc/init/hw/init.rc:1301) took 106ms and succeeded
+[  625.359621][  T272] type=1400 audit(1797919576.526:589): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  625.395620][  T272] logd: HexToBytes: Invalid characters: ", p
+[  625.528936][    T1] init: Service 'exec 45 (/bin/rm -rf /data/per_boot)' (pid 8838) exited with status 0 waiting took 0.337000 seconds
+[  625.537471][    T1] init: Sending SIGKILL to service 'exec 45 (/bin/rm -rf /data/per_boot)' (pid 8838) process group...
+[  625.552771][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_1000/pid_8838
+[  625.589563][    T1] init: Encryption policy of /data/per_boot set to e2217b92e279b96604642cb9bb08bc22 v2 modes 1/4 flags 0x2
+[  625.599748][    T1] init: processing action (sys.boot_completed=1) from (/system/etc/init/atrace.rc:560)
+[  625.612546][    T1] init: processing action (sys.boot_completed=1) from (/system/etc/init/dmesgd.rc:4)
+[  625.626808][    T1] init: processing action (sys.boot_completed=1) from (/system/etc/init/evgrab.rc:1)
+[  625.639732][    T1] init: Command 'start phh_evgrab' action=sys.boot_completed=1 (/system/etc/init/evgrab.rc:2) took 0ms and failed: service phh_evgrab not found
+[  625.655789][    T1] init: processing action (sys.boot_completed=1) from (/system/etc/init/flags_health_check.rc:7)
+[  625.668377][    T1] init: processing action (sys.boot_completed=1) from (/system/etc/init/init-mmd-prop.rc:1)
+[  625.679783][    T1] init: processing action (sys.boot_completed=1) from (/system/etc/init/lmkd.rc:13)
+[  625.690641][    T1] init: starting service 'exec 46 (/system/bin/lmkd --boot_completed)'...
+[  625.715503][    T1] init: ... started service 'exec 46 (/system/bin/lmkd --boot_completed)' has pid 8852
+[  625.724803][    T1] init: processing action (sys.boot_completed=1) from (/system/etc/init/logd.rc:34)
+[  625.732249][    T1] init: starting service 'logd-auditctl'...
+[  625.770780][    T1] init: ... started service 'logd-auditctl' has pid 8853
+[  625.777896][    T1] init: processing action (sys.boot_completed=1) from (/system/etc/init/mtk-sms-fwk-ready.rc:1)
+[  625.787775][    T1] init: starting service 'exec 47 (/system/bin/mtk-sms-fwk-ready slot1)'...
+[  625.792167][  T272] type=1400 audit(1797919576.946:590): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  625.811461][    T1] init: ... started service 'exec 47 (/system/bin/mtk-sms-fwk-ready slot1)' has pid 8856
+[  625.825721][  T272] logd: HexToBytes: Invalid size: 11
+[  625.827543][    T1] init: SVC_EXEC service 'exec 47 (/system/bin/mtk-sms-fwk-ready slot1)' pid 8856 (uid 0 gid 0+0 context u:r:phhsu_daemon:s0) started; waiting...
+[  625.863840][    T1] init: Command 'exec u:r:phhsu_daemon:s0 root -- /system/bin/mtk-sms-fwk-ready slot1' action=sys.boot_completed=1 (/system/etc/init/mtk-sms-fwk-ready.rc:2) took 76ms and succeeded
+[  626.045411][    T1] init: Service 'logd-auditctl' (pid 8853) exited with status 0 oneshot service took 0.299000 seconds in background
+[  626.070415][    T1] init: Sending SIGKILL to service 'logd-auditctl' (pid 8853) process group...
+[  626.094390][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_1036/pid_8853
+[  626.119633][    T1] init: Service 'exec 46 (/system/bin/lmkd --boot_completed)' (pid 8852) exited with status 255 oneshot service took 0.415000 seconds in background
+[  626.134152][  T272] type=1400 audit(1797919577.302:591): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  626.147426][    T1] init: Sending SIGKILL to service 'exec 46 (/system/bin/lmkd --boot_completed)' (pid 8852) process group...
+[  626.157345][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_0/pid_8852
+[  626.165154][    T1] init: Service 'exec 47 (/system/bin/mtk-sms-fwk-ready slot1)' (pid 8856) exited with status 0 waiting took 0.362000 seconds
+[  626.178449][    T1] init: Sending SIGKILL to service 'exec 47 (/system/bin/mtk-sms-fwk-ready slot1)' (pid 8856) process group...
+[  626.188619][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_0/pid_8856
+[  626.204924][    T1] init: starting service 'exec 48 (/system/bin/mtk-sms-fwk-ready slot2)'...
+[  626.210581][  T272] logd: HexToBytes: Invalid size: 11
+[  626.210856][  T272] type=1400 audit(1797919577.326:592): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  626.318158][  T272] logd: HexToBytes: Invalid characters: ", p
+[  626.329533][    T1] init: ... started service 'exec 48 (/system/bin/mtk-sms-fwk-ready slot2)' has pid 8859
+[  626.351494][    T1] init: SVC_EXEC service 'exec 48 (/system/bin/mtk-sms-fwk-ready slot2)' pid 8859 (uid 0 gid 0+0 context u:r:phhsu_daemon:s0) started; waiting...
+[  626.391470][    T1] init: Command 'exec u:r:phhsu_daemon:s0 root -- /system/bin/mtk-sms-fwk-ready slot2' action=sys.boot_completed=1 (/system/etc/init/mtk-sms-fwk-ready.rc:3) took 186ms and succeeded
+[  626.588408][  T272] type=1400 audit(1797919577.758:593): avc:  denied  { write } for  comm="logcat" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:logpersist:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  626.623254][  T272] logd: HexToBytes: Invalid characters: ", p
+[  626.645739][    T1] init: Service 'exec 48 (/system/bin/mtk-sms-fwk-ready slot2)' (pid 8859) exited with status 0 waiting took 0.420000 seconds
+[  626.653407][    T1] init: Sending SIGKILL to service 'exec 48 (/system/bin/mtk-sms-fwk-ready slot2)' (pid 8859) process group...
+[  626.668149][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_0/pid_8859
+[  626.684756][    T1] init: processing action (sys.boot_completed=1) from (/system/etc/init/phh-ota.rc:11)
+[  626.696539][    T1] init: starting service 'exec 49 (/system/bin/phh-ota delete-other-slot)'...
+[  626.748870][    T1] init: ... started service 'exec 49 (/system/bin/phh-ota delete-other-slot)' has pid 8863
+[  626.758302][    T1] init: SVC_EXEC service 'exec 49 (/system/bin/phh-ota delete-other-slot)' pid 8863 (uid 0 gid 0+0 context u:r:phhsu_daemon:s0) started; waiting...
+[  626.781623][    T1] init: Command 'exec u:r:phhsu_daemon:s0 root -- /system/bin/phh-ota delete-other-slot' action=sys.boot_completed=1 (/system/etc/init/phh-ota.rc:12) took 84ms and succeeded
+[  627.004938][    T1] init: Service 'exec 49 (/system/bin/phh-ota delete-other-slot)' (pid 8863) exited with status 0 waiting took 0.278000 seconds
+[  627.018210][    T1] init: Sending SIGKILL to service 'exec 49 (/system/bin/phh-ota delete-other-slot)' (pid 8863) process group...
+[  627.033418][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_0/pid_8863
+[  627.049739][    T1] init: processing action (sys.boot_completed=1) from (/system/etc/init/profcollectd.rc:28)
+[  627.060814][    T1] init: starting service 'profcollectctl_set_property'...
+[  627.101838][ T8869] selinux: SELinux: Skipping restorecon on directory(/data/system_ce/0)
+[  627.124912][ T8871] selinux: SELinux: Skipping restorecon on directory(/data/vendor_ce/0)
+[  627.145654][ T8872] selinux: SELinux: Skipping restorecon on directory(/data/misc_ce/0)
+[  627.214649][  T263] logd: Skipping entries from slow reader, pid 3392, fd 14, from LogBuffer::Prune()
+[  627.340401][    T1] init: ... started service 'profcollectctl_set_property' has pid 8870
+[  627.349981][    T1] init: Command 'start profcollectctl_set_property' action=sys.boot_completed=1 (/system/etc/init/profcollectd.rc:29) took 292ms and succeeded
+[  627.369243][    T1] init: processing action (sys.boot_completed=1) from (/system/etc/init/slsi-booted.rc:1)
+[  627.379391][    T1] init: starting service 'exec 50 (/system/bin/slsi-booted)'...
+[  627.426762][    T1] init: ... started service 'exec 50 (/system/bin/slsi-booted)' has pid 8876
+[  627.435535][  T272] type=1400 audit(1797919578.594:594): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  627.443377][    T1] init: SVC_EXEC service 'exec 50 (/system/bin/slsi-booted)' pid 8876 (uid 0 gid 0+0 context u:r:phhsu_daemon:s0) started; waiting...
+[  627.473582][    T1] init: Command 'exec u:r:phhsu_daemon:s0 root -- /system/bin/slsi-booted' action=sys.boot_completed=1 (/system/etc/init/slsi-booted.rc:2) took 94ms and succeeded
+[  627.592908][  T272] logd: HexToBytes: Invalid size: 11
+[  627.599978][  T272] type=1400 audit(1797919578.602:595): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  627.653186][  T260] SELinux: avc:  denied  { find } for pid=8143 uid=1000 name=vendor.qti.hardware.radio.am.IQcRilAudio/slot1 scontext=u:r:system_app:s0 tcontext=u:object_r:default_android_service:s0 tclass=service_manager permissive=1
+[  627.799405][    T1] init: Service 'exec 50 (/system/bin/slsi-booted)' (pid 8876) exited with status 0 waiting took 0.397000 seconds
+[  627.811630][    T1] init: Sending SIGKILL to service 'exec 50 (/system/bin/slsi-booted)' (pid 8876) process group...
+[  627.821793][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_0/pid_8876
+[  627.838712][    T1] init: processing action (sys.boot_completed=1) from (/system/etc/init/vndk.rc:23)
+[  627.846380][    T1] init: Command 'start phh_on_boot' action=sys.boot_completed=1 (/system/etc/init/vndk.rc:24) took 0ms and failed: service phh_on_boot not found
+[  627.868273][    T1] init: Command 'start power_mode_monitor' action=sys.boot_completed=1 (/system/etc/init/vndk.rc:25) took 1ms and failed: service power_mode_monitor not found
+[  627.889513][    T1] init: processing action (sys.boot_completed=1) from (/vendor/etc/init/zz-harness-serial.rc:67)
+[  627.909793][    T1] init: File /system/bin/sh (labeled "u:object_r:shell_exec:s0") has incorrect label or no domain transition from u:r:init:s0 to another SELinux domain defined. Have you configured your service correctly? https://source.android.com/security/selinux/device-policy#label_new_services_and_address_denials
+[  627.991336][    T1] init: starting service 'harness-input-observe'...
+[  627.997596][  T272] logd: HexToBytes: Invalid size: 11
+[  628.102695][  T272] type=1400 audit(1797919579.270:596): avc:  denied  { execute_no_trans } for  comm="init" path="/system/bin/sh" dev="dm-2" ino=604 scontext=u:r:init:s0 tcontext=u:object_r:shell_exec:s0 tclass=file permissive=1
+[  628.104850][    T1] init: ... started service 'harness-input-observe' has pid 8889
+[  628.129136][    T1] init: Command 'start harness-input-observe' action=sys.boot_completed=1 (/vendor/etc/init/zz-harness-serial.rc:68) took 226ms and succeeded
+[  628.135423][  T272] logd: HexToBytes: Invalid characters: ", /
+[  628.148848][    T1] init: Service 'profcollectctl_set_property' (pid 8870) exited with status 0 oneshot service took 1.044000 seconds in background
+[  628.157164][    T1] init: Sending SIGKILL to service 'profcollectctl_set_property' (pid 8870) process group...
+[  628.165453][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_0/pid_8870
+[  628.179288][    T1] init: processing action (bootreceiver.enable=1 && dmesgd.start=1 && ro.product.cpu.abilist64=*) from (/system/etc/init/dmesgd.rc:12)
+[  628.189663][    T1] init: starting service 'dmesgd'...
+[  628.285888][    T1] init: ... started service 'dmesgd' has pid 8891
+[  628.303458][    T1] init: Command 'start dmesgd' action=bootreceiver.enable=1 && dmesgd.start=1 && ro.product.cpu.abilist64=* (/system/etc/init/dmesgd.rc:13) took 115ms and succeeded
+[  628.352981][    T1] init: processing action (sys.user.0.ce_available=true) from (/system/etc/init/wifi.rc:21)
+[  628.385107][    T1] selinux: SELinux: Skipping restorecon on directory(/data/misc_ce/0/apexdata/com.android.wifi)
+[  628.412584][    T1] init: Service 'harness-input-observe' (pid 8889) exited with status 0 oneshot service took 0.361000 seconds in background
+[  628.427308][    T1] init: Sending SIGKILL to service 'harness-input-observe' (pid 8889) process group...
+[  628.446307][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_0/pid_8889
+[  628.769458][  T272] type=1400 audit(1797919579.938:597): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  628.839566][  T272] logd: HexToBytes: Invalid characters: ", p
+[  629.001879][  T263] logd: Skipping entries from slow reader, pid 3392, fd 14, from LogBuffer::Prune()
+[  629.084651][ T8817] apexd: destroyCeSnapshotsNotSpecified() received by ApexService user_id : 0 retain_rollback_ids : []
+[  630.254581][  T272] type=1400 audit(1797919581.422:598): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  630.283839][  T272] logd: HexToBytes: Invalid size: 11
+[  630.294807][  T272] type=1400 audit(1797919581.422:599): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  630.330119][  T272] logd: HexToBytes: Invalid size: 11
+[  630.344688][  T272] type=1400 audit(1797919581.446:600): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  630.366697][  T272] logd: HexToBytes: Invalid characters: ", p
+[  631.456602][  T272] type=1400 audit(1797919582.622:601): avc:  denied  { write } for  comm="logcat" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:logpersist:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  631.486725][  T272] logd: HexToBytes: Invalid characters: ", p
+[  631.616533][  T272] type=1400 audit(1797919582.786:602): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  631.651359][  T272] logd: HexToBytes: Invalid size: 11
+[  631.669293][  T272] type=1400 audit(1797919582.786:603): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  631.687468][  T272] logd: HexToBytes: Invalid size: 11
+[  631.697828][  T272] type=1400 audit(1797919582.810:604): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  631.715374][  T272] logd: HexToBytes: Invalid characters: ", p
+[  632.069991][  T263] logd: Skipping entries from slow reader, pid 3392, fd 14, from LogBuffer::Prune()
+[  634.052615][  T272] type=1400 audit(1797919585.218:605): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  634.082641][  T272] logd: HexToBytes: Invalid size: 11
+[  634.096028][  T272] type=1400 audit(1797919585.218:606): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  634.115582][  T272] logd: HexToBytes: Invalid size: 11
+[  634.234823][  T272] type=1400 audit(1797919585.402:607): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  634.255605][  T272] logd: HexToBytes: Invalid characters: ", p
+[  634.658745][    T1] init: Sending SIGKILL to service 'idmap2d' (pid 8781) process group...
+[  634.700985][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_1000/pid_8781
+[  634.714855][    T1] init: Control message: Processed ctl.stop for 'idmap2d' from pid: 7561 (system_server)
+[  634.729913][    T1] init: Service 'idmap2d' (pid 8781) received SIGKILL
+[  634.743513][    T1] init: Sending SIGKILL to service 'idmap2d' (pid 8781) process group...
+[  634.755837][    T1] libprocessgroup: Failed to write 1 to /sys/fs/cgroup/system/uid_1000/pid_8781/cgroup.kill: No such file or directory
+[  634.763345][    T1] libprocessgroup: Failed to open /sys/fs/cgroup/system/uid_1000/pid_8781/cgroup.procs: No such file or directory
+[  635.234609][    T1] init: Service 'dmesgd' (pid 8891) exited with status 0 oneshot service took 7.027000 seconds in background
+[  635.252150][    T1] init: Sending SIGKILL to service 'dmesgd' (pid 8891) process group...
+[  635.267599][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_1086/pid_8891
+[  635.315967][  T263] logd: Skipping entries from slow reader, pid 3392, fd 14, from LogBuffer::Prune()
+[  636.802044][  T272] type=1400 audit(1797919587.970:608): avc:  denied  { write } for  comm="logcat" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:logpersist:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  636.819474][  T272] logd: HexToBytes: Invalid characters: ", p
+[  636.828373][  T272] type=1400 audit(1797919587.978:609): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  636.840454][  T272] logd: HexToBytes: Invalid characters: ", p
+[  637.181193][  T263] logd: Skipping entries from slow reader, pid 3392, fd 14, from LogBuffer::Prune()
+[  637.292087][  T260] servicemanager: Caller(pid=8921,uid=10147,sid=u:r:mediaprovider_app:s0:c147,c256,c512,c768) Found android.hardware.media.c2.IComponentStore/software in framework VINTF manifest.
+[  638.821192][  T260] servicemanager: Notifying apexservice they don't (previously: do) have clients when we now have no record of a client
+[  638.845714][ T8817] libbinder.AidlLazyServiceRegistrar: Process has 0 (of 1 available) client(s) in use after notification apexservice has clients: 0
+[  638.867442][ T8817] libbinder.AidlLazyServiceRegistrar: Trying to shut down the service. No clients in use for any service in process.
+[  638.884329][  T260] servicemanager: Caller(pid=8744,uid=0,sid=u:r:apexd:s0) Unregistering apexservice
+[  638.896002][  T260] libbinder.BpBinder: onLastStrongRef automatically unlinking death recipients for descriptor: '(not cached)'
+[  638.917342][ T8817] libbinder.AidlLazyServiceRegistrar: Unregistered all clients and exiting
+[  638.966545][    T1] init: Service 'apexd' (pid 8744) exited with status 0 oneshot service took 17.357000 seconds in background
+[  638.977771][    T1] init: Sending SIGKILL to service 'apexd' (pid 8744) process group...
+[  638.989537][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_0/pid_8744
+[  639.861866][  T260] servicemanager: Caller(pid=9022,uid=1000,sid=u:r:system_app:s0) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+[  639.899278][  T260] servicemanager: Caller(pid=9022,uid=1000,sid=u:r:system_app:s0) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+[  639.925617][  T260] servicemanager: Caller(pid=9022,uid=1000,sid=u:r:system_app:s0) Found mapper/minigbm_upstream in device VINTF manifest.
+[  640.124169][  T272] type=1400 audit(1797919591.290:610): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  640.180265][  T272] logd: HexToBytes: Invalid size: 11
+[  640.195478][  T272] type=1400 audit(1797919591.298:611): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  640.219575][  T272] logd: HexToBytes: Invalid size: 11
+[  640.232223][  T272] type=1400 audit(1797919591.330:612): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  640.261599][  T272] logd: HexToBytes: Invalid characters: ", p
+[  640.937660][  T272] type=1400 audit(1797919592.106:613): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  640.971999][  T272] logd: HexToBytes: Invalid size: 11
+[  641.080874][  T272] type=1400 audit(1797919592.250:614): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  641.107534][  T272] logd: HexToBytes: Invalid size: 11
+[  641.127027][  T272] type=1400 audit(1797919592.294:615): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  641.150134][  T272] logd: HexToBytes: Invalid characters: ", p
+[  642.214342][  T272] type=1400 audit(1797919593.382:616): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  642.239982][  T272] logd: HexToBytes: Invalid size: 11
+[  642.265531][  T272] type=1400 audit(1797919593.382:617): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  642.312831][  T272] logd: HexToBytes: Invalid size: 11
+[  642.668205][  T272] type=1400 audit(1797919593.838:618): avc:  denied  { write } for  comm="logcat" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:logpersist:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  642.693245][  T272] logd: HexToBytes: Invalid characters: ", p
+[  642.704039][  T272] type=1400 audit(1797919593.854:619): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  642.731828][  T272] logd: HexToBytes: Invalid characters: ", p
+[  643.463621][  T272] type=1400 audit(1797919594.630:620): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  643.483897][  T272] logd: HexToBytes: Invalid size: 11
+[  643.500456][  T272] type=1400 audit(1797919594.634:621): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  643.523719][  T272] logd: HexToBytes: Invalid size: 11
+[  643.534734][  T272] type=1400 audit(1797919594.666:622): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  643.557511][  T272] logd: HexToBytes: Invalid characters: ", p
+[  644.476400][  T272] type=1400 audit(1797919595.646:623): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  644.497183][  T272] logd: HexToBytes: Invalid size: 11
+[  644.505823][  T272] type=1400 audit(1797919595.646:624): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  644.530057][  T272] logd: HexToBytes: Invalid size: 11
+[  644.540009][  T272] type=1400 audit(1797919595.662:625): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  644.564916][  T272] logd: HexToBytes: Invalid characters: ", p
+[  644.790516][  T272] type=1400 audit(1797919595.958:626): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  644.805414][  T272] logd: HexToBytes: Invalid size: 11
+[  644.815542][  T272] type=1400 audit(1797919595.974:627): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  644.839444][  T272] logd: HexToBytes: Invalid size: 11
+[  644.847847][  T272] type=1400 audit(1797919595.994:628): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  644.867693][  T272] logd: HexToBytes: Invalid characters: ", p
+[  646.204698][  T263] logd: Skipping entries from slow reader, pid 3392, fd 14, from LogBuffer::Prune()
+[  646.225121][  T263] logd: Skipping entries from slow reader, pid 3392, fd 14, from LogBuffer::Prune()
+[  646.496573][  T260] servicemanager: Caller(pid=9217,uid=1000,sid=u:r:system_app:s0) Could not find vendor.lineage.touch.ITouchscreenGesture/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  646.563280][  T260] servicemanager: Caller(pid=9217,uid=1000,sid=u:r:system_app:s0) Could not find vendor.lineage.touch.IKeyDisabler/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  646.592818][  T260] servicemanager: Caller(pid=9217,uid=1000,sid=u:r:system_app:s0) Could not find vendor.lineage.touch.IKeySwapper/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  647.544171][  T272] type=1400 audit(1797919598.714:629): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  647.564984][  T272] logd: HexToBytes: Invalid size: 11
+[  647.576135][  T272] type=1400 audit(1797919598.714:630): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  647.594896][  T272] logd: HexToBytes: Invalid size: 11
+[  647.605080][  T272] type=1400 audit(1797919598.730:631): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  647.623389][  T272] logd: HexToBytes: Invalid characters: ", p
+[  647.699184][  T272] type=1400 audit(1797919598.866:632): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  647.726785][  T272] logd: HexToBytes: Invalid size: 11
+[  647.741720][  T272] type=1400 audit(1797919598.870:633): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  647.772433][  T272] logd: HexToBytes: Invalid size: 11
+[  648.099702][  T263] logd: Skipping entries from slow reader, pid 3392, fd 14, from LogBuffer::Prune()
+[  648.148428][  T263] logd: Skipping entries from slow reader, pid 3392, fd 14, from LogBuffer::Prune()
+[  648.304961][  T272] type=1400 audit(1797919599.474:634): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  648.327663][  T272] logd: HexToBytes: Invalid characters: ", p
+[  649.433458][  T272] type=1400 audit(1797919600.594:635): avc:  denied  { write } for  comm="logcat" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:logpersist:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  649.466672][  T272] logd: HexToBytes: Invalid characters: ", p
+[  650.627627][  T272] type=1400 audit(1797919601.794:636): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  650.652033][  T272] logd: HexToBytes: Invalid size: 11
+[  650.663698][  T272] type=1400 audit(1797919601.794:637): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  650.687417][  T272] logd: HexToBytes: Invalid size: 11
+[  650.974174][  T272] type=1400 audit(1797919602.142:638): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  650.991564][  T272] logd: HexToBytes: Invalid characters: ", p
+[  653.441707][  T272] type=1400 audit(1797919604.610:639): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  653.470246][  T272] logd: HexToBytes: Invalid size: 11
+[  653.479396][  T272] type=1400 audit(1797919604.626:640): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  653.496586][  T272] logd: HexToBytes: Invalid size: 11
+[  653.695472][  T272] type=1400 audit(1797919604.862:641): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  653.722764][  T272] logd: HexToBytes: Invalid characters: ", p
+[  655.193804][  T272] type=1400 audit(1797919606.362:642): avc:  denied  { write } for  comm="logcat" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:logpersist:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  655.210801][  T272] logd: HexToBytes: Invalid characters: ", p
+[  655.353193][  T272] type=1400 audit(1797919606.522:643): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  655.368766][  T272] logd: HexToBytes: Invalid size: 11
+[  655.380634][  T272] type=1400 audit(1797919606.522:644): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  655.408401][  T272] logd: HexToBytes: Invalid size: 11
+[  656.364294][  T272] type=1400 audit(1797919607.534:645): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  656.379361][  T272] logd: HexToBytes: Invalid characters: ", p
+[  656.657286][  T272] type=1400 audit(1797919607.826:646): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  656.675770][  T272] logd: HexToBytes: Invalid size: 11
+[  656.694053][  T272] type=1400 audit(1797919607.826:647): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  656.723877][  T272] logd: HexToBytes: Invalid size: 11
+[  656.739972][  T272] type=1400 audit(1797919607.854:648): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  656.764461][  T272] logd: HexToBytes: Invalid characters: ", p
+[  657.898118][  T272] type=1400 audit(1797919609.066:649): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  657.926281][  T272] logd: HexToBytes: Invalid size: 11
+[  657.939449][  T272] type=1400 audit(1797919609.066:650): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  657.963504][  T272] logd: HexToBytes: Invalid size: 11
+[  657.979658][  T272] type=1400 audit(1797919609.098:651): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  657.995620][  T272] logd: HexToBytes: Invalid characters: ", p
+[  659.453511][  T272] type=1400 audit(1797919610.622:652): avc:  denied  { write } for  comm="logcat" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:logpersist:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  659.470695][  T272] logd: HexToBytes: Invalid characters: ", p
+[  659.480732][  T272] type=1400 audit(1797919610.646:653): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  659.502733][  T272] logd: HexToBytes: Invalid characters: ", p
+[  659.519504][  T272] type=1400 audit(1797919610.646:654): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  659.542617][  T272] logd: HexToBytes: Invalid size: 11
+[  659.609442][  T272] type=1400 audit(1797919610.778:655): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  659.632069][  T272] logd: HexToBytes: Invalid size: 11
+[  661.115455][  T272] type=1400 audit(1797919612.282:656): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  661.136276][  T272] logd: HexToBytes: Invalid size: 11
+[  661.144265][  T272] type=1400 audit(1797919612.298:657): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  661.157896][  T272] logd: HexToBytes: Invalid size: 11
+[  661.167695][  T272] type=1400 audit(1797919612.334:658): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  661.184870][  T272] logd: HexToBytes: Invalid characters: ", p
+[  661.279903][  T263] logd: Skipping entries from slow reader, pid 3392, fd 14, from LogBuffer::Prune()
+[  661.305159][  T263] logd: Skipping entries from slow reader, pid 3392, fd 14, from LogBuffer::Prune()
+[  662.045527][  T272] type=1400 audit(1797919613.214:659): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  662.064394][  T272] logd: HexToBytes: Invalid size: 11
+[  662.076015][  T272] type=1400 audit(1797919613.214:660): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  662.090641][  T272] logd: HexToBytes: Invalid size: 11
+[  662.098850][  T272] type=1400 audit(1797919613.238:661): avc:  denied  { read } for  comm="printf" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  662.125394][  T272] logd: HexToBytes: Invalid characters: ", p
+[  663.129194][  T272] type=1400 audit(1797919614.298:662): avc:  denied  { write } for  comm="logcat" path="pipe:[37867]" dev="pipefs" ino=37867 scontext=u:r:logpersist:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  663.168126][  T272] logd: HexToBytes: Invalid characters: ", p
 
-eq=188 mono=548.975 utc=2026-12-22T05:53:49Z
-HEARTBEAT seq=189 mono=550.977 utc=2026-12-22T05:53:51Z
-HEARTBEAT seq=190 mono=552.979 utc=2026-12-22T05:53:53Z
-HEARTBEAT seq=191 mono=554.981 utc=2026-12-22T05:53:55Z
-HEARTBEAT seq=192 mono=556.983 utc=2026-12-22T05:53:57Z
-HEARTBEAT seq=193 mono=558.985 utc=2026-12-22T05:53:59Z
-HEARTBEAT seq=194 mono=560.987 utc=2026-12-22T05:54:01Z
-HEARTBEAT seq=195 mono=562.989 utc=2026-12-22T05:54:03Z
-HEARTBEAT seq=196 mono=564.991 utc=2026-12-22T05:54:05Z
-HEARTBEAT seq=197 mono=566.993 utc=2026-12-22T05:54:07Z
-HEARTBEAT seq=198 mono=568.995 utc=2026-12-22T05:54:09Z
-HEARTBEAT seq=199 mono=571.177 utc=2026-12-22T05:54:11Z
-HEARTBEAT seq=200 mono=573.179 utc=2026-12-22T05:54:13Z
-HEARTBEAT seq=201 mono=575.181 utc=2026-12-22T05:54:15Z
-HEARTBEAT seq=202 mono=577.183 utc=2026-12-22T05:54:17Z
-HEARTBEAT seq=203 mono=579.186 utc=2026-12-22T05:54:19Z
-HEARTBEAT seq=204 mono=581.188 utc=2026-12-22T05:54:21Z
-HEARTBEAT seq=205 mono=583.190 utc=2026-12-22T05:54:23Z
-HEARTBEAT seq=206 mono=585.192 utc=2026-12-22T05:54:25Z
-HEARTBEAT seq=207 mono=587.194 utc=2026-12-22T05:54:27Z
-HEARTBEAT seq=208 mono=589.196 utc=2026-12-22T05:54:29Z
-HEARTBEAT seq=209 mono=591.198 utc=2026-12-22T05:54:31Z
-HEARTBEAT seq=210 mono=593.200 utc=2026-12-22T05:54:33Z
-HEARTBEAT seq=211 mono=595.202 utc=2026-12-22T05:54:35Z
-HEARTBEAT seq=212 mono=597.205 utc=2026-12-22T05:54:37Z
-HEARTBEAT seq=213 mono=599.207 utc=2026-12-22T05:54:39Z
-HEARTBEAT seq=214 mono=601.209 utc=2026-12-22T05:54:41Z
-HEARTBEAT seq=215 mono=603.211 utc=2026-12-22T05:54:43Z
-HEARTBEAT seq=216 mono=605.213 utc=2026-12-22T05:54:45Z
-HEARTBEAT seq=217 mono=607.215 utc=2026-12-22T05:54:47Z
-HEARTBEAT seq=218 mono=609.217 utc=2026-12-22T05:54:49Z
-HEARTBEAT seq=219 mono=611.219 utc=2026-12-22T05:54:51Z
-HEARTBEAT seq=220 mono=613.222 utc=2026-12-22T05:54:53Z
-HEARTBEAT seq=221 mono=615.224 utc=2026-12-22T05:54:55Z
-HEARTBEAT seq=222 mono=617.226 utc=2026-12-22T05:54:57Z
-HEARTBEAT seq=223 mono=619.228 utc=2026-12-22T05:54:59Z
-HEARTBEAT seq=224 mono=621.230 utc=2026-12-22T05:55:01Z
-HEARTBEAT seq=225 mono=623.308 utc=2026-12-22T05:55:03Z
+:55:03Z
 HEARTBEAT seq=226 mono=625.310 utc=2026-12-22T05:55:05Z
 HEARTBEAT seq=227 mono=627.637 utc=2026-12-22T05:55:07Z
 HEARTBEAT seq=228 mono=629.639 utc=2026-12-22T05:55:09Z
@@ -1807,3 +1764,40 @@ HEARTBEAT seq=539 mono=1254.913 utc=2026-12-22T06:05:34Z
 HEARTBEAT seq=540 mono=1256.915 utc=2026-12-22T06:05:36Z
 HEARTBEAT seq=541 mono=1258.920 utc=2026-12-22T06:05:38Z
 HEARTBEAT seq=542 mono=1260.922 utc=2026-12-22T06:05:40Z
+HEARTBEAT seq=543 mono=1262.926 utc=2026-12-22T06:05:42Z
+HEARTBEAT seq=544 mono=1264.928 utc=2026-12-22T06:05:44Z
+HEARTBEAT seq=545 mono=1266.930 utc=2026-12-22T06:05:46Z
+HEARTBEAT seq=546 mono=1268.932 utc=2026-12-22T06:05:48Z
+HEARTBEAT seq=547 mono=1270.935 utc=2026-12-22T06:05:50Z
+HEARTBEAT seq=548 mono=1272.939 utc=2026-12-22T06:05:52Z
+HEARTBEAT seq=549 mono=1274.942 utc=2026-12-22T06:05:54Z
+HEARTBEAT seq=550 mono=1276.945 utc=2026-12-22T06:05:56Z
+HEARTBEAT seq=551 mono=1278.953 utc=2026-12-22T06:05:58Z
+HEARTBEAT seq=552 mono=1280.957 utc=2026-12-22T06:06:00Z
+HEARTBEAT seq=553 mono=1282.960 utc=2026-12-22T06:06:03Z
+HEARTBEAT seq=554 mono=1284.963 utc=2026-12-22T06:06:05Z
+HEARTBEAT seq=555 mono=1286.966 utc=2026-12-22T06:06:07Z
+HEARTBEAT seq=556 mono=1288.969 utc=2026-12-22T06:06:09Z
+HEARTBEAT seq=557 mono=1290.970 utc=2026-12-22T06:06:11Z
+HEARTBEAT seq=558 mono=1292.974 utc=2026-12-22T06:06:13Z
+HEARTBEAT seq=559 mono=1294.976 utc=2026-12-22T06:06:15Z
+HEARTBEAT seq=560 mono=1296.982 utc=2026-12-22T06:06:17Z
+HEARTBEAT seq=561 mono=1298.984 utc=2026-12-22T06:06:19Z
+HEARTBEAT seq=562 mono=1300.986 utc=2026-12-22T06:06:21Z
+HEARTBEAT seq=563 mono=1302.988 utc=2026-12-22T06:06:23Z
+HEARTBEAT seq=564 mono=1304.991 utc=2026-12-22T06:06:25Z
+HEARTBEAT seq=565 mono=1306.993 utc=2026-12-22T06:06:27Z
+HEARTBEAT seq=566 mono=1308.995 utc=2026-12-22T06:06:29Z
+HEARTBEAT seq=567 mono=1310.998 utc=2026-12-22T06:06:31Z
+HEARTBEAT seq=568 mono=1313.001 utc=2026-12-22T06:06:33Z
+HEARTBEAT seq=569 mono=1315.006 utc=2026-12-22T06:06:35Z
+HEARTBEAT seq=570 mono=1317.009 utc=2026-12-22T06:06:37Z
+HEARTBEAT seq=571 mono=1319.012 utc=2026-12-22T06:06:39Z
+HEARTBEAT seq=572 mono=1321.014 utc=2026-12-22T06:06:41Z
+HEARTBEAT seq=573 mono=1323.016 utc=2026-12-22T06:06:43Z
+HEARTBEAT seq=574 mono=1325.018 utc=2026-12-22T06:06:45Z
+HEARTBEAT seq=575 mono=1327.021 utc=2026-12-22T06:06:47Z
+HEARTBEAT seq=576 mono=1329.029 utc=2026-12-22T06:06:49Z
+HEARTBEAT seq=577 mono=1331.031 utc=2026-12-22T06:06:51Z
+HEARTBEAT seq=578 mono=1333.034 utc=2026-12-22T06:06:53Z
+HEARTBEAT seq=579 mono=1335.036 utc=2026-12-22T06:06:55Z
