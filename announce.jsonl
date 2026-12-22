@@ -1,0 +1,1 @@
+{"action_id": "A-0001", "actor": "ins", "announce_utc": "2026-12-22T04:03:34Z", "announce_mono": 2234.469961726, "exact_command": "lane-start", "expected_effect": {"source": "serial-hvc1", "pattern": "boot_completed", "window_s": 900}, "reason": "STEP-03 control"}
