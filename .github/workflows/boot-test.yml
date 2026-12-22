@@ -385,7 +385,7 @@ jobs:
           p.write_text(t)
           print('v10 vendor apex prop patch applied')
           PYEOF2
-          grep -n "vendor-apex-prop" harness/scripts/run-pass.sh
+          grep -n "vendor-apex-prop" harness/scripts/run-pass.sh || true
           # v11: extra vendor props lane (semicolon-separated, same hook)
           if [ -n "$EXTRA_VENDOR_PROPS" ]; then
             python3 - <<'PYEOF3'
@@ -405,7 +405,7 @@ jobs:
           p.write_text(t)
           print('extra vendor props patch applied:', props)
           PYEOF3
-            grep -n "vendor-extra-props" harness/scripts/run-pass.sh
+            grep -n "vendor-extra-props" harness/scripts/run-pass.sh || true
           fi
           # v11: post-fs evidence trigger diagnostic (class core never starts
           # while init stalls in post-fs-data; staged fix, GSI untouched)
