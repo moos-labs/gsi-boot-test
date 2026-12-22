@@ -1,0 +1,85 @@
++ trap 'rc=$?; echo "FETCH-EXIT rc=$rc" >> /tmp/fetch-diag.txt; sleep 2; exit $rc' EXIT
++ echo 'variant=control extra_vendor_props=ro.vndk.version=34 evidence_trigger=none anr_mode=wait geom=tall1'
++ echo '- variant: control'
++ git clone https://github.com/ins-labs/nokia-3-2-lineageos-23-vanilla-stripped.git harness
+Cloning into 'harness'...
++ git -C harness checkout -q 192936c739ba60613437784393887e8b535dc987
+++ git -C harness rev-parse HEAD
+harness_head=192936c739ba60613437784393887e8b535dc987
++ echo harness_head=192936c739ba60613437784393887e8b535dc987
++ '[' control = control ']'
+++ git -C harness rev-parse HEAD
++ '[' 192936c739ba60613437784393887e8b535dc987 = 192936c739ba60613437784393887e8b535dc987 ']'
++ case "$EXTRA_VENDOR_PROPS" in
++ echo 'STEP03_GATE_PASS variant=control harness=192936c7 G-05 present'
++ git -C harness rev-parse HEAD
+++ git -C harness rev-parse HEAD
++ echo 'harness commit: 192936c739ba60613437784393887e8b535dc987'
++ grep -E '^(GSI_ASSET_SHA256|GSI_RAW_SHA256|VM_SHA256)=' harness/scripts/pins.env
++ sed -i -E 's/^([[:space:]]*)(VM_RELEASE|VM_SDK|VM_LINEAGE)=\$\((.*)\)$/\1\2=$(\3 || true)/' harness/scripts/run-pass.sh
++ grep -nE '(VM_RELEASE|VM_SDK|VM_LINEAGE)=' harness/scripts/run-pass.sh
++ true
++ sed -i 's/^seen=0$/seen=$(wc -l < "$LOG" 2>\/dev\/null || echo 0)/' harness/scripts/fail-fast.sh
++ grep -n '^seen=' harness/scripts/fail-fast.sh
++ python3 -
++ grep -n 'fail-fast-paused\|fail-fast-restarted' harness/scripts/run-pass.sh
++ python3 -
++ grep -n 'capture-window-protected\|fatal-after-boot-ignored\|BR_FAILED_REPLY' harness/scripts/fail-fast.sh
++ python3 -
++ grep -n vendor-apex-prop harness/scripts/run-pass.sh
++ true
++ '[' -n ro.vndk.version=34 ']'
++ python3 -
++ grep -n vendor-extra-props harness/scripts/run-pass.sh
++ true
++ '[' none = postfs ']'
++ '[' none = postfs-odsign-probe ']'
++ '[' none = postfs-odsign-probe ']'
++ '[' control = odsign-override ']'
++ '[' control = odsign-wrapper ']'
++ '[' control = odsign-ldpath ']'
++ '[' control = control ']'
++ rc=harness/scripts/harness-vendor/zz-harness-serial.rc
++ printf '%s\n' '' 'on init' '    export LD_LIBRARY_PATH /apex/com.android.os.statsd/lib64'
++ tail -4 harness/scripts/harness-vendor/zz-harness-serial.rc
++ '[' control = odsign-stop ']'
++ '[' control = ldpath-all ']'
++ '[' control = ldpath-core ']'
++ '[' control = ldpath-min ']'
++ '[' control = ldpath-sr ']'
++ '[' control = ldpath-si ']'
++ '[' control = ldpath-minvf ']'
++ '[' control = odsign-setenv ']'
++ '[' control = odsign-setenv-wide ']'
++ '[' control = win-capture-in-guest ']'
++ '[' control = win-control-in-guest ']'
++ '[' control = stability-in-guest ']'
++ '[' control = live-control-in-guest ']'
++ '[' control = interactive-live-control ']'
++ '[' control = win-capture-in-guest ']'
++ '[' control = win-control-in-guest ']'
++ '[' control = stability-in-guest ']'
++ '[' control = live-control-in-guest ']'
++ '[' control = interactive-live-control ']'
++ bash -n harness/scripts/run-pass.sh harness/scripts/fail-fast.sh
++ rc=0
++ echo 'FETCH-EXIT rc=0'
+FETCH-EXIT rc=0
++ sleep 2
++ exit 0
+
+HEARTBEAT seq=1 mono=130.577 utc=2026-12-22T05:46:50Z
+CANARY d414b530c9b24a97 actions
+HEARTBEAT seq=2 mono=132.579 utc=2026-12-22T05:46:52Z
+HEARTBEAT seq=3 mono=134.581 utc=2026-12-22T05:46:54Z
+HEARTBEAT seq=4 mono=136.583 utc=2026-12-22T05:46:56Z
+HEARTBEAT seq=5 mono=138.585 utc=2026-12-22T05:46:58Z
+HEARTBEAT seq=6 mono=140.591 utc=2026-12-22T05:47:00Z
+HEARTBEAT seq=7 mono=142.593 utc=2026-12-22T05:47:02Z
+HEARTBEAT seq=8 mono=144.595 utc=2026-12-22T05:47:04Z
+HEARTBEAT seq=9 mono=146.596 utc=2026-12-22T05:47:06Z
+HEARTBEAT seq=10 mono=148.598 utc=2026-12-22T05:47:08Z
+HEARTBEAT seq=11 mono=150.600 utc=2026-12-22T05:47:10Z
+HEARTBEAT seq=12 mono=152.602 utc=2026-12-22T05:47:12Z
+HEARTBEAT seq=13 mono=154.604 utc=2026-12-22T05:47:14Z
+HEARTBEAT seq=14 mono=156.606 utc=2026-12-22T05:47:16Z
