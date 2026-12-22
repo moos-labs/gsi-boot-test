@@ -122,6 +122,45 @@ Finished. Total time: 0.863s
 2026-12-22T05:54:14Z	partitions-deleted	base_or_recovery	31.145433
 2026-12-22T05:54:14Z hw-timeout-multiplier value=1 profile=off set_in=build.prop of the flashed experiment copy lab_only=yes ships=no
 2026-12-22T05:54:14Z	hw-timeout-multiplier	base_or_recovery	31.145433
+2026-12-22T05:54:44Z stream-gate-preflash stream-gate host=live guest=unknown restarts=0 checked_at=2026-12-22T05:54:44Z host:ok serial.log=527798B grew since the previous gate check (prev=329B), quiet in the last 30s qemu-host.log=4237B hvc-console.log=21763B qemu_pid=10132
+2026-12-22T05:54:44Z	stream-gate-preflash	base_or_recovery	31.145433
+2026-12-22T05:54:44Z flash-started gsi.img 2733260800 bytes, budget 1200s
+2026-12-22T05:54:44Z	flash-started	base_or_recovery	31.145433
+Resizing 'system'                                  OKAY [  0.033s]
+Sending sparse 'system' 1/10 (262116 KB)           OKAY [  3.033s]
+Writing 'system'                                   OKAY [  0.478s]
+Sending sparse 'system' 2/10 (262048 KB)           OKAY [  3.064s]
+Writing 'system'                                   OKAY [  1.190s]
+Sending sparse 'system' 3/10 (262060 KB)           OKAY [  3.016s]
+Writing 'system'                                   OKAY [  1.281s]
+Sending sparse 'system' 4/10 (261892 KB)           OKAY [  3.056s]
+Writing 'system'                                   OKAY [  1.305s]
+Sending sparse 'system' 5/10 (261925 KB)           OKAY [  3.038s]
+Writing 'system'                                   OKAY [  1.462s]
+Sending sparse 'system' 6/10 (262068 KB)           OKAY [  3.025s]
+Writing 'system'                                   OKAY [  1.207s]
+Sending sparse 'system' 7/10 (262032 KB)           OKAY [  3.032s]
+Writing 'system'                                   OKAY [  0.784s]
+Sending sparse 'system' 8/10 (262108 KB)           OKAY [  3.035s]
+Writing 'system'                                   OKAY [  1.504s]
+Sending sparse 'system' 9/10 (262040 KB)           OKAY [  3.056s]
+Writing 'system'                                   OKAY [  1.516s]
+Sending sparse 'system' 10/10 (243428 KB)          OKAY [  2.808s]
+Writing 'system'                                   OKAY [  1.747s]
+Finished. Total time: 47.918s
+2026-12-22T05:55:32Z flash-done
+2026-12-22T05:55:32Z	flash-done	base_or_recovery	109.127524
+2026-12-22T05:55:32Z clearing the bootloader control block in misc
+Erasing 'misc'                                     OKAY [  0.843s]
+Finished. Total time: 0.857s
+2026-12-22T05:55:33Z misc-bcb-cleared erased and re-flashed a zeroed block; partition-type:misc: raw Finished. Total time: 0.005s 
+2026-12-22T05:55:33Z	misc-bcb-cleared	base_or_recovery	110.047199
+2026-12-22T05:55:33Z misc-cleared
+2026-12-22T05:55:33Z	misc-cleared	base_or_recovery	110.047199
+Rebooting                                          OKAY [  0.004s]
+Finished. Total time: 0.004s
+2026-12-22T05:55:33Z rebooted-into-image
+2026-12-22T05:55:33Z	rebooted-into-image	flashed_image	110.077917
 
 HEARTBEAT seq=1 mono=130.577 utc=2026-12-22T05:46:50Z
 CANARY d414b530c9b24a97 qemu
@@ -347,3 +386,38 @@ HEARTBEAT seq=210 mono=593.201 utc=2026-12-22T05:54:33Z
 HEARTBEAT seq=211 mono=595.204 utc=2026-12-22T05:54:35Z
 HEARTBEAT seq=212 mono=597.206 utc=2026-12-22T05:54:37Z
 HEARTBEAT seq=213 mono=599.208 utc=2026-12-22T05:54:39Z
+HEARTBEAT seq=214 mono=601.210 utc=2026-12-22T05:54:41Z
+HEARTBEAT seq=215 mono=603.212 utc=2026-12-22T05:54:43Z
+HEARTBEAT seq=216 mono=605.214 utc=2026-12-22T05:54:45Z
+HEARTBEAT seq=217 mono=607.217 utc=2026-12-22T05:54:47Z
+HEARTBEAT seq=218 mono=609.218 utc=2026-12-22T05:54:49Z
+HEARTBEAT seq=219 mono=611.221 utc=2026-12-22T05:54:51Z
+HEARTBEAT seq=220 mono=613.223 utc=2026-12-22T05:54:53Z
+HEARTBEAT seq=221 mono=615.225 utc=2026-12-22T05:54:55Z
+HEARTBEAT seq=222 mono=617.227 utc=2026-12-22T05:54:57Z
+HEARTBEAT seq=223 mono=619.229 utc=2026-12-22T05:54:59Z
+HEARTBEAT seq=224 mono=621.307 utc=2026-12-22T05:55:01Z
+HEARTBEAT seq=225 mono=623.309 utc=2026-12-22T05:55:03Z
+HEARTBEAT seq=226 mono=625.636 utc=2026-12-22T05:55:05Z
+HEARTBEAT seq=227 mono=627.638 utc=2026-12-22T05:55:07Z
+HEARTBEAT seq=228 mono=629.806 utc=2026-12-22T05:55:09Z
+HEARTBEAT seq=229 mono=632.078 utc=2026-12-22T05:55:12Z
+HEARTBEAT seq=230 mono=634.467 utc=2026-12-22T05:55:14Z
+HEARTBEAT seq=231 mono=636.470 utc=2026-12-22T05:55:16Z
+HEARTBEAT seq=232 mono=638.472 utc=2026-12-22T05:55:18Z
+HEARTBEAT seq=233 mono=640.474 utc=2026-12-22T05:55:20Z
+HEARTBEAT seq=234 mono=642.796 utc=2026-12-22T05:55:22Z
+HEARTBEAT seq=235 mono=644.799 utc=2026-12-22T05:55:24Z
+HEARTBEAT seq=236 mono=647.117 utc=2026-12-22T05:55:27Z
+HEARTBEAT seq=237 mono=649.348 utc=2026-12-22T05:55:29Z
+HEARTBEAT seq=238 mono=651.607 utc=2026-12-22T05:55:31Z
+HEARTBEAT seq=239 mono=653.748 utc=2026-12-22T05:55:33Z
+HEARTBEAT seq=240 mono=655.750 utc=2026-12-22T05:55:35Z
+HEARTBEAT seq=241 mono=657.752 utc=2026-12-22T05:55:37Z
+HEARTBEAT seq=242 mono=659.754 utc=2026-12-22T05:55:39Z
+HEARTBEAT seq=243 mono=661.756 utc=2026-12-22T05:55:41Z
+HEARTBEAT seq=244 mono=663.758 utc=2026-12-22T05:55:43Z
+HEARTBEAT seq=245 mono=665.760 utc=2026-12-22T05:55:45Z
+HEARTBEAT seq=246 mono=667.762 utc=2026-12-22T05:55:47Z
+HEARTBEAT seq=247 mono=669.764 utc=2026-12-22T05:55:49Z
+HEARTBEAT seq=248 mono=671.767 utc=2026-12-22T05:55:51Z
