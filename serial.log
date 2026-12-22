@@ -1,531 +1,4 @@
- servicemanager: Caller(pid=570,uid=1000,sid=u:r:surfaceflinger:s0) Found mapper/minigbm_upstream in device VINTF manifest.
-[   64.185040][  T234] servicemanager: Caller(pid=632,uid=1046,sid=u:r:mediaswcodec:s0) Found android.hardware.media.c2.IComponentStore/software in framework VINTF manifest.
-[   64.206662][  T234] servicemanager: Caller(pid=632,uid=1046,sid=u:r:mediaswcodec:s0) Found android.hardware.media.c2.IComponentStore/software in framework VINTF manifest.
-[   64.232401][  T234] servicemanager: Caller(pid=632,uid=1046,sid=u:r:mediaswcodec:s0) Could not find android.hardware.media.c2.IComponentStore/default in the VINTF manifest. No alternative instances declared in VINTF.
-[   64.280996][  T234] servicemanager: Caller(pid=570,uid=1000,sid=u:r:surfaceflinger:s0) Found android.hardware.graphics.composer3.IComposer/default in device VINTF manifest.
-[   64.327640][  T234] servicemanager: Caller(pid=557,uid=1041,sid=u:r:audioserver:s0) Found android.hardware.audio.effect.IFactory/default in device VINTF manifest.
-[   64.347720][  T234] servicemanager: Caller(pid=557,uid=1041,sid=u:r:audioserver:s0) Found android.hardware.audio.core.IModule/default in device VINTF manifest.
-[   64.363698][  T234] servicemanager: Caller(pid=532,uid=1000,sid=u:r:hal_graphics_composer_default:s0) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
-[   64.390467][  T234] servicemanager: Caller(pid=532,uid=1000,sid=u:r:hal_graphics_composer_default:s0) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
-[   64.406100][  T234] servicemanager: Caller(pid=612,uid=1047,sid=u:r:cameraserver:s0) Found android.frameworks.cameraservice.service.ICameraService/default in framework VINTF manifest.
-[   64.421315][  T234] servicemanager: Caller(pid=532,uid=1000,sid=u:r:hal_graphics_composer_default:s0) Found mapper/minigbm_upstream in device VINTF manifest.
-[   64.430461][  T234] servicemanager: Caller(pid=612,uid=1047,sid=u:r:cameraserver:s0) Found android.frameworks.cameraservice.service.ICameraService/default in framework VINTF manifest.
-[   64.450212][  T234] servicemanager: Caller(pid=557,uid=1041,sid=u:r:audioserver:s0) Found android.system.suspend.ISystemSuspend/default in framework VINTF manifest.
-[   64.706769][  T245] type=1400 audit(64.656:55): avc:  denied  { open } for  comm="surfaceflinger" path="/dev/__properties__/u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=398 scontext=u:r:surfaceflinger:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=1
-[   64.725872][  T245] logd: HexToBytes: Invalid size: 55
-[   64.735254][  T245] type=1400 audit(64.656:56): avc:  denied  { getattr } for  comm="surfaceflinger" path="/dev/__properties__/u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=398 scontext=u:r:surfaceflinger:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=1
-[   64.748775][  T245] logd: HexToBytes: Invalid size: 55
-[   64.756268][  T245] type=1400 audit(64.656:57): avc:  denied  { map } for  comm="surfaceflinger" path="/dev/__properties__/u:object_r:vendor_default_prop:s0" dev="tmpfs" ino=398 scontext=u:r:surfaceflinger:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=file permissive=1
-[   64.769925][  T245] logd: HexToBytes: Invalid size: 55
-[   64.839870][    T1] init: starting service 'bootanim'...
-[   64.886313][    T1] init: ... started service 'bootanim' has pid 690
-[   64.894378][    T1] init: Control message: Processed ctl.start for 'bootanim' from pid: 570 (/system/bin/surfaceflinger)
-[   65.071654][  T234] servicemanager: Caller(pid=557,uid=1041,sid=u:r:audioserver:s0) Found android.hardware.audio.effect.IFactory/default in device VINTF manifest.
-[   65.088935][  T234] servicemanager: Caller(pid=557,uid=1041,sid=u:r:audioserver:s0) Found android.hardware.audio.core.IModule/default in device VINTF manifest.
-[   65.119974][  T234] servicemanager: Caller(pid=557,uid=1041,sid=u:r:audioserver:s0) Since 'activity' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
-[   65.140026][    T1] init: Control message: Could not find 'aidl/activity' for ctl.interface_start from pid: 234 (/system/bin/servicemanager)
-[   65.148204][  T709] servicemanager: Caller(pid=557,uid=1041,sid=u:r:audioserver:s0) Tried to start aidl service activity as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
-[   66.139525][  T234] servicemanager: Caller(pid=557,uid=1041,sid=u:r:audioserver:s0) Since 'activity' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
-[   66.166368][    T1] init: Control message: Could not find 'aidl/activity' for ctl.interface_start from pid: 234 (/system/bin/servicemanager)
-[   66.182530][  T713] servicemanager: Caller(pid=557,uid=1041,sid=u:r:audioserver:s0) Tried to start aidl service activity as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
-[   66.410922][  T234] servicemanager: Caller(pid=690,uid=1003,sid=u:r:bootanim:s0) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
-[   66.432758][  T234] servicemanager: Caller(pid=690,uid=1003,sid=u:r:bootanim:s0) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
-[   66.450163][  T234] servicemanager: Caller(pid=690,uid=1003,sid=u:r:bootanim:s0) Found mapper/minigbm_upstream in device VINTF manifest.
-[   67.164457][  T234] servicemanager: Caller(pid=557,uid=1041,sid=u:r:audioserver:s0) Since 'activity' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
-[   67.245105][    T1] init: Control message: Could not find 'aidl/activity' for ctl.interface_start from pid: 234 (/system/bin/servicemanager)
-[   67.254342][  T726] servicemanager: Caller(pid=557,uid=1041,sid=u:r:audioserver:s0) Tried to start aidl service activity as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
-[   68.188417][  T234] servicemanager: Caller(pid=557,uid=1041,sid=u:r:audioserver:s0) Since 'activity' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
-[   68.215407][    T1] init: Control message: Could not find 'aidl/activity' for ctl.interface_start from pid: 234 (/system/bin/servicemanager)
-[   68.225030][  T733] servicemanager: Caller(pid=557,uid=1041,sid=u:r:audioserver:s0) Tried to start aidl service activity as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
-[   69.214237][  T234] servicemanager: Caller(pid=557,uid=1041,sid=u:r:audioserver:s0) Since 'activity' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
-[   69.271185][    T1] init: Control message: Could not find 'aidl/activity' for ctl.interface_start from pid: 234 (/system/bin/servicemanager)
-[   69.279940][  T735] servicemanager: Caller(pid=557,uid=1041,sid=u:r:audioserver:s0) Tried to start aidl service activity as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
-[   70.248168][  T234] servicemanager: Caller(pid=557,uid=1041,sid=u:r:audioserver:s0) Since 'activity' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
-[   70.298515][    T1] init: Control message: Could not find 'aidl/activity' for ctl.interface_start from pid: 234 (/system/bin/servicemanager)
-[   70.311930][  T737] servicemanager: Caller(pid=557,uid=1041,sid=u:r:audioserver:s0) Tried to start aidl service activity as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
-[   71.273199][  T234] servicemanager: Caller(pid=557,uid=1041,sid=u:r:audioserver:s0) Since 'activity' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
-[   71.290277][    T1] init: Control message: Could not find 'aidl/activity' for ctl.interface_start from pid: 234 (/system/bin/servicemanager)
-[   71.305392][  T744] servicemanager: Caller(pid=557,uid=1041,sid=u:r:audioserver:s0) Tried to start aidl service activity as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
-[   72.290146][  T234] servicemanager: Caller(pid=557,uid=1041,sid=u:r:audioserver:s0) Since 'activity' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
-[   72.337821][    T1] init: Control message: Could not find 'aidl/activity' for ctl.interface_start from pid: 234 (/system/bin/servicemanager)
-[   72.357187][  T757] servicemanager: Caller(pid=557,uid=1041,sid=u:r:audioserver:s0) Tried to start aidl service activity as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
-[   72.704582][  T234] servicemanager: Notifying apexservice they do (previously: don't) have clients when service is guaranteed to be in use
-[   72.718375][  T496] apexd: getActivePackages received by ApexService
-[   72.718376][  T497] libbinder.AidlLazyServiceRegistrar: Process has 1 (of 1 available) client(s) in use after notification apexservice has clients: 1
-[   72.718526][  T497] libbinder.AidlLazyServiceRegistrar: Shutdown prevented by forcePersist override flag.
-[   72.986573][  T234] servicemanager: Caller(pid=738,uid=1000,sid=u:r:system_server:s0) Found android.hardware.power.stats.IPowerStats/default in device VINTF manifest.
-[   73.014076][  T234] servicemanager: Caller(pid=738,uid=1000,sid=u:r:system_server:s0) Found android.frameworks.stats.IStats/default in framework VINTF manifest.
-[   73.031609][  T234] servicemanager: Caller(pid=738,uid=1000,sid=u:r:system_server:s0) Found android.hardware.memtrack.IMemtrack/default in device VINTF manifest.
-[   73.322817][  T234] servicemanager: Caller(pid=557,uid=1041,sid=u:r:audioserver:s0) Since 'activity' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
-[   73.347445][    T1] init: Control message: Could not find 'aidl/activity' for ctl.interface_start from pid: 234 (/system/bin/servicemanager)
-[   73.359320][  T782] servicemanager: Caller(pid=557,uid=1041,sid=u:r:audioserver:s0) Tried to start aidl service activity as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
-[   73.969467][  T234] servicemanager: Caller(pid=738,uid=1000,sid=u:r:system_server:s0) Found android.system.suspend.ISystemSuspend/default in framework VINTF manifest.
-[   74.009860][  T234] servicemanager: Caller(pid=738,uid=1000,sid=u:r:system_server:s0) Found android.hardware.power.IPower/default in device VINTF manifest.
-[   74.060141][  T234] servicemanager: Caller(pid=738,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.light.ILights/default in the VINTF manifest. No alternative instances declared in VINTF.
-[   74.330195][  T245] type=1400 audit(74.284:58): avc:  denied  { read } for  comm="system_server" name="u:object_r:system_user_mode_emulation_prop:s0" dev="tmpfs" ino=355 scontext=u:r:system_server:s0 tcontext=u:object_r:system_user_mode_emulation_prop:s0 tclass=file permissive=1
-[   74.346635][  T234] servicemanager: Caller(pid=557,uid=1041,sid=u:r:audioserver:s0) Since 'activity' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
-[   74.355667][  T245] type=1400 audit(74.300:59): avc:  denied  { open } for  comm="system_server" path="/dev/__properties__/u:object_r:system_user_mode_emulation_prop:s0" dev="tmpfs" ino=355 scontext=u:r:system_server:s0 tcontext=u:object_r:system_user_mode_emulation_prop:s0 tclass=file permissive=1
-[   74.376542][  T245] logd: HexToBytes: Invalid size: 67
-[   74.386586][  T245] type=1400 audit(74.300:60): avc:  denied  { getattr } for  comm="system_server" path="/dev/__properties__/u:object_r:system_user_mode_emulation_prop:s0" dev="tmpfs" ino=355 scontext=u:r:system_server:s0 tcontext=u:object_r:system_user_mode_emulation_prop:s0 tclass=file permissive=1
-[   74.402930][  T245] logd: HexToBytes: Invalid size: 67
-[   74.411799][  T245] type=1400 audit(74.300:61): avc:  denied  { map } for  comm="system_server" path="/dev/__properties__/u:object_r:system_user_mode_emulation_prop:s0" dev="tmpfs" ino=355 scontext=u:r:system_server:s0 tcontext=u:object_r:system_user_mode_emulation_prop:s0 tclass=file permissive=1
-[   74.426857][  T245] logd: HexToBytes: Invalid size: 67
-[   74.467463][    T1] init: Control message: Could not find 'aidl/activity' for ctl.interface_start from pid: 234 (/system/bin/servicemanager)
-[   74.477072][  T798] servicemanager: Caller(pid=557,uid=1041,sid=u:r:audioserver:s0) Tried to start aidl service activity as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
-[   74.612810][    T1] init: processing action (ro.postinstall.fstab.prefix=/system && sys.cppreopt=requested) from (/system/etc/init/cppreopts.rc:26)
-[   74.627494][    T1] init: [libfstab] Error updating for slotselect
-[   74.639428][    T1] init: [libfstab] ReadFstabFromFileCommon(): failed to load fstab from : '/system/etc/fstab.postinstall'
-[   74.649276][    T1] init: Command 'mount_all /system/etc/fstab.postinstall' action=ro.postinstall.fstab.prefix=/system && sys.cppreopt=requested (/system/etc/init/cppreopts.rc:27) took 28ms and failed: Could not read fstab
-[   74.664499][    T1] init: starting service 'cppreopts'...
-[   74.745562][    T1] init: ... started service 'cppreopts' has pid 802
-[   74.753964][    T1] init: SVC_EXEC service 'cppreopts' pid 802 (uid 0 gid 0+0 context default) started; waiting...
-[   74.762882][    T1] init: Command 'exec_start cppreopts' action=ro.postinstall.fstab.prefix=/system && sys.cppreopt=requested (/system/etc/init/cppreopts.rc:28) took 99ms and succeeded
-[   75.027696][    T1] init: Service 'cppreopts' (pid 802) exited with status 1 waiting took 0.350000 seconds
-[   75.043369][    T1] init: Sending SIGKILL to service 'cppreopts' (pid 802) process group...
-[   75.053630][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_0/pid_802
-[   75.067366][    T1] init: starting service 'exec 16 (/system/bin/preloads_copy.sh /postinstall)'...
-[   75.116391][    T1] init: ... started service 'exec 16 (/system/bin/preloads_copy.sh /postinstall)' has pid 804
-[   75.123885][    T1] init: SVC_EXEC service 'exec 16 (/system/bin/preloads_copy.sh /postinstall)' pid 804 (uid 1000 gid 1000+0 context default) started; waiting...
-[   75.138149][    T1] init: Command 'exec - system system -- /system/bin/preloads_copy.sh /postinstall' action=ro.postinstall.fstab.prefix=/system && sys.cppreopt=requested (/system/etc/init/cppreopts.rc:30) took 73ms and succeeded
-[   75.370244][  T234] servicemanager: Caller(pid=557,uid=1041,sid=u:r:audioserver:s0) Since 'activity' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
-[   75.394205][    T1] init: Control message: Could not find 'aidl/activity' for ctl.interface_start from pid: 234 (/system/bin/servicemanager)
-[   75.402408][  T807] servicemanager: Caller(pid=557,uid=1041,sid=u:r:audioserver:s0) Tried to start aidl service activity as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
-[   75.746572][    T1] init: Service 'exec 16 (/system/bin/preloads_copy.sh /postinstall)' (pid 804) exited with status 0 waiting took 0.658000 seconds
-[   75.753506][    T1] init: Sending SIGKILL to service 'exec 16 (/system/bin/preloads_copy.sh /postinstall)' (pid 804) process group...
-[   75.761451][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_1000/pid_804
-[   75.770814][    T1] init: [libfstab] Error updating for slotselect
-[   75.781000][    T1] init: [libfstab] ReadFstabFromFileCommon(): failed to load fstab from : '/system/etc/fstab.postinstall'
-[   75.788892][    T1] init: Command 'umount_all /system/etc/fstab.postinstall' action=ro.postinstall.fstab.prefix=/system && sys.cppreopt=requested (/system/etc/init/cppreopts.rc:31) took 19ms and failed: Could not read fstab
-[   75.839588][  T496] apexd: getAllPackages received by ApexService
-[   76.396276][  T234] servicemanager: Caller(pid=557,uid=1041,sid=u:r:audioserver:s0) Since 'activity' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
-[   76.422719][    T1] init: Control message: Could not find 'aidl/activity' for ctl.interface_start from pid: 234 (/system/bin/servicemanager)
-[   76.430400][  T814] servicemanager: Caller(pid=557,uid=1041,sid=u:r:audioserver:s0) Tried to start aidl service activity as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
-[   77.421226][  T234] servicemanager: Caller(pid=557,uid=1041,sid=u:r:audioserver:s0) Since 'activity' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
-[   77.444062][    T1] init: Control message: Could not find 'aidl/activity' for ctl.interface_start from pid: 234 (/system/bin/servicemanager)
-[   77.453610][  T815] servicemanager: Caller(pid=557,uid=1041,sid=u:r:audioserver:s0) Tried to start aidl service activity as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
-[   78.444162][  T234] servicemanager: Caller(pid=557,uid=1041,sid=u:r:audioserver:s0) Since 'activity' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
-[   78.470617][    T1] init: Control message: Could not find 'aidl/activity' for ctl.interface_start from pid: 234 (/system/bin/servicemanager)
-[   78.493220][  T816] servicemanager: Caller(pid=557,uid=1041,sid=u:r:audioserver:s0) Tried to start aidl service activity as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
-[   79.469161][  T234] servicemanager: Caller(pid=557,uid=1041,sid=u:r:audioserver:s0) Since 'activity' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
-[   79.527131][    T1] init: Control message: Could not find 'aidl/activity' for ctl.interface_start from pid: 234 (/system/bin/servicemanager)
-[   79.540354][  T817] servicemanager: Caller(pid=557,uid=1041,sid=u:r:audioserver:s0) Tried to start aidl service activity as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
-[   80.508318][  T234] servicemanager: Caller(pid=557,uid=1041,sid=u:r:audioserver:s0) Since 'activity' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
-[   80.544589][    T1] init: Control message: Could not find 'aidl/activity' for ctl.interface_start from pid: 234 (/system/bin/servicemanager)
-[   80.560792][  T819] servicemanager: Caller(pid=557,uid=1041,sid=u:r:audioserver:s0) Tried to start aidl service activity as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
-[   81.552439][  T234] servicemanager: Caller(pid=557,uid=1041,sid=u:r:audioserver:s0) Since 'activity' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
-[   81.594014][    T1] init: Control message: Could not find 'aidl/activity' for ctl.interface_start from pid: 234 (/system/bin/servicemanager)
-[   81.609715][  T820] servicemanager: Caller(pid=557,uid=1041,sid=u:r:audioserver:s0) Tried to start aidl service activity as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
-[   82.588458][  T234] servicemanager: Caller(pid=557,uid=1041,sid=u:r:audioserver:s0) Since 'activity' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
-[   82.611023][    T1] init: Control message: Could not find 'aidl/activity' for ctl.interface_start from pid: 234 (/system/bin/servicemanager)
-[   82.629271][  T822] servicemanager: Caller(pid=557,uid=1041,sid=u:r:audioserver:s0) Tried to start aidl service activity as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
-[   83.611609][  T234] servicemanager: Caller(pid=557,uid=1041,sid=u:r:audioserver:s0) Since 'activity' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
-[   83.644380][    T1] init: Control message: Could not find 'aidl/activity' for ctl.interface_start from pid: 234 (/system/bin/servicemanager)
-[   83.660319][  T823] servicemanager: Caller(pid=557,uid=1041,sid=u:r:audioserver:s0) Tried to start aidl service activity as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
-[   84.348462][  T234] libbinder.BpBinder: onLastStrongRef automatically unlinking death recipients for descriptor: '(not cached)'
-[   84.401599][  T234] servicemanager: Caller(pid=557,uid=1041,sid=u:r:audioserver:s0) Since 'sensor_privacy' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
-[   84.447752][    T1] init: Control message: Could not find 'aidl/sensor_privacy' for ctl.interface_start from pid: 234 (/system/bin/servicemanager)
-[   84.463862][  T830] servicemanager: Caller(pid=557,uid=1041,sid=u:r:audioserver:s0) Tried to start aidl service sensor_privacy as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
-[   85.456450][  T234] servicemanager: Caller(pid=557,uid=1041,sid=u:r:audioserver:s0) Since 'sensor_privacy' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
-[   85.487554][    T1] init: Control message: Could not find 'aidl/sensor_privacy' for ctl.interface_start from pid: 234 (/system/bin/servicemanager)
-[   85.506344][  T833] servicemanager: Caller(pid=557,uid=1041,sid=u:r:audioserver:s0) Tried to start aidl service sensor_privacy as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
-[   85.652254][  T234] libbinder.BpBinder: onLastStrongRef automatically unlinking death recipients for descriptor: '(not cached)'
-[   85.697841][  T234] servicemanager: Caller(pid=738,uid=1000,sid=u:r:system_server:s0) Found android.hardware.health.IHealth/default in device VINTF manifest.
-[   85.728951][  T234] servicemanager: Caller(pid=738,uid=1000,sid=u:r:system_server:s0) Found android.hardware.sensors.ISensors/default in device VINTF manifest.
-[   85.748169][  T556] healthd: battery none chg=
-[   86.671678][  T234] servicemanager: Notifying apexservice they don't (previously: do) have clients when we now have no record of a client
-[   86.710256][  T496] libbinder.AidlLazyServiceRegistrar: Process has 0 (of 1 available) client(s) in use after notification apexservice has clients: 0
-[   86.749101][  T496] libbinder.AidlLazyServiceRegistrar: Shutdown prevented by forcePersist override flag.
-[   88.255696][  T234] servicemanager: Caller(pid=738,uid=1000,sid=u:r:system_server:s0) Found android.hardware.power.IPower/default in device VINTF manifest.
-[   88.362252][  T234] servicemanager: Caller(pid=738,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.vibrator.IVibratorManager/default in the VINTF manifest. No alternative instances declared in VINTF.
-[   88.378936][  T234] servicemanager: Caller(pid=738,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.vibrator.IVibrator/default in the VINTF manifest. No alternative instances declared in VINTF.
-[   88.405238][  T234] servicemanager: Caller(pid=738,uid=1000,sid=u:r:system_server:s0) Found android.frameworks.vibrator.IVibratorControlService/default in framework VINTF manifest.
-[   88.421098][  T234] servicemanager: Caller(pid=738,uid=1000,sid=u:r:system_server:s0) Found android.frameworks.vibrator.IVibratorControlService/default in framework VINTF manifest.
-[   88.660711][  T234] servicemanager: Caller(pid=738,uid=1000,sid=u:r:system_server:s0) Found android.frameworks.devicestate.IDeviceStateService/default in framework VINTF manifest.
-[   88.676343][  T234] servicemanager: Caller(pid=738,uid=1000,sid=u:r:system_server:s0) Found android.frameworks.devicestate.IDeviceStateService/default in framework VINTF manifest.
-[   89.386237][  T234] servicemanager: Caller(pid=738,uid=1000,sid=u:r:system_server:s0) Found android.frameworks.sensorservice.ISensorManager/default in framework VINTF manifest.
-[   89.475090][  T245] type=1400 audit(1789626350.980:62): avc:  denied  { read } for  comm="InputReader" name="country" dev="sysfs" ino=28106 scontext=u:r:system_server:s0 tcontext=u:object_r:sysfs:s0 tclass=file permissive=1
-[   89.490526][  T245] type=1400 audit(1789626350.980:63): avc:  denied  { open } for  comm="InputReader" path="/sys/devices/pci0000:00/0000:00:05.0/usb1/1-2/1-2:1.0/0003:0627:0001.0002/country" dev="sysfs" ino=28106 scontext=u:r:system_server:s0 tcontext=u:object_r:sysfs:s0 tclass=file permissive=1
-[   89.505349][  T245] logd: HexToBytes: Invalid size: 83
-[   89.513030][  T245] type=1400 audit(1789626350.980:64): avc:  denied  { getattr } for  comm="InputReader" path="/sys/devices/pci0000:00/0000:00:05.0/usb1/1-2/1-2:1.0/0003:0627:0001.0002/country" dev="sysfs" ino=28106 scontext=u:r:system_server:s0 tcontext=u:object_r:sysfs:s0 tclass=file permissive=1
-[   89.527413][  T245] logd: HexToBytes: Invalid size: 83
-[   89.829734][    T1] init: processing action (sys.sysctl.extra_free_kbytes=*) from (/system/etc/init/hw/init.rc:1307)
-[   89.856279][    T1] init: starting service 'exec 17 (/system/bin/extra_free_kbytes.sh 12000)'...
-[   89.889101][    T1] init: ... started service 'exec 17 (/system/bin/extra_free_kbytes.sh 12000)' has pid 877
-[   89.912755][    T1] init: Command 'exec_background -- /system/bin/extra_free_kbytes.sh ${sys.sysctl.extra_free_kbytes}' action=sys.sysctl.extra_free_kbytes=* (/system/etc/init/hw/init.rc:1308) took 58ms and succeeded
-[   90.076222][    T1] init: processing action (persist.sys.theme=*) from (/vendor/etc/init/hw/init.virt.rc:18)
-[   90.101232][    T1] init: starting service 'vendor.grub-editenv-set-android_theme'...
-[   90.173508][    T1] init: ... started service 'vendor.grub-editenv-set-android_theme' has pid 880
-[   90.187649][    T1] init: Command 'start vendor.grub-editenv-set-android_theme' action=persist.sys.theme=* (/vendor/etc/init/hw/init.virt.rc:19) took 87ms and succeeded
-[   90.502987][    T1] init: Service 'vendor.grub-editenv-set-android_theme' (pid 880) exited with status 0 oneshot service took 0.373000 seconds in background
-[   90.516513][    T1] init: Sending SIGKILL to service 'vendor.grub-editenv-set-android_theme' (pid 880) process group...
-[   90.528862][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_1000/pid_880
-[   90.551427][  T234] servicemanager: Caller(pid=738,uid=1000,sid=u:r:system_server:s0) Since 'artd' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
-[   90.585165][    T1] init: starting service 'artd'...
-[   90.633287][    T1] init: ... started service 'artd' has pid 890
-[   90.641040][    T1] init: Control message: Processed ctl.interface_start for 'aidl/artd' from pid: 234 (/system/bin/servicemanager)
-[   90.959819][  T234] libbinder.BpBinder: onLastStrongRef automatically unlinking death recipients for descriptor: '(not cached)'
-[   90.982204][  T234] servicemanager: Notifying artd they do (previously: don't) have clients when service is guaranteed to be in use
-[   93.522205][    T1] init: Service 'exec 17 (/system/bin/extra_free_kbytes.sh 12000)' (pid 877) exited with status 0 oneshot service took 3.648000 seconds in background
-[   93.571952][    T1] init: Sending SIGKILL to service 'exec 17 (/system/bin/extra_free_kbytes.sh 12000)' (pid 877) process group...
-[   93.608572][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_0/pid_877
-[   95.700658][    T1] init: Sending SIGKILL to service 'idmap2d' (pid 614) process group...
-[   95.807863][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_1000/pid_614
-[   95.820902][    T1] init: Control message: Processed ctl.stop for 'idmap2d' from pid: 738 (system_server)
-[   95.832553][    T1] init: Service 'idmap2d' (pid 614) received SIGKILL
-[   95.839541][    T1] init: Sending SIGKILL to service 'idmap2d' (pid 614) process group...
-[   95.854447][    T1] libprocessgroup: Failed to write 1 to /sys/fs/cgroup/system/uid_1000/pid_614/cgroup.kill: No such file or directory
-[   95.861660][    T1] libprocessgroup: Failed to open /sys/fs/cgroup/system/uid_1000/pid_614/cgroup.procs: No such file or directory
-[  114.871151][  T234] servicemanager: Caller(pid=247,uid=0,sid=u:r:vold:s0) Found android.system.suspend.ISystemSuspend/default in framework VINTF manifest.
-[  114.954002][  T245] type=1400 audit(1789626376.456:65): avc:  denied  { read } for  comm="binder:247_2" name="/" dev="vda1" ino=1 scontext=u:r:vold:s0 tcontext=u:object_r:efi_file:s0 tclass=dir permissive=1
-[  114.988657][  T245] type=1400 audit(1789626376.480:66): avc:  denied  { open } for  comm="binder:247_2" path="/mnt/vendor/EFI" dev="vda1" ino=1 scontext=u:r:vold:s0 tcontext=u:object_r:efi_file:s0 tclass=dir permissive=1
-[  115.010909][  T245] logd: HexToBytes: Invalid size: 17
-[  115.020190][  T245] type=1400 audit(1789626376.480:67): avc:  denied  { ioctl } for  comm="binder:247_2" path="/mnt/vendor/EFI" dev="vda1" ino=1 ioctlcmd=0x5879 scontext=u:r:vold:s0 tcontext=u:object_r:efi_file:s0 tclass=dir permissive=1
-[  115.033318][  T245] logd: HexToBytes: Invalid size: 17
-[  115.076659][  T245] type=1400 audit(1789626376.584:68): avc:  denied  { read } for  comm="binder:247_2" name="/" dev="vda9" ino=1 scontext=u:r:vold:s0 tcontext=u:object_r:persist_file:s0 tclass=dir permissive=1
-[  115.098428][  T245] type=1400 audit(1789626376.596:69): avc:  denied  { open } for  comm="binder:247_2" path="/mnt/vendor/persist" dev="vda9" ino=1 scontext=u:r:vold:s0 tcontext=u:object_r:persist_file:s0 tclass=dir permissive=1
-[  115.116772][  T245] logd: HexToBytes: Invalid size: 21
-[  115.124288][  T245] type=1400 audit(1789626376.596:70): avc:  denied  { ioctl } for  comm="binder:247_2" path="/mnt/vendor/persist" dev="vda9" ino=1 ioctlcmd=0x5879 scontext=u:r:vold:s0 tcontext=u:object_r:persist_file:s0 tclass=dir permissive=1
-[  115.139100][  T245] logd: HexToBytes: Invalid size: 21
-[  115.255769][  T234] servicemanager: Caller(pid=738,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.oemlock.IOemLock/default in the VINTF manifest. No alternative instances declared in VINTF.
-[  116.269882][  T234] servicemanager: Caller(pid=738,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.wifi.IWifi/default in the VINTF manifest. No alternative instances declared in VINTF.
-[  116.293147][  T234] servicemanager: Caller(pid=738,uid=1000,sid=u:r:system_server:s0) Found android.hardware.wifi.supplicant.ISupplicant/default in device VINTF manifest.
-[  116.313700][  T234] servicemanager: Caller(pid=738,uid=1000,sid=u:r:system_server:s0) Found android.hardware.wifi.supplicant.ISupplicant/default in device VINTF manifest.
-[  117.589356][  T234] servicemanager: Caller(pid=738,uid=1000,sid=u:r:system_server:s0) Found android.frameworks.location.altitude.IAltitudeService/default in framework VINTF manifest.
-[  118.266218][  T234] servicemanager: Caller(pid=738,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.soundtrigger3.ISoundTriggerHw/default in the VINTF manifest. No alternative instances declared in VINTF.
-[  118.384561][  T234] servicemanager: Caller(pid=738,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.thermal.IThermal/default in the VINTF manifest. No alternative instances declared in VINTF.
-[  118.408767][  T234] servicemanager: Caller(pid=738,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.usb.gadget.IUsbGadget/default in the VINTF manifest. No alternative instances declared in VINTF.
-[  118.512072][  T234] servicemanager: Caller(pid=738,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.usb.IUsb/default in the VINTF manifest. No alternative instances declared in VINTF.
-[  120.048868][  T234] servicemanager: Caller(pid=738,uid=1000,sid=u:r:system_server:s0) Could not find vendor.lineage.health.IChargingControl/default in the VINTF manifest. No alternative instances declared in VINTF.
-[  120.065705][  T234] servicemanager: Caller(pid=738,uid=1000,sid=u:r:system_server:s0) Could not find vendor.lineage.health.IFastCharge/default in the VINTF manifest. No alternative instances declared in VINTF.
-[  120.269531][  T234] servicemanager: Caller(pid=738,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.authsecret.IAuthSecret/default in the VINTF manifest. No alternative instances declared in VINTF.
-[  120.524767][  T245] type=1400 audit(1789626382.032:71): avc:  denied  { read } for  comm="binder:273_1" name="name" dev="sysfs" ino=27265 scontext=u:r:system_suspend:s0 tcontext=u:object_r:sysfs:s0 tclass=file permissive=1
-[  120.548889][  T245] type=1400 audit(1789626382.044:72): avc:  denied  { open } for  comm="binder:273_1" path="/sys/devices/pci0000:00/0000:00:05.0/usb1/1-2/wakeup/wakeup4/name" dev="sysfs" ino=27265 scontext=u:r:system_suspend:s0 tcontext=u:object_r:sysfs:s0 tclass=file permissive=1
-[  120.574816][  T245] logd: HexToBytes: Invalid size: 67
-[  121.709065][  T234] servicemanager: Caller(pid=738,uid=1000,sid=u:r:system_server:s0) Found android.hardware.health.IHealth/default in device VINTF manifest.
-[  123.010419][  T234] servicemanager: Notifying apexservice they do (previously: don't) have clients when service is guaranteed to be in use
-[  123.039968][  T496] libbinder.AidlLazyServiceRegistrar: Process has 1 (of 1 available) client(s) in use after notification apexservice has clients: 1
-[  123.042091][  T497] apexd: getSessions() received by ApexService
-[  123.051610][  T496] libbinder.AidlLazyServiceRegistrar: Shutdown prevented by forcePersist override flag.
-[  124.487246][  T234] servicemanager: Caller(pid=738,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.thermal.IThermal/default in the VINTF manifest. No alternative instances declared in VINTF.
-[  124.585200][  T234] servicemanager: Caller(pid=738,uid=1000,sid=u:r:system_server:s0) Could not find vendor.lineage.touch.IHighTouchPollingRate/default in the VINTF manifest. No alternative instances declared in VINTF.
-[  124.606581][  T234] servicemanager: Caller(pid=738,uid=1000,sid=u:r:system_server:s0) Could not find vendor.lineage.touch.IGloveMode/default in the VINTF manifest. No alternative instances declared in VINTF.
-[  124.629005][  T234] servicemanager: Caller(pid=738,uid=1000,sid=u:r:system_server:s0) Could not find vendor.lineage.touch.IStylusMode/default in the VINTF manifest. No alternative instances declared in VINTF.
-[  124.776180][  T234] servicemanager: Caller(pid=738,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.input.processor.IInputProcessor/default in the VINTF manifest. No alternative instances declared in VINTF.
-[  125.246576][  T234] servicemanager: Caller(pid=624,uid=1013,sid=u:r:mediaserver:s0) Found android.hardware.media.c2.IComponentStore/software in framework VINTF manifest.
-[  125.672577][  T234] servicemanager: Caller(pid=632,uid=1046,sid=u:r:mediaswcodec:s0) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
-[  125.701242][  T234] servicemanager: Caller(pid=632,uid=1046,sid=u:r:mediaswcodec:s0) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
-[  125.741850][  T234] servicemanager: Caller(pid=632,uid=1046,sid=u:r:mediaswcodec:s0) Found mapper/minigbm_upstream in device VINTF manifest.
-[  128.688198][  T234] servicemanager: Caller(pid=738,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.gnss.IGnss/default in the VINTF manifest. No alternative instances declared in VINTF.
-[  130.381819][  T234] servicemanager: Caller(pid=738,uid=1000,sid=u:r:system_server:s0) Found android.hardware.media.c2.IComponentStore/software in framework VINTF manifest.
-[  131.670754][  T234] servicemanager: Notifying apexservice they don't (previously: do) have clients when we now have no record of a client
-[  131.679563][  T496] libbinder.AidlLazyServiceRegistrar: Process has 0 (of 1 available) client(s) in use after notification apexservice has clients: 0
-[  131.688232][  T245] type=1400 audit(1789626393.180:73): avc:  denied  { add_name } for  comm="binder:515_4" name="globalAlert" scontext=u:r:netd:s0 tcontext=u:object_r:proc_net:s0 tclass=dir permissive=1
-[  131.694218][  T496] libbinder.AidlLazyServiceRegistrar: Shutdown prevented by forcePersist override flag.
-[  131.710837][  T245] type=1400 audit(1789626393.188:74): avc:  denied  { create } for  comm="binder:515_4" name="globalAlert" scontext=u:r:netd:s0 tcontext=u:object_r:proc_net:s0 tclass=file permissive=1
-[  133.507667][  T245] type=1400 audit(1789626395.008:75): avc:  denied  { read } for  comm="watchdog" name="transactions" dev="binder" ino=1048589 scontext=u:r:system_server:s0 tcontext=u:object_r:binderfs_logs_transactions:s0 tclass=file permissive=1
-[  133.526617][  T245] type=1400 audit(1789626395.008:76): avc:  denied  { open } for  comm="watchdog" path="/dev/binderfs/binder_logs/transactions" dev="binder" ino=1048589 scontext=u:r:system_server:s0 tcontext=u:object_r:binderfs_logs_transactions:s0 tclass=file permissive=1
-[  133.543147][  T245] logd: HexToBytes: Invalid characters: ", /
-[  133.555429][  T245] type=1400 audit(1789626395.012:77): avc:  denied  { getattr } for  comm="watchdog" path="/dev/binderfs/binder_logs/transactions" dev="binder" ino=1048589 scontext=u:r:system_server:s0 tcontext=u:object_r:binderfs_logs_transactions:s0 tclass=file permissive=1
-[  133.575531][  T245] logd: HexToBytes: Invalid characters: ", /
-[  134.105273][  T234] servicemanager: Caller(pid=738,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.weaver.IWeaver/default in the VINTF manifest. No alternative instances declared in VINTF.
-[  135.306429][  T234] servicemanager: Caller(pid=1289,uid=1068,sid=u:r:secure_element:s0:c44,c260,c512,c768) Could not find android.hardware.secure_element.ISecureElement/eSE1 in the VINTF manifest. No alternative instances declared in VINTF.
-[  135.417462][  T234] servicemanager: Caller(pid=1289,uid=1068,sid=u:r:secure_element:s0:c44,c260,c512,c768) Could not find android.hardware.secure_element.ISecureElement/SIM1 in the VINTF manifest. No alternative instances declared in VINTF.
-[  135.853974][  T234] servicemanager: Caller(pid=1301,uid=1000,sid=u:r:system_app:s0) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
-[  135.992124][  T234] servicemanager: Caller(pid=1301,uid=1000,sid=u:r:system_app:s0) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
-[  136.017354][  T234] servicemanager: Caller(pid=1301,uid=1000,sid=u:r:system_app:s0) Found mapper/minigbm_upstream in device VINTF manifest.
-[  138.192865][    T1] init: starting service 'idmap2d'...
-[  138.245149][    T1] init: ... started service 'idmap2d' has pid 1372
-[  138.253158][    T1] init: Control message: Processed ctl.start for 'idmap2d' from pid: 738 (system_server)
-[  138.678555][  T234] servicemanager: Caller(pid=1139,uid=10102,sid=u:r:platform_app:s0:c512,c768) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
-[  138.699685][  T234] servicemanager: Caller(pid=1139,uid=10102,sid=u:r:platform_app:s0:c512,c768) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
-[  138.724361][  T234] servicemanager: Caller(pid=1139,uid=10102,sid=u:r:platform_app:s0:c512,c768) Found mapper/minigbm_upstream in device VINTF manifest.
-[  139.840910][  T245] type=1400 audit(1789626401.348:78): avc:  denied  { read } for  comm="watchdog" name="transactions" dev="binder" ino=1048589 scontext=u:r:system_server:s0 tcontext=u:object_r:binderfs_logs_transactions:s0 tclass=file permissive=1
-[  139.861614][  T245] type=1400 audit(1789626401.348:79): avc:  denied  { open } for  comm="watchdog" path="/dev/binderfs/binder_logs/transactions" dev="binder" ino=1048589 scontext=u:r:system_server:s0 tcontext=u:object_r:binderfs_logs_transactions:s0 tclass=file permissive=1
-[  139.892107][  T245] logd: HexToBytes: Invalid characters: ", /
-[  139.907691][  T245] type=1400 audit(1789626401.348:80): avc:  denied  { getattr } for  comm="watchdog" path="/dev/binderfs/binder_logs/transactions" dev="binder" ino=1048589 scontext=u:r:system_server:s0 tcontext=u:object_r:binderfs_logs_transactions:s0 tclass=file permissive=1
-[  139.940486][  T245] logd: HexToBytes: Invalid characters: ", /
-[  140.371405][  T234] servicemanager: Caller(pid=738,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.input.processor.IInputProcessor/default in the VINTF manifest. No alternative instances declared in VINTF.
-[  140.623570][    T1] init: Untracked process (pid: 1385 name: (crash_dump64) ppid: 1 pgrp: 1383 state: Z) exited with status 0
-[  140.631463][    T1] init: Untracked process (pid: 1385 name: (crash_dump64) ppid: 1 pgrp: 1383 state: Z) did not have an associated service entry and will not be reaped
-[  140.665758][    T1] init: Untracked process (pid: 1389 name: (binder:515_4) ppid: 1 pgrp: 1389 state: Z) exited with status 0
-[  140.684155][    T1] init: Untracked process (pid: 1389 name: (binder:515_4) ppid: 1 pgrp: 1389 state: Z) did not have an associated service entry and will not be reaped
-[  141.156331][    T1] init: Untracked process (pid: 1397 name: (crash_dump64) ppid: 1 pgrp: 1394 state: Z) exited with status 0
-[  141.164047][    T1] init: Untracked process (pid: 1397 name: (crash_dump64) ppid: 1 pgrp: 1394 state: Z) did not have an associated service entry and will not be reaped
-[  141.181364][    T1] init: Untracked process (pid: 1400 name: (binder:516_2) ppid: 1 pgrp: 1400 state: Z) exited with status 0
-[  141.191272][    T1] init: Untracked process (pid: 1400 name: (binder:516_2) ppid: 1 pgrp: 1400 state: Z) did not have an associated service entry and will not be reaped
-[  141.670752][  T234] servicemanager: Notifying artd they don't (previously: do) have clients when we now have no record of a client
-[  141.709903][  T234] servicemanager: Caller(pid=890,uid=1082,sid=u:r:artd:s0) Unregistering artd
-[  141.722338][  T234] libbinder.BpBinder: onLastStrongRef automatically unlinking death recipients for descriptor: '(not cached)'
-[  141.773367][    T1] init: Untracked process (pid: 1414 name: (crash_dump64) ppid: 1 pgrp: 1410 state: Z) exited with status 0
-[  141.790268][    T1] init: Untracked process (pid: 1414 name: (crash_dump64) ppid: 1 pgrp: 1410 state: Z) did not have an associated service entry and will not be reaped
-[  141.806270][    T1] init: Service 'artd' (pid 890) exited with status 0 oneshot service took 51.205002 seconds in background
-[  141.815460][    T1] init: Sending SIGKILL to service 'artd' (pid 890) process group...
-[  141.825792][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_1082/pid_890
-[  141.840645][    T1] init: Untracked process (pid: 1417 name: (binder:650_2) ppid: 1 pgrp: 1417 state: Z) exited with status 0
-[  141.850353][    T1] init: Untracked process (pid: 1417 name: (binder:650_2) ppid: 1 pgrp: 1417 state: Z) did not have an associated service entry and will not be reaped
-[  142.498810][    T1] init: Untracked process (pid: 1423 name: (crash_dump64) ppid: 1 pgrp: 1422 state: Z) exited with status 0
-[  142.515405][    T1] init: Untracked process (pid: 1423 name: (crash_dump64) ppid: 1 pgrp: 1422 state: Z) did not have an associated service entry and will not be reaped
-[  142.536417][    T1] init: Untracked process (pid: 1425 name: (android.system.) ppid: 1 pgrp: 1425 state: Z) exited with status 0
-[  142.547467][    T1] init: Untracked process (pid: 1425 name: (android.system.) ppid: 1 pgrp: 1425 state: Z) did not have an associated service entry and will not be reaped
-[  142.748109][  T245] type=1400 audit(1789626404.252:81): avc:  denied  { ptrace } for  comm="crash_dump64" scontext=u:r:crash_dump:s0 tcontext=u:r:keystore:s0 tclass=process permissive=1 bug=b/376065666
-[  143.009569][    T1] init: Untracked process (pid: 1430 name: (crash_dump64) ppid: 1 pgrp: 1429 state: Z) exited with status 0
-[  143.022642][    T1] init: Untracked process (pid: 1430 name: (crash_dump64) ppid: 1 pgrp: 1429 state: Z) did not have an associated service entry and will not be reaped
-[  143.040366][    T1] init: Untracked process (pid: 1432 name: (binder:274_2) ppid: 1 pgrp: 1432 state: Z) exited with status 0
-[  143.048212][    T1] init: Untracked process (pid: 1432 name: (binder:274_2) ppid: 1 pgrp: 1432 state: Z) did not have an associated service entry and will not be reaped
-[  143.130059][  T245] type=1400 audit(1789626404.636:82): avc:  denied  { read } for  comm="watchdog" name="transactions" dev="binder" ino=1048589 scontext=u:r:system_server:s0 tcontext=u:object_r:binderfs_logs_transactions:s0 tclass=file permissive=1
-[  143.152824][  T245] type=1400 audit(1789626404.648:83): avc:  denied  { open } for  comm="watchdog" path="/dev/binderfs/binder_logs/transactions" dev="binder" ino=1048589 scontext=u:r:system_server:s0 tcontext=u:object_r:binderfs_logs_transactions:s0 tclass=file permissive=1
-[  143.167525][  T245] logd: HexToBytes: Invalid characters: ", /
-[  143.174906][  T245] type=1400 audit(1789626404.648:84): avc:  denied  { getattr } for  comm="watchdog" path="/dev/binderfs/binder_logs/transactions" dev="binder" ino=1048589 scontext=u:r:system_server:s0 tcontext=u:object_r:binderfs_logs_transactions:s0 tclass=file permissive=1
-[  143.191868][  T245] logd: HexToBytes: Invalid characters: ", /
-[  143.985174][    T1] init: Untracked process (pid: 1448 name: (crash_dump64) ppid: 1 pgrp: 1444 state: Z) exited with status 0
-[  143.999719][    T1] init: Untracked process (pid: 1448 name: (crash_dump64) ppid: 1 pgrp: 1444 state: Z) did not have an associated service entry and will not be reaped
-[  144.108753][    T1] init: Untracked process (pid: 1450 name: (android.hardwar) ppid: 1 pgrp: 1450 state: Z) exited with status 0
-[  144.119343][    T1] init: Untracked process (pid: 1450 name: (android.hardwar) ppid: 1 pgrp: 1450 state: Z) did not have an associated service entry and will not be reaped
-[  144.586168][    T1] init: Untracked process (pid: 1457 name: (crash_dump64) ppid: 1 pgrp: 1454 state: Z) exited with status 0
-[  144.597775][    T1] init: Untracked process (pid: 1457 name: (crash_dump64) ppid: 1 pgrp: 1454 state: Z) did not have an associated service entry and will not be reaped
-[  144.617107][    T1] init: Untracked process (pid: 1468 name: (android.hardwar) ppid: 1 pgrp: 1468 state: Z) exited with status 0
-[  144.624686][    T1] init: Untracked process (pid: 1468 name: (android.hardwar) ppid: 1 pgrp: 1468 state: Z) did not have an associated service entry and will not be reaped
-[  145.082105][  T245] type=1400 audit(1789626406.584:85): avc:  denied  { getopt } for  comm="server_socket" laddr=::ffff:10.0.2.15 lport=5555 faddr=::ffff:10.0.2.2 fport=54312 scontext=u:r:su:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
-[  145.101760][  T245] type=1400 audit(1789626406.608:86): avc:  denied  { write } for  comm="server_socket" name="fwmarkd" dev="tmpfs" ino=944 scontext=u:r:su:s0 tcontext=u:object_r:fwmarkd_socket:s0 tclass=sock_file permissive=1
-[  145.117271][  T245] type=1400 audit(1789626406.608:87): avc:  denied  { connectto } for  comm="server_socket" path="/dev/socket/fwmarkd" scontext=u:r:su:s0 tcontext=u:r:netd:s0 tclass=unix_stream_socket permissive=1
-[  145.134494][  T245] logd: HexToBytes: Invalid size: 21
-[  145.141723][  T245] type=1400 audit(1789626406.616:88): avc:  denied  { use } for  comm="binder:515_2" path="socket:[8468]" dev="sockfs" ino=8468 scontext=u:r:netd:s0 tcontext=u:r:su:s0 tclass=fd permissive=1
-[  145.156362][  T245] logd: HexToBytes: Invalid size: 15
-[  145.163166][  T245] type=1400 audit(1789626406.616:89): avc:  denied  { read write } for  comm="binder:515_2" path="socket:[8468]" dev="sockfs" ino=8468 scontext=u:r:netd:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
-[  145.175946][  T245] logd: HexToBytes: Invalid size: 15
-[  145.182479][  T245] type=1400 audit(1789626406.616:90): avc:  denied  { getopt } for  comm="binder:515_2" laddr=::ffff:10.0.2.15 lport=5555 faddr=::ffff:10.0.2.2 fport=54312 scontext=u:r:netd:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
-[  145.195661][  T245] type=1400 audit(1789626406.616:91): avc:  denied  { setopt } for  comm="binder:515_2" laddr=::ffff:10.0.2.15 lport=5555 faddr=::ffff:10.0.2.2 fport=54312 scontext=u:r:netd:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
-[  145.209083][  T245] type=1400 audit(1789626406.616:92): avc:  denied  { setopt } for  comm="server_socket" laddr=::ffff:10.0.2.15 lport=5555 faddr=::ffff:10.0.2.2 fport=54312 scontext=u:r:su:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
-[  145.223275][  T245] type=1400 audit(1789626406.616:93): avc:  denied  { accept } for  comm="server_socket" lport=5555 scontext=u:r:su:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
-[  145.233386][    T1] init: Untracked process (pid: 1480 name: (crash_dump64) ppid: 1 pgrp: 1476 state: Z) exited with status 0
-[  145.238903][  T245] type=1400 audit(1789626406.640:94): avc:  denied  { read } for  comm="adbd" path="socket:[8468]" dev="sockfs" ino=8468 scontext=u:r:su:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
-[  145.244267][    T1] init: Untracked process (pid: 1480 name: (crash_dump64) ppid: 1 pgrp: 1476 state: Z) did not have an associated service entry and will not be reaped
-[  145.259815][  T245] logd: HexToBytes: Invalid size: 15
-[  145.273200][    T1] init: Untracked process (pid: 1483 name: (drmserver) ppid: 1 pgrp: 1483 state: Z) exited with status 0
-[  145.277935][  T245] type=1400 audit(1789626406.648:95): avc:  denied  { read } for  comm="adbd" name="u:object_r:persist_debug_prop:s0" dev="tmpfs" ino=291 scontext=u:r:su:s0 tcontext=u:object_r:persist_debug_prop:s0 tclass=file permissive=1
-[  145.285112][    T1] init: Untracked process (pid: 1483 name: (drmserver) ppid: 1 pgrp: 1483 state: Z) did not have an associated service entry and will not be reaped
-[  145.300174][  T245] type=1400 audit(1789626406.648:96): avc:  denied  { open } for  comm="adbd" path="/dev/__properties__/u:object_r:persist_debug_prop:s0" dev="tmpfs" ino=291 scontext=u:r:su:s0 tcontext=u:object_r:persist_debug_prop:s0 tclass=file permissive=1
-[  145.327573][  T245] logd: HexToBytes: Invalid characters: ", /
-[  145.334644][  T245] type=1400 audit(1789626406.648:97): avc:  denied  { getattr } for  comm="adbd" path="/dev/__properties__/u:object_r:persist_debug_prop:s0" dev="tmpfs" ino=291 scontext=u:r:su:s0 tcontext=u:object_r:persist_debug_prop:s0 tclass=file permissive=1
-[  145.348075][  T245] logd: HexToBytes: Invalid characters: ", /
-[  145.354863][  T245] type=1400 audit(1789626406.648:98): avc:  denied  { map } for  comm="adbd" path="/dev/__properties__/u:object_r:persist_debug_prop:s0" dev="tmpfs" ino=291 scontext=u:r:su:s0 tcontext=u:object_r:persist_debug_prop:s0 tclass=file permissive=1
-[  145.372005][  T245] logd: HexToBytes: Invalid characters: ", /
-[  145.379461][  T245] type=1400 audit(1789626406.672:99): avc:  denied  { write } for  comm="adbd" path="socket:[8468]" dev="sockfs" ino=8468 scontext=u:r:su:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
-[  145.396009][  T245] logd: HexToBytes: Invalid size: 15
-[  145.414477][  T245] type=1400 audit(1789626406.752:100): avc:  denied  { read } for  comm="adbd" name="u:object_r:device_logging_prop:s0" dev="tmpfs" ino=181 scontext=u:r:su:s0 tcontext=u:object_r:device_logging_prop:s0 tclass=file permissive=1
-[  145.429646][  T245] type=1400 audit(1789626406.752:101): avc:  denied  { open } for  comm="adbd" path="/dev/__properties__/u:object_r:device_logging_prop:s0" dev="tmpfs" ino=181 scontext=u:r:su:s0 tcontext=u:object_r:device_logging_prop:s0 tclass=file permissive=1
-[  145.448388][  T245] logd: HexToBytes: Invalid size: 55
-[  145.456752][  T245] type=1400 audit(1789626406.752:102): avc:  denied  { getattr } for  comm="adbd" path="/dev/__properties__/u:object_r:device_logging_prop:s0" dev="tmpfs" ino=181 scontext=u:r:su:s0 tcontext=u:object_r:device_logging_prop:s0 tclass=file permissive=1
-[  145.474156][  T245] logd: HexToBytes: Invalid size: 55
-[  145.483406][  T245] type=1400 audit(1789626406.752:103): avc:  denied  { map } for  comm="adbd" path="/dev/__properties__/u:object_r:device_logging_prop:s0" dev="tmpfs" ino=181 scontext=u:r:su:s0 tcontext=u:object_r:device_logging_prop:s0 tclass=file permissive=1
-[  145.519452][  T245] logd: HexToBytes: Invalid size: 55
-[  145.531776][  T245] type=1400 audit(1789626406.984:104): avc:  denied  { write } for  comm="server_socket" name="fwmarkd" dev="tmpfs" ino=944 scontext=u:r:su:s0 tcontext=u:object_r:fwmarkd_socket:s0 tclass=sock_file permissive=1
-[  145.571799][  T245] type=1400 audit(1789626407.008:105): avc:  denied  { shutdown } for  comm="adbd" laddr=::ffff:10.0.2.15 lport=5555 faddr=::ffff:10.0.2.2 fport=54322 scontext=u:r:su:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
-[  145.600789][  T245] type=1400 audit(1797918662.059:106): avc:  denied  { dac_override } for  comm="sh" capability=1  scontext=u:r:su:s0 tcontext=u:r:su:s0 tclass=capability permissive=1
-[  145.631926][  T245] type=1400 audit(1797918662.059:107): avc:  denied  { write search } for  comm="sh" name="tmp" dev="dm-55" ino=409602 scontext=u:r:su:s0 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=1
-[  145.651509][  T245] type=1400 audit(1797918662.059:108): avc:  denied  { getattr } for  comm="sh" path="/data/local/tmp" dev="dm-55" ino=409602 scontext=u:r:su:s0 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=1
-[  145.673539][  T245] logd: HexToBytes: Invalid size: 17
-[  145.695492][  T245] type=1400 audit(1797918662.087:109): avc:  denied  { getattr } for  comm="sh" path="/system/bin/logcat" dev="dm-3" ino=391 scontext=u:r:su:s0 tcontext=u:object_r:logcat_exec:s0 tclass=file permissive=1
-[  145.709625][  T245] logd: HexToBytes: Invalid characters: ", /
-[  145.718787][  T245] type=1400 audit(1797918662.087:110): avc:  denied  { execute } for  comm="sh" name="logcat" dev="dm-3" ino=391 scontext=u:r:su:s0 tcontext=u:object_r:logcat_exec:s0 tclass=file permissive=1
-[  145.735791][  T245] type=1400 audit(1797918662.091:111): avc:  denied  { read open } for  comm="sh" path="/system/bin/logcat" dev="dm-3" ino=391 scontext=u:r:su:s0 tcontext=u:object_r:logcat_exec:s0 tclass=file permissive=1
-[  145.751260][  T245] logd: HexToBytes: Invalid characters: ", /
-[  145.759162][  T245] type=1400 audit(1797918662.095:112): avc:  denied  { execute_no_trans } for  comm="sh" path="/system/bin/logcat" dev="dm-3" ino=391 scontext=u:r:su:s0 tcontext=u:object_r:logcat_exec:s0 tclass=file permissive=1
-[  145.775911][  T245] logd: HexToBytes: Invalid characters: ", /
-[  145.790293][  T245] type=1400 audit(1797918662.099:113): avc:  denied  { map } for  comm="logcat" path="/system/bin/logcat" dev="dm-3" ino=391 scontext=u:r:su:s0 tcontext=u:object_r:logcat_exec:s0 tclass=file permissive=1
-[  145.803167][  T240] logd: logdr: UID=0 GID=0 PID=1487 b tail=0 logMask=bf pid=0 start=0ns deadline=0ns
-[  145.854562][  T245] logd: HexToBytes: Invalid characters: ", /
-[  145.903583][  T245] type=1400 audit(1797918662.263:114): avc:  denied  { read } for  comm="logcat" name="u:object_r:default_prop:s0" dev="tmpfs" ino=147 scontext=u:r:su:s0 tcontext=u:object_r:default_prop:s0 tclass=file permissive=1
-[  145.960206][  T245] type=1400 audit(1797918662.263:115): avc:  denied  { open } for  comm="logcat" path="/dev/__properties__/u:object_r:default_prop:s0" dev="tmpfs" ino=147 scontext=u:r:su:s0 tcontext=u:object_r:default_prop:s0 tclass=file permissive=1
-[  145.992444][  T245] logd: HexToBytes: Invalid characters: ", /
-[  146.004079][  T245] type=1400 audit(1797918662.263:116): avc:  denied  { getattr } for  comm="logcat" path="/dev/__properties__/u:object_r:default_prop:s0" dev="tmpfs" ino=147 scontext=u:r:su:s0 tcontext=u:object_r:default_prop:s0 tclass=file permissive=1
-[  146.030751][  T245] logd: HexToBytes: Invalid characters: ", /
-[  146.055465][  T245] type=1400 audit(1797918662.263:117): avc:  denied  { map } for  comm="logcat" path="/dev/__properties__/u:object_r:default_prop:s0" dev="tmpfs" ino=147 scontext=u:r:su:s0 tcontext=u:object_r:default_prop:s0 tclass=file permissive=1
-[  146.081683][  T245] logd: HexToBytes: Invalid characters: ", /
-[  146.096218][  T245] type=1400 audit(1797918662.271:118): avc:  denied  { write } for  comm="logcat" name="logdr" dev="tmpfs" ino=919 scontext=u:r:su:s0 tcontext=u:object_r:logdr_socket:s0 tclass=sock_file permissive=1
-[  146.127505][  T245] type=1400 audit(1797918662.275:119): avc:  denied  { connectto } for  comm="logcat" path="/dev/socket/logdr" scontext=u:r:su:s0 tcontext=u:r:logd:s0 tclass=unix_stream_socket permissive=1
-[  146.178624][  T245] logd: HexToBytes: Invalid size: 19
-[  146.377008][    T1] init: Untracked process (pid: 1499 name: (crash_dump64) ppid: 1 pgrp: 1490 state: Z) exited with status 0
-[  146.388079][    T1] init: Untracked process (pid: 1499 name: (crash_dump64) ppid: 1 pgrp: 1490 state: Z) did not have an associated service entry and will not be reaped
-[  146.406136][    T1] init: Untracked process (pid: 1507 name: (binder:539_2) ppid: 1 pgrp: 1507 state: Z) exited with status 0
-[  146.415492][    T1] init: Untracked process (pid: 1507 name: (binder:539_2) ppid: 1 pgrp: 1507 state: Z) did not have an associated service entry and will not be reaped
-[  146.548312][  T234] servicemanager: Caller(pid=1279,uid=1002,sid=u:r:bluetooth:s0) Found android.hardware.bluetooth.IBluetoothHci/default in device VINTF manifest.
-[  146.764236][  T245] type=1400 audit(1797918663.239:120): avc:  denied  { read } for  comm="adbd" path="socket:[8468]" dev="sockfs" ino=8468 scontext=u:r:su:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
-[  146.778045][  T245] logd: HexToBytes: Invalid size: 15
-[  146.784695][  T245] type=1400 audit(1797918663.239:121): avc:  denied  { write } for  comm="adbd" path="socket:[8468]" dev="sockfs" ino=8468 scontext=u:r:su:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
-[  146.799819][  T245] logd: HexToBytes: Invalid size: 15
-[  147.022579][    T1] init: Untracked process (pid: 1526 name: (crash_dump64) ppid: 1 pgrp: 1520 state: Z) exited with status 0
-[  147.029425][    T1] init: Untracked process (pid: 1526 name: (crash_dump64) ppid: 1 pgrp: 1520 state: Z) did not have an associated service entry and will not be reaped
-[  147.045313][    T1] init: Untracked process (pid: 1528 name: (android.hardwar) ppid: 1 pgrp: 1528 state: Z) exited with status 0
-[  147.052309][    T1] init: Untracked process (pid: 1528 name: (android.hardwar) ppid: 1 pgrp: 1528 state: Z) did not have an associated service entry and will not be reaped
-[  147.636687][  T245] type=1400 audit(1797918664.111:122): avc:  denied  { read } for  comm="watchdog" name="transactions" dev="binder" ino=1048589 scontext=u:r:system_server:s0 tcontext=u:object_r:binderfs_logs_transactions:s0 tclass=file permissive=1
-[  147.664864][  T245] type=1400 audit(1797918664.111:123): avc:  denied  { open } for  comm="watchdog" path="/dev/binderfs/binder_logs/transactions" dev="binder" ino=1048589 scontext=u:r:system_server:s0 tcontext=u:object_r:binderfs_logs_transactions:s0 tclass=file permissive=1
-[  147.695588][  T245] logd: HexToBytes: Invalid characters: ", /
-[  147.708148][  T245] type=1400 audit(1797918664.111:124): avc:  denied  { getattr } for  comm="watchdog" path="/dev/binderfs/binder_logs/transactions" dev="binder" ino=1048589 scontext=u:r:system_server:s0 tcontext=u:object_r:binderfs_logs_transactions:s0 tclass=file permissive=1
-[  147.737106][  T245] logd: HexToBytes: Invalid characters: ", /
-[  147.739941][    T1] init: Untracked process (pid: 1531 name: (crash_dump64) ppid: 1 pgrp: 1530 state: Z) exited with status 0
-[  147.771486][    T1] init: Untracked process (pid: 1531 name: (crash_dump64) ppid: 1 pgrp: 1530 state: Z) did not have an associated service entry and will not be reaped
-[  147.804364][    T1] init: Untracked process (pid: 1533 name: (cameraserver) ppid: 1 pgrp: 1533 state: Z) exited with status 0
-[  147.813699][    T1] init: Untracked process (pid: 1533 name: (cameraserver) ppid: 1 pgrp: 1533 state: Z) did not have an associated service entry and will not be reaped
-[  148.114933][    T1] init: Untracked process (pid: 1538 name: (crash_dump64) ppid: 1 pgrp: 1537 state: Z) exited with status 0
-[  148.134493][    T1] init: Untracked process (pid: 1538 name: (crash_dump64) ppid: 1 pgrp: 1537 state: Z) did not have an associated service entry and will not be reaped
-[  148.153826][    T1] init: Untracked process (pid: 1540 name: (android.hardwar) ppid: 1 pgrp: 1540 state: Z) exited with status 0
-[  148.161781][    T1] init: Untracked process (pid: 1540 name: (android.hardwar) ppid: 1 pgrp: 1540 state: Z) did not have an associated service entry and will not be reaped
-[  148.375985][    T1] init: Untracked process (pid: 1543 name: (crash_dump64) ppid: 1 pgrp: 1542 state: Z) exited with status 0
-[  148.383835][    T1] init: Untracked process (pid: 1543 name: (crash_dump64) ppid: 1 pgrp: 1542 state: Z) did not have an associated service entry and will not be reaped
-[  148.403979][    T1] init: Untracked process (pid: 1545 name: (android.hardwar) ppid: 1 pgrp: 1545 state: Z) exited with status 0
-[  148.419343][    T1] init: Untracked process (pid: 1545 name: (android.hardwar) ppid: 1 pgrp: 1545 state: Z) did not have an associated service entry and will not be reaped
-[  148.546103][    T1] init: Sending SIGKILL to service 'idmap2d' (pid 1372) process group...
-[  148.572696][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_1000/pid_1372
-[  148.606902][    T1] init: Control message: Processed ctl.stop for 'idmap2d' from pid: 738 (system_server)
-[  148.615913][    T1] init: Service 'idmap2d' (pid 1372) received SIGKILL
-[  148.623124][    T1] init: Sending SIGKILL to service 'idmap2d' (pid 1372) process group...
-[  148.637159][    T1] libprocessgroup: Failed to write 1 to /sys/fs/cgroup/system/uid_1000/pid_1372/cgroup.kill: No such file or directory
-[  148.644891][    T1] libprocessgroup: Failed to open /sys/fs/cgroup/system/uid_1000/pid_1372/cgroup.procs: No such file or directory
-[  148.692460][    T1] init: Untracked process (pid: 1548 name: (crash_dump64) ppid: 1 pgrp: 1547 state: Z) exited with status 0
-[  148.702042][    T1] init: Untracked process (pid: 1548 name: (crash_dump64) ppid: 1 pgrp: 1547 state: Z) did not have an associated service entry and will not be reaped
-[  148.719866][    T1] init: Untracked process (pid: 1550 name: (android.hardwar) ppid: 1 pgrp: 1550 state: Z) exited with status 0
-[  148.726140][    T1] init: Untracked process (pid: 1550 name: (android.hardwar) ppid: 1 pgrp: 1550 state: Z) did not have an associated service entry and will not be reaped
-[  149.034428][  T245] type=1400 audit(1797918665.507:125): avc:  denied  { add_name } for  comm="binder:515_3" name="globalAlert" scontext=u:r:netd:s0 tcontext=u:object_r:proc_net:s0 tclass=dir permissive=1
-[  149.051440][  T245] type=1400 audit(1797918665.523:126): avc:  denied  { create } for  comm="binder:515_3" name="globalAlert" scontext=u:r:netd:s0 tcontext=u:object_r:proc_net:s0 tclass=file permissive=1
-[  149.074189][    T1] init: Untracked process (pid: 1553 name: (crash_dump64) ppid: 1 pgrp: 1552 state: Z) exited with status 0
-[  149.081172][    T1] init: Untracked process (pid: 1553 name: (crash_dump64) ppid: 1 pgrp: 1552 state: Z) did not have an associated service entry and will not be reaped
-[  149.094891][    T1] init: Untracked process (pid: 1555 name: (android.hardwar) ppid: 1 pgrp: 1555 state: Z) exited with status 0
-[  149.101628][    T1] init: Untracked process (pid: 1555 name: (android.hardwar) ppid: 1 pgrp: 1555 state: Z) did not have an associated service entry and will not be reaped
-[  149.482758][    T1] init: Untracked process (pid: 1558 name: (crash_dump64) ppid: 1 pgrp: 1557 state: Z) exited with status 0
-[  149.499530][    T1] init: Untracked process (pid: 1558 name: (crash_dump64) ppid: 1 pgrp: 1557 state: Z) did not have an associated service entry and will not be reaped
-[  149.519733][  T245] type=1400 audit(1797918665.951:127): avc:  denied  { getopt } for  comm="server_socket" laddr=::ffff:10.0.2.15 lport=5555 faddr=::ffff:10.0.2.2 fport=35298 scontext=u:r:su:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
-[  149.528355][    T1] init: Untracked process (pid: 1560 name: (servicemanager) ppid: 1 pgrp: 1560 state: Z) exited with status 0
-[  149.540652][  T245] type=1400 audit(1797918665.955:128): avc:  denied  { connectto } for  comm="server_socket" path="/dev/socket/fwmarkd" scontext=u:r:su:s0 tcontext=u:r:netd:s0 tclass=unix_stream_socket permissive=1
-[  149.559378][    T1] init: Untracked process (pid: 1560 name: (servicemanager) ppid: 1 pgrp: 1560 state: Z) did not have an associated service entry and will not be reaped
-[  149.568708][  T245] logd: HexToBytes: Invalid size: 21
-[  149.583598][  T245] type=1400 audit(1797918665.955:129): avc:  denied  { setopt } for  comm="server_socket" laddr=::ffff:10.0.2.15 lport=5555 faddr=::ffff:10.0.2.2 fport=35298 scontext=u:r:su:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
-[  149.602042][  T245] type=1400 audit(1797918665.955:130): avc:  denied  { accept } for  comm="server_socket" lport=5555 scontext=u:r:su:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
-[  149.619132][  T245] type=1400 audit(1797918665.959:131): avc:  denied  { shutdown } for  comm="adbd" laddr=::ffff:10.0.2.15 lport=5555 faddr=::ffff:10.0.2.2 fport=35298 scontext=u:r:su:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
-[  153.256629][  T245] type=1400 audit(1797918669.731:132): avc:  denied  { write } for  comm="adbd" path="socket:[8468]" dev="sockfs" ino=8468 scontext=u:r:su:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
-[  153.271611][  T245] logd: HexToBytes: Invalid size: 15
-[  153.283500][  T245] type=1400 audit(1797918669.731:133): avc:  denied  { read } for  comm="adbd" path="socket:[8468]" dev="sockfs" ino=8468 scontext=u:r:su:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
-[  153.298599][  T245] logd: HexToBytes: Invalid size: 15
-[  153.479598][  T245] type=1400 audit(1797918669.947:134): avc:  denied  { getopt } for  comm="server_socket" laddr=::ffff:10.0.2.15 lport=5555 faddr=::ffff:10.0.2.2 fport=56314 scontext=u:r:su:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
-[  153.493309][  T245] type=1400 audit(1797918669.947:135): avc:  denied  { write } for  comm="server_socket" name="fwmarkd" dev="tmpfs" ino=944 scontext=u:r:su:s0 tcontext=u:object_r:fwmarkd_socket:s0 tclass=sock_file permissive=1
-[  153.596426][  T245] type=1400 audit(1797918669.951:136): avc:  denied  { read write } for  comm="binder:515_2" path="socket:[16409]" dev="sockfs" ino=16409 scontext=u:r:netd:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
-[  153.614015][  T245] logd: HexToBytes: Invalid characters: ", s
-[  153.625431][  T245] type=1400 audit(1797918669.951:137): avc:  denied  { getopt } for  comm="binder:515_2" laddr=::ffff:10.0.2.15 lport=5555 faddr=::ffff:10.0.2.2 fport=56314 scontext=u:r:netd:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
-[  153.656035][  T245] type=1400 audit(1797918669.951:138): avc:  denied  { setopt } for  comm="binder:515_2" laddr=::ffff:10.0.2.15 lport=5555 faddr=::ffff:10.0.2.2 fport=56314 scontext=u:r:netd:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
-[  153.668652][    T1] init: starting service 'idmap2d'...
-[  153.683268][  T245] type=1400 audit(1797918669.951:139): avc:  denied  { setopt } for  comm="server_socket" laddr=::ffff:10.0.2.15 lport=5555 faddr=::ffff:10.0.2.2 fport=56314 scontext=u:r:su:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
-[  153.736829][  T245] type=1400 audit(1797918669.955:140): avc:  denied  { accept } for  comm="server_socket" lport=5555 scontext=u:r:su:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
-[  153.738001][    T1] init: ... started service 'idmap2d' has pid 1587
-[  153.763921][  T245] type=1400 audit(1797918669.955:141): avc:  denied  { shutdown } for  comm="adbd" laddr=::ffff:10.0.2.15 lport=5555 faddr=::ffff:10.0.2.2 fport=56314 scontext=u:r:su:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
-[  153.775427][    T1] init: Control message: Processed ctl.start for 'idmap2d' from pid: 738 (system_server)
-[  154.874054][  T240] logd: logdr: UID=1002 GID=1002 PID=1565 n tail=500 logMask=8 pid=1279 start=0ns deadline=0ns
-[  154.900284][  T240] logd: logdr: UID=1002 GID=1002 PID=1565 n tail=500 logMask=1 pid=1279 start=0ns deadline=0ns
-[  154.935508][  T234] servicemanager: Caller(pid=738,uid=1000,sid=u:r:system_server:s0) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
-[  154.953591][  T234] servicemanager: Caller(pid=738,uid=1000,sid=u:r:system_server:s0) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
-[  154.988529][  T234] servicemanager: Caller(pid=738,uid=1000,sid=u:r:system_server:s0) Found mapper/minigbm_upstream in device VINTF manifest.
-[  155.287683][    T1] init: Untracked process (pid: 1570 name: (crash_dump64) ppid: 1 pgrp: 1567 state: Z) exited with status 0
-[  155.299370][    T1] init: Untracked process (pid: 1570 name: (crash_dump64) ppid: 1 pgrp: 1567 state: Z) did not have an associated service entry and will not be reaped
-[  155.316252][    T1] init: Untracked process (pid: 1572 name: (android.hardwar) ppid: 1 pgrp: 1572 state: Z) exited with status 0
-[  155.327318][    T1] init: Untracked process (pid: 1572 name: (android.hardwar) ppid: 1 pgrp: 1572 state: Z) did not have an associated service entry and will not be reaped
-[  155.375220][    T1] init: Untracked process (pid: 1580 name: (crash_dump64) ppid: 1 pgrp: 1578 state: Z) exited with status 0
-[  155.384473][    T1] init: Untracked process (pid: 1580 name: (crash_dump64) ppid: 1 pgrp: 1578 state: Z) did not have an associated service entry and will not be reaped
-[  155.400486][    T1] init: Untracked process (pid: 1565 name: (crash_dump64) ppid: 1 pgrp: 1564 state: Z) exited with status 0
-[  155.408086][    T1] init: Untracked process (pid: 1565 name: (crash_dump64) ppid: 1 pgrp: 1564 state: Z) did not have an associated service entry and will not be reaped
-[  155.421841][    T1] init: Untracked process (pid: 1583 name: (mediametrics) ppid: 1 pgrp: 1583 state: Z) exited with status 0
-[  155.428589][    T1] init: Untracked process (pid: 1583 name: (mediametrics) ppid: 1 pgrp: 1583 state: Z) did not have an associated service entry and will not be reaped
-[  155.496034][    T1] init: Untracked process (pid: 1588 name: (crash_dump64) ppid: 1 pgrp: 1586 state: Z) exited with status 0
-[  155.504911][    T1] init: Untracked process (pid: 1588 name: (crash_dump64) ppid: 1 pgrp: 1586 state: Z) did not have an associated service entry and will not be reaped
-[  155.524806][    T1] init: Untracked process (pid: 1569 name: (droid.bluetooth) ppid: 1 pgrp: 1569 state: Z) exited with status 0
-[  155.539361][    T1] init: Untracked process (pid: 1569 name: (droid.bluetooth) ppid: 1 pgrp: 1569 state: Z) did not have an associated service entry and will not be reaped
-[  155.565648][    T1] init: Untracked process (pid: 1590 name: (audioserver) ppid: 1 pgrp: 1590 state: Z) exited with status 0
-[  155.572635][    T1] init: Untracked process (pid: 1590 name: (audioserver) ppid: 1 pgrp: 1590 state: Z) did not have an associated service entry and will not be reaped
-[  155.776012][   T62] binder: release 1279:1517 transaction 28109 out, still active
-[  156.410516][    T1] init: Untracked process (pid: 1606 name: (pbtombstone) ppid: 1 pgrp: 517 state: Z) exited with status 1
-[  156.423300][    T1] init: Untracked process (pid: 1606 name: (pbtombstone) ppid: 1 pgrp: 517 state: Z) did not have an associated service entry and will not be reaped
-[  157.293947][  T245] type=1400 audit(1797918673.731:142): avc:  denied  { write } for  comm="adbd" path="socket:[8468]" dev="sockfs" ino=8468 scontext=u:r:su:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
-[  157.310830][  T245] logd: HexToBytes: Invalid size: 15
-[  157.691899][  T245] type=1400 audit(1797918674.167:143): avc:  denied  { read } for  comm="adbd" path="socket:[8468]" dev="sockfs" ino=8468 scontext=u:r:su:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
-[  157.715606][  T245] logd: HexToBytes: Invalid size: 15
-[  158.351785][  T234] servicemanager: Caller(pid=1615,uid=1002,sid=u:r:bluetooth:s0) Found android.hardware.bluetooth.IBluetoothHci/default in device VINTF manifest.
-[  160.038834][  T245] type=1400 audit(1797918676.507:144): avc:  denied  { getopt } for  comm="server_socket" laddr=::ffff:10.0.2.15 lport=5555 faddr=::ffff:10.0.2.2 fport=55108 scontext=u:r:su:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
-[  160.064183][  T245] type=1400 audit(1797918676.511:145): avc:  denied  { write } for  comm="server_socket" name="fwmarkd" dev="tmpfs" ino=944 scontext=u:r:su:s0 tcontext=u:object_r:fwmarkd_socket:s0 tclass=sock_file permissive=1
-[  160.097678][  T245] type=1400 audit(1797918676.511:146): avc:  denied  { connectto } for  comm="server_socket" path="/dev/socket/fwmarkd" scontext=u:r:su:s0 tcontext=u:r:netd:s0 tclass=unix_stream_socket permissive=1
-[  160.124485][  T245] logd: HexToBytes: Invalid size: 21
-[  160.135767][  T245] type=1400 audit(1797918676.519:147): avc:  denied  { use } for  comm="binder:515_2" path="socket:[16537]" dev="sockfs" ino=16537 scontext=u:r:netd:s0 tcontext=u:r:su:s0 tclass=fd permissive=1
-[  160.156209][  T245] logd: HexToBytes: Invalid characters: ", s
-[  160.168106][  T245] type=1400 audit(1797918676.519:148): avc:  denied  { read write } for  comm="binder:515_2" path="socket:[16537]" dev="sockfs" ino=16537 scontext=u:r:netd:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
-[  160.187116][  T245] logd: HexToBytes: Invalid characters: ", s
-[  160.198776][  T245] type=1400 audit(1797918676.519:149): avc:  denied  { getopt } for  comm="binder:515_2" laddr=::ffff:10.0.2.15 lport=5555 faddr=::ffff:10.0.2.2 fport=55108 scontext=u:r:netd:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
-[  160.213068][  T245] type=1400 audit(1797918676.519:150): avc:  denied  { setopt } for  comm="binder:515_2" laddr=::ffff:10.0.2.15 lport=5555 faddr=::ffff:10.0.2.2 fport=55108 scontext=u:r:netd:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
-[  160.231863][  T245] type=1400 audit(1797918676.519:151): avc:  denied  { setopt } for  comm="server_socket" laddr=::ffff:10.0.2.15 lport=5555 faddr=::ffff:10.0.2.2 fport=55108 scontext=u:r:su:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
-[  160.247138][  T245] type=1400 audit(1797918676.523:152): avc:  denied  { accept } for  comm="server_socket" lport=5555 scontext=u:r:su:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
-[  160.261186][  T245] type=1400 audit(1797918676.571:153): avc:  denied  { shutdown } for  comm="adbd" laddr=::ffff:10.0.2.15 lport=5555 faddr=::ffff:10.0.2.2 fport=55108 scontext=u:r:su:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
-[  160.275737][  T245] type=1400 audit(1797918676.683:154): avc:  denied  { dac_override } for  comm="sh" capability=1  scontext=u:r:su:s0 tcontext=u:r:su:s0 tclass=capability permissive=1
-[  160.289667][  T245] type=1400 audit(1797918676.683:155): avc:  denied  { write search } for  comm="sh" name="tmp" dev="dm-55" ino=409602 scontext=u:r:su:s0 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=1
-[  160.304336][  T245] type=1400 audit(1797918676.683:156): avc:  denied  { getattr } for  comm="sh" path="/data/local/tmp" dev="dm-55" ino=409602 scontext=u:r:su:s0 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=1
-[  160.318818][  T245] logd: HexToBytes: Invalid size: 17
-[  160.325860][  T245] type=1400 audit(1797918676.795:157): avc:  denied  { read } for  comm="getprop" name="u:object_r:boot_status_prop:s0" dev="tmpfs" ino=82 scontext=u:r:su:s0 tcontext=u:object_r:boot_status_prop:s0 tclass=file permissive=1
-[  160.341720][  T245] type=1400 audit(1797918676.795:158): avc:  denied  { open } for  comm="getprop" path="/dev/__properties__/u:object_r:boot_status_prop:s0" dev="tmpfs" ino=82 scontext=u:r:su:s0 tcontext=u:object_r:boot_status_prop:s0 tclass=file permissive=1
-[  160.357459][  T245] logd: HexToBytes: Invalid characters: ", /
-[  160.365173][  T245] type=1400 audit(1797918676.795:159): avc:  denied  { getattr } for  comm="getprop" path="/dev/__properties__/u:object_r:boot_status_prop:s0" dev="tmpfs" ino=82 scontext=u:r:su:s0 tcontext=u:object_r:boot_status_prop:s0 tclass=file permissive=1
-[  160.379724][  T245] logd: HexToBytes: Invalid characters: ", /
-[  160.386901][  T245] type=1400 audit(1797918676.795:160): avc:  denied  { map } for  comm="getprop" path="/dev/__properties__/u:object_r:boot_status_prop:s0" dev="tmpfs" ino=82 scontext=u:r:su:s0 tcontext=u:object_r:boot_status_prop:s0 tclass=file permissive=1
-[  160.401057][  T245] logd: HexToBytes: Invalid characters: ", /
-[  164.206882][    T1] init: Sending SIGKILL to service 'idmap2d' (pid 1587) process group...
-[  164.247955][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_1000/pid_1587
-[  164.260162][    T1] init: Control message: Processed ctl.stop for 'idmap2d' from pid: 738 (system_server)
-[  164.272727][    T1] init: Service 'idmap2d' (pid 1587) received SIGKILL
-[  164.279836][    T1] init: Sending SIGKILL to service 'idmap2d' (pid 1587) process group...
-[  164.287645][    T1] libprocessgroup: Failed to write 1 to /sys/fs/cgroup/system/uid_1000/pid_1587/cgroup.kill: No such file or directory
-[  164.296049][    T1] libprocessgroup: Failed to open /sys/fs/cgroup/system/uid_1000/pid_1587/cgroup.procs: No such file or directory
-[  164.715695][  T240] logd: logdr: UID=1002 GID=1002 PID=1657 n tail=500 logMask=8 pid=1615 start=0ns deadline=0ns
-[  164.744488][  T240] logd: logdr: UID=1002 GID=1002 PID=1657 n tail=500 logMask=1 pid=1615 start=0ns deadline=0ns
-[  165.120440][    T1] init: Untracked process (pid: 1657 name: (crash_dump64) ppid: 1 pgrp: 1655 state: Z) exited with status 0
-[  165.135356][    T1] init: Untracked process (pid: 1657 name: (crash_dump64) ppid: 1 pgrp: 1655 state: Z) did not have an associated service entry and will not be reaped
-[  165.213184][   T62] binder: release 1615:1647 transaction 30229 out, still active
-[  165.219581][   T62] binder: undelivered TRANSACTION_COMPLETE
-[  165.322180][    T1] init: Untracked process (pid: 1659 name: (droid.bluetooth) ppid: 1 pgrp: 1659 state: Z) exited with status 0
-[  165.332289][    T1] init: Untracked process (pid: 1659 name: (droid.bluetooth) ppid: 1 pgrp: 1659 state: Z) did not have an associated service entry and will not be reaped
-[  165.769215][    T1] init: Untracked process (pid: 1666 name: (pbtombstone) ppid: 1 pgrp: 517 state: Z) exited with status 1
-[  165.783420][    T1] init: Untracked process (pid: 1666 name: (pbtombstone) ppid: 1 pgrp: 517 state: Z) did not have an associated service entry and will not be reaped
-[  181.251655][  T245] type=1400 audit(1797918697.723:161): avc:  denied  { write } for  comm="server_socket" name="fwmarkd" dev="tmpfs" ino=944 scontext=u:r:su:s0 tcontext=u:object_r:fwmarkd_socket:s0 tclass=sock_file permissive=1
-[  181.342363][  T245] type=1400 audit(1797918697.727:162): avc:  denied  { use } for  comm="binder:515_2" path="socket:[19000]" dev="sockfs" ino=19000 scontext=u:r:netd:s0 tcontext=u:r:su:s0 tclass=fd permissive=1
-[  181.356993][  T245] logd: HexToBytes: Invalid characters: ", s
-[  181.369503][  T245] type=1400 audit(1797918697.727:163): avc:  denied  { read write } for  comm="binder:515_2" path="socket:[19000]" dev="sockfs" ino=19000 scontext=u:r:netd:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
-[  181.385424][  T245] logd: HexToBytes: Invalid characters: ", s
-[  181.392469][  T245] type=1400 audit(1797918697.727:164): avc:  denied  { getopt } for  comm="binder:515_2" laddr=::ffff:10.0.2.15 lport=5555 faddr=::ffff:10.0.2.2 fport=47930 scontext=u:r:netd:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
-[  181.405577][  T245] type=1400 audit(1797918697.727:165): avc:  denied  { setopt } for  comm="binder:515_2" laddr=::ffff:10.0.2.15 lport=5555 faddr=::ffff:10.0.2.2 fport=47930 scontext=u:r:netd:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
-[  181.569003][  T245] type=1400 audit(1797918698.043:166): avc:  denied  { read } for  comm="getprop" name="u:object_r:boot_status_prop:s0" dev="tmpfs" ino=82 scontext=u:r:su:s0 tcontext=u:object_r:boot_status_prop:s0 tclass=file permissive=1
-[  181.582841][  T245] type=1400 audit(1797918698.043:167): avc:  denied  { open } for  comm="getprop" path="/dev/__properties__/u:object_r:boot_status_prop:s0" dev="tmpfs" ino=82 scontext=u:r:su:s0 tcontext=u:object_r:boot_status_prop:s0 tclass=file permissive=1
-[  181.596719][  T245] logd: HexToBytes: Invalid characters: ", /
-[  181.608613][  T245] type=1400 audit(1797918698.043:168): avc:  denied  { getattr } for  comm="getprop" path="/dev/__properties__/u:object_r:boot_status_prop:s0" dev="tmpfs" ino=82 scontext=u:r:su:s0 tcontext=u:object_r:boot_status_prop:s0 tclass=file permissive=1
-[  181.620668][  T245] logd: HexToBytes: Invalid characters: ", /
-[  181.627299][  T245] type=1400 audit(1797918698.043:169): avc:  denied  { map } for  comm="getprop" path="/dev/__properties__/u:object_r:boot_status_prop:s0" dev="tmpfs" ino=82 scontext=u:r:su:s0 tcontext=u:object_r:boot_status_prop:s0 tclass=file permissive=1
-[  181.638857][  T245] logd: HexToBytes: Invalid characters: ", /
-[  182.396166][    T1] init: Service 'bootanim' (pid 690) exited with status 0 oneshot service took 117.539001 seconds in background
-[  182.402463][    T1] init: Sending SIGKILL to service 'bootanim' (pid 690) process group...
-[  182.409703][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_1003/pid_690
-[  227.464653][  T234] servicemanager: Caller(pid=570,uid=1000,sid=u:r:surfaceflinger:s0) Found android.hardware.power.IPower/default in device VINTF manifest.
-[  227.710851][  T234] servicemanager: Caller(pid=247,uid=0,sid=u:r:vold:s0) Found android.hardware.boot.IBootControl/default in device VINTF manifest.
-[  227.868259][  T245] type=1400 audit(1797918744.339:170): avc:  denied  { write } for  comm="adbd" path="socket:[8468]" dev="sockfs" ino=8468 scontext=u:r:su:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
-[  227.885465][  T245] logd: HexToBytes: Invalid size: 15
-[  227.892653][  T245] type=1400 audit(1797918744.339:171): avc:  denied  { read } for  comm="adbd" path="socket:[8468]" dev="sockfs" ino=8468 scontext=u:r:su:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
-[  227.907145][  T245] logd: HexToBytes: Invalid size: 15
-[  228.419136][  T245] type=1400 audit(1797918744.887:172): avc:  denied  { accept } for  comm=616462642061757468 path="/dev/socket/adbd" scontext=u:r:su:s0 tcontext=u:r:adbd:s0 tclass=unix_stream_socket permissive=1
-[  228.448167][  T234] servicemanager: Caller(pid=738,uid=1000,sid=u:r:system_server:s0) Could not find vendor.lineage.livedisplay.IAdaptiveBacklight/default in the VINTF manifest. No alternative instances declared in VINTF.
-[  228.462061][  T245] logd: HexToBytes: Invalid characters: ", /
-[  228.472634][  T245] type=1400 audit(1797918744.891:173): avc:  denied  { getopt } for  comm=616462642061757468 path="/dev/socket/adbd" scontext=u:r:su:s0 tcontext=u:r:adbd:s0 tclass=unix_stream_socket permissive=1
-[  228.473789][  T234] servicemanager: Caller(pid=738,uid=1000,sid=u:r:system_server:s0) Could not find vendor.lineage.livedisplay.IColorEnhancement/default in the VINTF manifest. No alternative instances declared in VINTF.
-[  228.491983][  T245] logd: HexToBytes: Invalid characters: ", /
-[  228.507545][  T234] servicemanager: Caller(pid=738,uid=1000,sid=u:r:system_server:s0) Could not find vendor.lineage.livedisplay.IAutoContrast/default in the VINTF manifest. No alternative instances declared in VINTF.
-[  228.524580][  T234] servicemanager: Caller(pid=738,uid=1000,sid=u:r:system_server:s0) Could not find vendor.lineage.livedisplay.IDisplayColorCalibration/default in the VINTF manifest. No alternative instances declared in VINTF.
-[  228.541661][  T234] servicemanager: Caller(pid=738,uid=1000,sid=u:r:system_server:s0) Could not find vendor.lineage.livedisplay.IDisplayModes/default in the VINTF manifest. No alternative instances declared in VINTF.
-[  228.558140][  T234] servicemanager: Caller(pid=738,uid=1000,sid=u:r:system_server:s0) Could not find vendor.lineage.livedisplay.IReadingEnhancement/default in the VINTF manifest. No alternative instances declared in VINTF.
-[  228.574140][  T234] servicemanager: Caller(pid=738,uid=1000,sid=u:r:system_server:s0) Could not find vendor.lineage.livedisplay.IAntiFlicker/default in the VINTF manifest. No alternative instances declared in VINTF.
-[  228.623495][  T234] servicemanager: Caller(pid=738,uid=1000,sid=u:r:system_server:s0) Could not find vendor.lineage.livedisplay.IColorBalance/default in the VINTF manifest. No alternative instances declared in VINTF.
-[  228.646076][  T234] servicemanager: Caller(pid=738,uid=1000,sid=u:r:system_server:s0) Could not find vendor.lineage.livedisplay.ISunlightEnhancement/default in the VINTF manifest. No alternative instances declared in VINTF.
-[  228.665577][  T234] servicemanager: Caller(pid=738,uid=1000,sid=u:r:system_server:s0) Could not find vendor.lineage.livedisplay.IPictureAdjustment/default in the VINTF manifest. No alternative instances declared in VINTF.
-[  228.771233][  T234] servicemanager: Notifying apexservice they do (previously: don't) have clients when service is guaranteed to be in use
+4] servicemanager: Notifying apexservice they do (previously: don't) have clients when service is guaranteed to be in use
 [  228.785475][  T496] libbinder.AidlLazyServiceRegistrar: Process has 1 (of 1 available) client(s) in use after notification apexservice has clients: 1
 [  228.785478][  T497] apexd: markBootCompleted() received by ApexService
 [  228.785625][  T496] libbinder.AidlLazyServiceRegistrar: Shutdown prevented by forcePersist override flag.
@@ -1369,6 +842,947 @@
 [  284.489083][    T1] init: sync() before umount took3122ms
 [  284.495535][    T1] init: Zram has not been swapped on
 [  284.500745][    T1] init: Ready to unmount apexes. So far shutdown sequence took 7787ms
+[  284.672578][ T2681] apexd: Started. subcommand = --unmount-all
+[  284.678811][ T2681] apexd-unmount-all: Populating APEX database from mounts...
+[  284.691875][ T2681] apexd-unmount-all: Found "/apex/com.android.healthfitness@361099999" backed by file /system/apex/com.android.healthfitness.apex
+[  284.698052][ T2681] apexd-unmount-all: Found "/apex/com.android.os.statsd@361099999" backed by file /system/apex/com.android.os.statsd.apex
+[  284.707730][ T2681] apexd-unmount-all: Found "/apex/com.android.adservices@361099999" backed by file /data/apex/decompressed/com.android.adservices@361099999.decompressed.apex
+[  284.717284][ T2681] apexd-unmount-all: Found "/apex/com.android.hardware.wpa_supplicant@1" backed by file /vendor/apex/com.android.hardware.wpa_supplicant.mainline_common.apex
+[  284.728246][ T2681] apexd-unmount-all: Found "/apex/com.android.ipsec@361099999" backed by file /data/apex/decompressed/com.android.ipsec@361099999.decompressed.apex
+[  284.738816][ T2681] apexd-unmount-all: Found "/apex/com.android.hardware.gatekeeper@1" backed by file /vendor/apex/com.android.hardware.gatekeeper.nonsecure.apex
+[  284.749255][ T2681] apexd-unmount-all: Found "/apex/com.android.virt@3" backed by file /system/apex/com.android.virt.apex
+[  284.755242][ T2681] apexd-unmount-all: Found "/apex/com.android.hardware.sensors@1" backed by file /vendor/apex/com.android.hardware.sensors.apex
+[  284.761247][ T2681] apexd-unmount-all: Found "/apex/com.android.runtime@1" backed by file /system/apex/com.android.runtime.apex
+[  284.767993][ T2681] apexd-unmount-all: Found "/apex/com.android.conscrypt@361099999" backed by file /data/apex/decompressed/com.android.conscrypt@361099999.decompressed.apex
+[  284.778434][ T2681] apexd-unmount-all: Found "/apex/com.android.hardware.graphics.composer@1" backed by file /vendor/apex/com.android.hardware.graphics.composer.drm_hwcomposer_upstream.apex
+[  284.789287][ T2681] apexd-unmount-all: Found "/apex/com.android.hardware.boot@1" backed by file /vendor/apex/com.android.hardware.boot.grub.apex
+[  284.795647][ T2681] apexd-unmount-all: Found "/apex/com.android.hardware.drm.clearkey@1" backed by file /vendor/apex/com.android.hardware.drm.clearkey.apex
+[  284.801950][ T2681] apexd-unmount-all: Found "/apex/com.android.sdkext@361099999" backed by file /system/apex/com.android.sdkext.apex
+[  284.808168][ T2681] apexd-unmount-all: Found "/apex/com.google.cf.health@1" backed by file /vendor/apex/com.google.cf.health.apex
+[  284.814380][ T2681] apexd-unmount-all: Found "/apex/com.android.hardware.power@1" backed by file /vendor/apex/com.android.hardware.power.apex
+[  284.821067][ T2681] apexd-unmount-all: Found "/apex/com.android.hardware.audio@1" backed by file /vendor/apex/com.android.hardware.audio.apex
+[  284.828127][ T2681] apexd-unmount-all: Found "/apex/com.android.configinfrastructure@361099999" backed by file /data/apex/decompressed/com.android.configinfrastructure@361099999.decompressed.apex
+[  284.838672][ T2681] apexd-unmount-all: Found "/apex/com.android.compos@3" backed by file /system_ext/apex/com.android.compos.apex
+[  284.844866][ T2681] apexd-unmount-all: Found "/apex/com.android.apex.cts.shim@1" backed by file /system/apex/com.android.apex.cts.shim.apex
+[  284.851180][ T2681] apexd-unmount-all: Found "/apex/com.android.devicelock@1" backed by file /system/apex/com.android.devicelock.apex
+[  284.857848][ T2681] apexd-unmount-all: Found "/apex/com.android.adbd@361099999" backed by file /data/apex/decompressed/com.android.adbd@361099999.decompressed.apex
+[  284.869035][ T2681] apexd-unmount-all: Found "/apex/com.android.tethering@361099999" backed by file /data/apex/decompressed/com.android.tethering@361099999.decompressed.apex
+[  284.880535][ T2681] apexd-unmount-all: Found "/apex/com.android.appsearch@361099999" backed by file /data/apex/decompressed/com.android.appsearch@361099999.decompressed.apex
+[  284.892671][ T2681] apexd-unmount-all: Found "/apex/com.android.art@361099999" backed by file /data/apex/decompressed/com.android.art@361099999.decompressed.apex
+[  284.904676][ T2681] apexd-unmount-all: Found "/apex/com.android.resolv@361099999" backed by file /data/apex/decompressed/com.android.resolv@361099999.decompressed.apex
+[  284.916673][ T2681] apexd-unmount-all: Found "/apex/com.android.bt@361099999" backed by file /data/apex/decompressed/com.android.bt@361099999.decompressed.apex
+[  284.928201][ T2681] apexd-unmount-all: Found "/apex/com.android.hardware.cas@1" backed by file /vendor/apex/com.android.hardware.cas.apex
+[  284.935896][ T2681] apexd-unmount-all: Found "/apex/com.android.uwb@361099999" backed by file /data/apex/decompressed/com.android.uwb@361099999.decompressed.apex
+[  284.948552][ T2681] apexd-unmount-all: Found "/apex/com.android.media.swcodec@361099999" backed by file /data/apex/decompressed/com.android.media.swcodec@361099999.decompressed.apex
+[  284.960661][ T2681] apexd-unmount-all: Found "/apex/com.android.i18n@1" backed by file /system/apex/com.android.i18n.apex
+[  284.967389][ T2681] apexd-unmount-all: Found "/apex/com.android.hardware.memtrack@1" backed by file /vendor/apex/com.android.hardware.memtrack.apex
+[  284.974821][ T2681] apexd-unmount-all: Found "/apex/com.android.permission@361099999" backed by file /data/apex/decompressed/com.android.permission@361099999.decompressed.apex
+[  284.987321][ T2681] apexd-unmount-all: Found "/apex/org.lineageos.device.gralloc@1" backed by file /vendor/apex/org.lineageos.device.gralloc.minigbm_upstream.apex
+[  285.000462][ T2681] apexd-unmount-all: Found "/apex/com.android.wifi@361099999" backed by file /data/apex/decompressed/com.android.wifi@361099999.decompressed.apex
+[  285.013575][ T2681] apexd-unmount-all: Found "/apex/com.android.neuralnetworks@361099999" backed by file /data/apex/decompressed/com.android.neuralnetworks@361099999.decompressed.apex
+[  285.026513][ T2681] apexd-unmount-all: Found "/apex/com.android.mediaprovider@361099999" backed by file /data/apex/decompressed/com.android.mediaprovider@361099999.decompressed.apex
+[  285.039879][ T2681] apexd-unmount-all: Found "/apex/com.android.ondevicepersonalization@361099999" backed by file /data/apex/decompressed/com.android.ondevicepersonalization@361099999.decompressed.apex
+[  285.053640][ T2681] apexd-unmount-all: Found "/apex/com.android.telephonycore@361099999" backed by file /data/apex/decompressed/com.android.telephonycore@361099999.decompressed.apex
+[  285.067383][ T2681] apexd-unmount-all: Found "/apex/com.android.media@361099999" backed by file /data/apex/decompressed/com.android.media@361099999.decompressed.apex
+[  285.080549][ T2681] apexd-unmount-all: Found "/apex/com.android.tzdata@361099999" backed by file /system/apex/com.android.tzdata.apex
+[  285.088463][ T2681] apexd-unmount-all: Found "/apex/com.android.scheduling@361099999" backed by file /data/apex/decompressed/com.android.scheduling@361099999.decompressed.apex
+[  285.101733][ T2681] apexd-unmount-all: Found "/apex/com.android.crashrecovery@361099999" backed by file /data/apex/decompressed/com.android.crashrecovery@361099999.decompressed.apex
+[  285.114706][ T2681] apexd-unmount-all: Found "/apex/com.android.rkpd@361099999" backed by file /system/apex/com.android.rkpd.apex
+[  285.122543][ T2681] apexd-unmount-all: Found "/apex/com.android.extservices@361099999" backed by file /data/apex/decompressed/com.android.extservices@361099999.decompressed.apex
+[  285.136586][ T2681] apexd-unmount-all: Found "/apex/com.android.nfcservices@361099999" backed by file /data/apex/decompressed/com.android.nfcservices@361099999.decompressed.apex
+[  285.150628][ T2681] apexd-unmount-all: Found "/apex/com.android.uprobestats@361099999" backed by file /data/apex/decompressed/com.android.uprobestats@361099999.decompressed.apex
+[  285.164812][ T2681] apexd-unmount-all: Found "/apex/com.android.profiling@361099999" backed by file /data/apex/decompressed/com.android.profiling@361099999.decompressed.apex
+[  285.178686][ T2681] apexd-unmount-all: 48 packages restored.
+[  285.186180][ T2681] apexd-unmount-all: Unmounting /data/apex/decompressed/com.android.adbd@361099999.decompressed.apex mounted on /apex/com.android.adbd@361099999
+[  285.214955][ T2681] EXT4-fs (dm-50): unmounting filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250.
+[  285.260949][ T2681] apexd-unmount-all: Unmounting /data/apex/decompressed/com.android.adservices@361099999.decompressed.apex mounted on /apex/com.android.adservices@361099999
+[  285.293715][ T2681] EXT4-fs (dm-34): unmounting filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250.
+[  285.327319][ T2681] apexd-unmount-all: Unmounting /system/apex/com.android.apex.cts.shim.apex mounted on /apex/com.android.apex.cts.shim@1
+[  285.337862][ T2681] EXT4-fs (loop32): unmounting filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250.
+[  285.345856][ T2681] apexd-unmount-all: Unmounting /data/apex/decompressed/com.android.appsearch@361099999.decompressed.apex mounted on /apex/com.android.appsearch@361099999
+[  285.364893][ T2681] EXT4-fs (dm-20): unmounting filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250.
+[  285.406027][ T2681] apexd-unmount-all: Unmounting /data/apex/decompressed/com.android.art@361099999.decompressed.apex mounted on /apex/com.android.art@361099999
+[  285.439248][ T2681] EXT4-fs (dm-26): unmounting filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250.
+[  285.477120][ T2681] apexd-unmount-all: Unmounting /data/apex/decompressed/com.android.bt@361099999.decompressed.apex mounted on /apex/com.android.bt@361099999
+[  285.508814][ T2681] EXT4-fs (dm-19): unmounting filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250.
+[  285.546644][ T2681] apexd-unmount-all: Unmounting /system_ext/apex/com.android.compos.apex mounted on /apex/com.android.compos@3
+[  285.557374][ T2681] EXT4-fs (loop30): unmounting filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250.
+[  285.565333][ T2681] apexd-unmount-all: Unmounting /data/apex/decompressed/com.android.configinfrastructure@361099999.decompressed.apex mounted on /apex/com.android.configinfrastructure@361099999
+[  285.584960][ T2681] EXT4-fs (dm-27): unmounting filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250.
+[  285.625455][ T2681] apexd-unmount-all: Unmounting /data/apex/decompressed/com.android.conscrypt@361099999.decompressed.apex mounted on /apex/com.android.conscrypt@361099999
+[  285.644560][ T2681] EXT4-fs (dm-7): unmounting filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250.
+[  285.681247][ T2681] apexd-unmount-all: Unmounting /data/apex/decompressed/com.android.crashrecovery@361099999.decompressed.apex mounted on /apex/com.android.crashrecovery@361099999
+[  285.697444][ T2681] EXT4-fs (dm-54): unmounting filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250.
+[  285.743678][ T2681] apexd-unmount-all: Unmounting /system/apex/com.android.devicelock.apex mounted on /apex/com.android.devicelock@1
+[  285.757564][ T2681] EXT4-fs (loop34): unmounting filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250.
+[  285.765328][ T2681] apexd-unmount-all: Unmounting /data/apex/decompressed/com.android.extservices@361099999.decompressed.apex mounted on /apex/com.android.extservices@361099999
+[  285.799527][ T2681] EXT4-fs (dm-47): unmounting filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250.
+[  285.838861][ T2681] apexd-unmount-all: Unmounting /vendor/apex/com.android.hardware.audio.apex mounted on /apex/com.android.hardware.audio@1
+[  285.863710][ T2681] EXT4-fs (loop35): unmounting filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250.
+[  285.871437][ T2681] apexd-unmount-all: Unmounting /vendor/apex/com.android.hardware.boot.grub.apex mounted on /apex/com.android.hardware.boot@1
+[  285.880581][ T2681] EXT4-fs (loop17): unmounting filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250.
+[  285.888079][ T2681] apexd-unmount-all: Unmounting /vendor/apex/com.android.hardware.cas.apex mounted on /apex/com.android.hardware.cas@1
+[  285.897287][ T2681] EXT4-fs (loop38): unmounting filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250.
+[  285.904680][ T2681] apexd-unmount-all: Unmounting /vendor/apex/com.android.hardware.drm.clearkey.apex mounted on /apex/com.android.hardware.drm.clearkey@1
+[  285.916367][ T2681] EXT4-fs (loop25): unmounting filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250.
+[  285.923942][ T2681] apexd-unmount-all: Unmounting /vendor/apex/com.android.hardware.gatekeeper.nonsecure.apex mounted on /apex/com.android.hardware.gatekeeper@1
+[  285.938411][ T2681] EXT4-fs (loop15): unmounting filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250.
+[  285.945810][ T2681] apexd-unmount-all: Unmounting /vendor/apex/com.android.hardware.graphics.composer.drm_hwcomposer_upstream.apex mounted on /apex/com.android.hardware.graphics.composer@1
+[  285.964932][ T2681] EXT4-fs (loop19): unmounting filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250.
+[  285.972655][ T2681] apexd-unmount-all: Unmounting /vendor/apex/com.android.hardware.memtrack.apex mounted on /apex/com.android.hardware.memtrack@1
+[  285.982412][ T2681] EXT4-fs (loop42): unmounting filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250.
+[  285.990126][ T2681] apexd-unmount-all: Unmounting /vendor/apex/com.android.hardware.power.apex mounted on /apex/com.android.hardware.power@1
+[  286.001258][ T2681] EXT4-fs (loop18): unmounting filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250.
+[  286.008580][ T2681] apexd-unmount-all: Unmounting /vendor/apex/com.android.hardware.sensors.apex mounted on /apex/com.android.hardware.sensors@1
+[  286.018463][ T2681] EXT4-fs (loop16): unmounting filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250.
+[  286.026269][ T2681] apexd-unmount-all: Unmounting /vendor/apex/com.android.hardware.wpa_supplicant.mainline_common.apex mounted on /apex/com.android.hardware.wpa_supplicant@1
+[  286.041155][ T2681] EXT4-fs (loop12): unmounting filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250.
+[  286.048468][ T2681] apexd-unmount-all: Unmounting /system/apex/com.android.healthfitness.apex mounted on /apex/com.android.healthfitness@361099999
+[  286.068999][ T2681] EXT4-fs (loop10): unmounting filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250.
+[  286.076442][ T2681] apexd-unmount-all: Unmounting /system/apex/com.android.i18n.apex mounted on /apex/com.android.i18n@1
+[  286.100680][ T2681] EXT4-fs (loop45): unmounting filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250.
+[  286.108123][ T2681] apexd-unmount-all: Unmounting /data/apex/decompressed/com.android.ipsec@361099999.decompressed.apex mounted on /apex/com.android.ipsec@361099999
+[  286.123105][ T2681] EXT4-fs (dm-9): unmounting filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250.
+[  286.154878][ T2681] apexd-unmount-all: Unmounting /data/apex/decompressed/com.android.media@361099999.decompressed.apex mounted on /apex/com.android.media@361099999
+[  286.174498][ T2681] EXT4-fs (dm-42): unmounting filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250.
+[  286.215748][ T2681] apexd-unmount-all: Unmounting /data/apex/decompressed/com.android.media.swcodec@361099999.decompressed.apex mounted on /apex/com.android.media.swcodec@361099999
+[  286.250457][ T2681] EXT4-fs (dm-30): unmounting filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250.
+[  286.290551][ T2681] apexd-unmount-all: Unmounting /data/apex/decompressed/com.android.mediaprovider@361099999.decompressed.apex mounted on /apex/com.android.mediaprovider@361099999
+[  286.320399][ T2681] EXT4-fs (dm-51): unmounting filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250.
+[  286.360948][ T2681] apexd-unmount-all: Unmounting /data/apex/decompressed/com.android.neuralnetworks@361099999.decompressed.apex mounted on /apex/com.android.neuralnetworks@361099999
+[  286.375835][ T2681] EXT4-fs (dm-37): unmounting filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250.
+[  286.410692][ T2681] apexd-unmount-all: Unmounting /data/apex/decompressed/com.android.nfcservices@361099999.decompressed.apex mounted on /apex/com.android.nfcservices@361099999
+[  286.430311][ T2681] EXT4-fs (dm-43): unmounting filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250.
+[  286.470037][ T2681] apexd-unmount-all: Unmounting /data/apex/decompressed/com.android.ondevicepersonalization@361099999.decompressed.apex mounted on /apex/com.android.ondevicepersonalization@361099999
+[  286.488371][ T2681] EXT4-fs (dm-38): unmounting filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250.
+[  286.529543][ T2681] apexd-unmount-all: Unmounting /system/apex/com.android.os.statsd.apex mounted on /apex/com.android.os.statsd@361099999
+[  286.540938][ T2681] EXT4-fs (loop14): unmounting filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250.
+[  286.548370][ T2681] apexd-unmount-all: Unmounting /data/apex/decompressed/com.android.permission@361099999.decompressed.apex mounted on /apex/com.android.permission@361099999
+[  286.585407][ T2681] EXT4-fs (dm-32): unmounting filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250.
+[  286.632071][ T2681] apexd-unmount-all: Unmounting /data/apex/decompressed/com.android.profiling@361099999.decompressed.apex mounted on /apex/com.android.profiling@361099999
+[  286.647422][ T2681] EXT4-fs (dm-39): unmounting filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250.
+[  286.678686][ T2681] apexd-unmount-all: Unmounting /data/apex/decompressed/com.android.resolv@361099999.decompressed.apex mounted on /apex/com.android.resolv@361099999
+[  286.697375][ T2681] EXT4-fs (dm-28): unmounting filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250.
+[  286.737604][ T2681] apexd-unmount-all: Unmounting /system/apex/com.android.rkpd.apex mounted on /apex/com.android.rkpd@361099999
+[  286.748073][ T2681] EXT4-fs (loop54): unmounting filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250.
+[  286.755556][ T2681] apexd-unmount-all: Unmounting /system/apex/com.android.runtime.apex mounted on /apex/com.android.runtime@1
+[  286.768286][ T2681] EXT4-fs (loop23): unmounting filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250.
+[  286.775733][ T2681] apexd-unmount-all: Unmounting /data/apex/decompressed/com.android.scheduling@361099999.decompressed.apex mounted on /apex/com.android.scheduling@361099999
+[  286.789995][ T2681] EXT4-fs (dm-46): unmounting filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250.
+[  286.822502][ T2681] apexd-unmount-all: Unmounting /system/apex/com.android.sdkext.apex mounted on /apex/com.android.sdkext@361099999
+[  286.832997][ T2681] EXT4-fs (loop22): unmounting filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250.
+[  286.840521][ T2681] apexd-unmount-all: Unmounting /data/apex/decompressed/com.android.telephonycore@361099999.decompressed.apex mounted on /apex/com.android.telephonycore@361099999
+[  286.854943][ T2681] EXT4-fs (dm-48): unmounting filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250.
+[  286.893179][ T2681] apexd-unmount-all: Unmounting /data/apex/decompressed/com.android.tethering@361099999.decompressed.apex mounted on /apex/com.android.tethering@361099999
+[  286.920588][ T2681] EXT4-fs (dm-23): unmounting filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250.
+[  286.962833][ T2681] apexd-unmount-all: Unmounting /system/apex/com.android.tzdata.apex mounted on /apex/com.android.tzdata@361099999
+[  286.972949][ T2681] EXT4-fs (loop48): unmounting filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250.
+[  286.980417][ T2681] apexd-unmount-all: Unmounting /data/apex/decompressed/com.android.uprobestats@361099999.decompressed.apex mounted on /apex/com.android.uprobestats@361099999
+[  286.996031][ T2681] EXT4-fs (dm-49): unmounting filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250.
+[  287.033212][ T2681] apexd-unmount-all: Unmounting /data/apex/decompressed/com.android.uwb@361099999.decompressed.apex mounted on /apex/com.android.uwb@361099999
+[  287.049977][ T2681] EXT4-fs (dm-36): unmounting filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250.
+[  287.089436][ T2681] apexd-unmount-all: Unmounting /system/apex/com.android.virt.apex mounted on /apex/com.android.virt@3
+[  287.105043][ T2681] EXT4-fs (loop13): unmounting filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250.
+[  287.112589][ T2681] apexd-unmount-all: Unmounting /data/apex/decompressed/com.android.wifi@361099999.decompressed.apex mounted on /apex/com.android.wifi@361099999
+[  287.134304][ T2681] EXT4-fs (dm-35): unmounting filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250.
+[  287.237088][ T2681] apexd-unmount-all: Unmounting /vendor/apex/com.google.cf.health.apex mounted on /apex/com.google.cf.health@1
+[  287.247435][ T2681] EXT4-fs (loop26): unmounting filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250.
+[  287.255508][ T2681] apexd-unmount-all: Unmounting /vendor/apex/org.lineageos.device.gralloc.minigbm_upstream.apex mounted on /apex/org.lineageos.device.gralloc@1
+[  287.273276][ T2681] EXT4-fs (loop52): unmounting filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250.
+[  287.302510][    T1] init: Shutdown service: ueventd
+[  287.308884][    T1] init: Sending SIGTERM to service 'ueventd' (pid 104) process group...
+[  287.316273][    T1] libprocessgroup: Still waiting on process(es) to exit for cgroup /sys/fs/cgroup/system/uid_0/pid_104 after 0 ms
+[  287.323625][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_0/pid_104
+[  287.331277][    T1] init: Shutdown service: console
+[  287.337246][    T1] init: Shutdown service: blank_screen
+[  287.343378][    T1] init: Shutdown service: bootanim
+[  287.349189][    T1] init: Shutdown service: logd
+[  287.355197][    T1] init: Shutdown service: servicemanager
+[  287.361054][    T1] init: Sending SIGTERM to service 'servicemanager' (pid 234) process group...
+[  287.367862][    T1] libprocessgroup: Still waiting on process(es) to exit for cgroup /sys/fs/cgroup/system/uid_1000/pid_234 after 0 ms
+[  287.374697][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_1000/pid_234
+[  287.381693][    T1] init: Shutdown service: surfaceflinger
+[  287.387469][    T1] init: Shutdown service: tombstoned
+[  287.393069][    T1] init: Shutdown service: vold
+[  287.398407][    T1] init: Shutdown service: vendor.hwcomposer-3.drm_upstream
+[  287.403821][    T1] init: Shutdown service: vendor.graphics.allocator.minigbm_upstream
+[  287.409110][    T1] init: Shutdown service: adbd
+[  287.414572][    T1] init: Remaining userspace processes except init: 
+[  287.440277][    T1] init: pid: 104 name: (ueventd) ppid: 1 pgrp: 104 state: Z
+[  287.448035][    T1] init: pid: 234 name: (servicemanager) ppid: 1 pgrp: 234 state: Z
+[  287.457889][    T1] sysrq: Terminate All Tasks
+[  287.463357][    T1] init: Service 'ueventd' (pid 104) received SIGTERM
+[  287.468373][    T1] init: Sending SIGKILL to service 'ueventd' (pid 104) process group...
+[  287.473640][    T1] libprocessgroup: Failed to write 1 to /sys/fs/cgroup/system/uid_0/pid_104/cgroup.kill: No such file or directory
+[  287.478881][    T1] libprocessgroup: Failed to open /sys/fs/cgroup/system/uid_0/pid_104/cgroup.procs: No such file or directory
+[  287.486628][    T1] init: Service 'servicemanager' (pid 234) received SIGTERM
+[  287.491667][    T1] init: Sending SIGKILL to service 'servicemanager' (pid 234) process group...
+[  287.496771][    T1] libprocessgroup: Failed to write 1 to /sys/fs/cgroup/system/uid_1000/pid_234/cgroup.kill: No such file or directory
+[  287.502214][    T1] libprocessgroup: Failed to open /sys/fs/cgroup/system/uid_1000/pid_234/cgroup.procs: No such file or directory
+[  287.509927][    T1] init: waitid failed: No child processes
+[  287.517289][    T1] init: Unmounting /dev/block/dm-55:/data_mirror/data_ce/null/0 opts rw,seclabel,nosuid,nodev,noatime,discard
+[  287.522926][    T1] init: Umounted /dev/block/dm-55:/data_mirror/data_ce/null/0 opts rw,seclabel,nosuid,nodev,noatime,discard
+[  287.527967][    T1] init: Unmounting /dev/block/dm-55:/data/user/0 opts rw,seclabel,nosuid,nodev,noatime,discard
+[  287.532982][    T1] init: Cannot umount /dev/block/dm-55:/data/user/0 opts rw,seclabel,nosuid,nodev,noatime,discard: Invalid argument
+[  287.538029][    T1] init: Unmounting /dev/block/dm-55:/data_mirror/ref_profiles opts rw,seclabel,nosuid,nodev,noatime,discard
+[  287.544304][    T1] init: Umounted /dev/block/dm-55:/data_mirror/ref_profiles opts rw,seclabel,nosuid,nodev,noatime,discard
+[  287.549483][    T1] init: Unmounting /dev/block/dm-55:/data_mirror/cur_profiles opts rw,seclabel,nosuid,nodev,noatime,discard
+[  287.554787][    T1] init: Umounted /dev/block/dm-55:/data_mirror/cur_profiles opts rw,seclabel,nosuid,nodev,noatime,discard
+[  287.559670][    T1] init: Unmounting /dev/block/dm-55:/data_mirror/storage_area opts rw,seclabel,nosuid,nodev,noatime,discard
+[  287.564909][    T1] init: Umounted /dev/block/dm-55:/data_mirror/storage_area opts rw,seclabel,nosuid,nodev,noatime,discard
+[  287.569797][    T1] init: Unmounting /dev/block/dm-55:/data_mirror/misc_de/null opts rw,seclabel,nosuid,nodev,noatime,discard
+[  287.574914][    T1] init: Umounted /dev/block/dm-55:/data_mirror/misc_de/null opts rw,seclabel,nosuid,nodev,noatime,discard
+[  287.579597][    T1] init: Unmounting /dev/block/dm-55:/data_mirror/misc_ce/null opts rw,seclabel,nosuid,nodev,noatime,discard
+[  287.584699][    T1] init: Umounted /dev/block/dm-55:/data_mirror/misc_ce/null opts rw,seclabel,nosuid,nodev,noatime,discard
+[  287.589461][    T1] init: Unmounting /dev/block/dm-55:/data_mirror/data_de/null opts rw,seclabel,nosuid,nodev,noatime,discard
+[  287.594374][    T1] init: Umounted /dev/block/dm-55:/data_mirror/data_de/null opts rw,seclabel,nosuid,nodev,noatime,discard
+[  287.599158][    T1] init: Unmounting /dev/block/dm-55:/data_mirror/data_ce/null opts rw,seclabel,nosuid,nodev,noatime,discard
+[  287.604174][    T1] init: Umounted /dev/block/dm-55:/data_mirror/data_ce/null opts rw,seclabel,nosuid,nodev,noatime,discard
+[  287.608848][    T1] init: Unmounting /dev/block/dm-55:/data opts rw,seclabel,nosuid,nodev,noatime,discard
+[  288.618081][    T1] EXT4-fs (dm-55): unmounting filesystem 86235d31-01a5-4f51-b04c-72b014991ac7.
+[  288.723428][    T1] init: Umounted /dev/block/dm-55:/data opts rw,seclabel,nosuid,nodev,noatime,discard
+[  288.728295][    T1] init: Unmounting /dev/block/vda5:/cache opts rw,seclabel,nosuid,nodev,noatime,discard
+[  288.734213][    T1] EXT4-fs (vda5): unmounting filesystem 22b74bf8-ed3e-5458-bc6a-53779012d742.
+[  288.743624][    T1] init: Umounted /dev/block/vda5:/cache opts rw,seclabel,nosuid,nodev,noatime,discard
+[  288.748377][    T1] init: Unmounting /dev/block/vda9:/mnt/vendor/persist opts rw,sync,context=u:object_r:persist_file:s0,relatime,uid=1000,gid=1000,fmask=0117,dmask=0007,allow_utime=0020,codepage=437,iocharset=iso8859-1,shortname=lower,errors=remount-ro
+[  288.759591][    T1] init: Umounted /dev/block/vda9:/mnt/vendor/persist opts rw,sync,context=u:object_r:persist_file:s0,relatime,uid=1000,gid=1000,fmask=0117,dmask=0007,allow_utime=0020,codepage=437,iocharset=iso8859-1,shortname=lower,errors=remount-ro
+[  288.768751][    T1] init: Unmounting /dev/block/vda4:/metadata opts rw,seclabel,nosuid,nodev,noatime,nodioread_nolock,discard,nodelalloc,commit=1,data=journal
+[  288.786087][    T1] EXT4-fs (vda4): unmounting filesystem 91bbd7b3-9c15-4b19-a58b-6a2c0dd95972.
+[  288.798618][    T1] init: Umounted /dev/block/vda4:/metadata opts rw,seclabel,nosuid,nodev,noatime,nodioread_nolock,discard,nodelalloc,commit=1,data=journal
+[  288.804205][    T1] init: Unmounting /dev/block/vda1:/mnt/vendor/EFI opts rw,context=u:object_r:efi_file:s0,relatime,fmask=0117,dmask=0007,allow_utime=0020,codepage=437,iocharset=iso8859-1,shortname=lower,errors=remount-ro,discard
+[  288.816317][    T1] init: Umounted /dev/block/vda1:/mnt/vendor/EFI opts rw,context=u:object_r:efi_file:s0,relatime,fmask=0117,dmask=0007,allow_utime=0020,codepage=437,iocharset=iso8859-1,shortname=lower,errors=remount-ro,discard
+[  288.827737][    T1] init: sync() after umount...
+[  288.833407][    T1] init: sync() after umount took5ms
+[  288.944075][    T1] init: powerctl_shutdown_time_ms:12230:0
+[  288.949951][    T1] init: Reboot ending, jumping to kernel
+[  289.569127][    T1] reboot: Restarting system with command 'recovery'
+UEFI firmware (version 2024.02-2ubuntu0.10 built at 15:40:28 on Sep 23 2026)
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x1,0x0)
+BdsDxe: starting Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x1,0x0)
+[0m[30m[40m[2J[01;01H[0m[37m[40mEFI stub: Booting Linux Kernel...
+EFI stub: Loaded initrd from LINUX_EFI_INITRD_MEDIA_GUID device path
+EFI stub: Generating empty DTB
+EFI stub: Exiting boot services...
+[    0.000000][    T0] Booting Linux on physical CPU 0x0000000000 [0x000f0510]
+[    0.000000][    T0] Linux version 6.12.81-4k-g4f6bf47200d9 (root@bcc5089870a4) (Android (14054515, +pgo, +bolt, +lto, +mlgo, based on r563880c) clang version 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 5e96669f06077099aa41290cdb4c5e6fa0f59349), LLD 21.0.0 (/mnt/disks/build-disk/src/googleplex-android/llvm-r563880-release/out/llvm-project/llvm 5e96669f06077099aa41290cdb4c5e6fa0f59349)) #1 SMP PREEMPT Thu Sep 17 05:42:11 UTC 2026
+[    0.000000][    T0] KASLR enabled
+[    0.000000][    T0] KVM is not available. Ignoring kvm-arm.mode
+[    0.000000][    T0] efi: EFI v2.7 by Ubuntu distribution of EDK II
+[    0.000000][    T0] efi: SMBIOS 3.0=0x23fed0000 MEMATTR=0x23f0b8298 ACPI 2.0=0x23c460018 INITRD=0x23cb43718 RNG=0x23c46e698 MEMRESERVE=0x23cb43418 
+[    0.000000][    T0] random: crng init done
+[    0.000000][    T0] ACPI: Early table checksum verification disabled
+[    0.000000][    T0] ACPI: RSDP 0x000000023C460018 000024 (v02 BOCHS )
+[    0.000000][    T0] ACPI: XSDT 0x000000023C46FE98 00006C (v01 BOCHS  BXPC     00000001      01000013)
+[    0.000000][    T0] ACPI: FACP 0x000000023C46FA98 000114 (v06 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.000000][    T0] ACPI: DSDT 0x000000023C467518 0014A2 (v02 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.000000][    T0] ACPI: APIC 0x000000023C46FC18 00019C (v04 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.000000][    T0] ACPI: PPTT 0x000000023C46D898 000088 (v02 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.000000][    T0] ACPI: GTDT 0x000000023C46E818 000060 (v02 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.000000][    T0] ACPI: MCFG 0x000000023C46E918 00003C (v01 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.000000][    T0] ACPI: SPCR 0x000000023C46FF98 000050 (v02 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.000000][    T0] ACPI: DBG2 0x000000023C46E418 000057 (v00 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.000000][    T0] ACPI: IORT 0x000000023C46E718 000080 (v03 BOCHS  BXPC     00000001 BXPC 00000001)
+[    0.000000][    T0] ACPI: BGRT 0x000000023C46E498 000038 (v01 INTEL  EDK2     00000002      01000013)
+[    0.000000][    T0] ACPI: SPCR: console: pl011,mmio32,0x9000000,9600
+[    0.000000][    T0] ACPI: Use ACPI SPCR as default console: No
+[    0.000000][    T0] Zone ranges:
+[    0.000000][    T0]   DMA32    [mem 0x0000000040000000-0x00000000ffffffff]
+[    0.000000][    T0]   Normal   [mem 0x0000000100000000-0x000000023fffffff]
+[    0.000000][    T0] Movable zone start for each node
+[    0.000000][    T0] Early memory node ranges
+[    0.000000][    T0]   node   0: [mem 0x0000000040000000-0x000000023c46ffff]
+[    0.000000][    T0]   node   0: [mem 0x000000023c470000-0x000000023cb3ffff]
+[    0.000000][    T0]   node   0: [mem 0x000000023cb40000-0x000000023fe1ffff]
+[    0.000000][    T0]   node   0: [mem 0x000000023fe20000-0x000000023feaffff]
+[    0.000000][    T0]   node   0: [mem 0x000000023feb0000-0x000000023febffff]
+[    0.000000][    T0]   node   0: [mem 0x000000023fec0000-0x000000023ffdffff]
+[    0.000000][    T0]   node   0: [mem 0x000000023ffe0000-0x000000023fffffff]
+[    0.000000][    T0] Initmem setup node 0 [mem 0x0000000040000000-0x000000023fffffff]
+[    0.000000][    T0] cma: Reserved 16 MiB at 0x00000000ff000000 on node -1
+[    0.000000][    T0] psci: probing for conduit method from ACPI.
+[    0.000000][    T0] psci: PSCIv1.1 detected in firmware.
+[    0.000000][    T0] psci: Using standard PSCI v0.2 function IDs
+[    0.000000][    T0] psci: Trusted OS migration not required
+[    0.000000][    T0] psci: SMC Calling Convention v1.0
+[    0.000000][    T0] Load bootconfig: 264 bytes 18 nodes
+[    0.000000][    T0] percpu: Embedded 82 pages/cpu s175256 r131072 d29544 u335872
+[    0.000000][    T0] pcpu-alloc: s175256 r131072 d29544 u335872 alloc=82*4096
+[    0.000000][    T0] pcpu-alloc: [0] 0 [0] 1 [0] 2 [0] 3 
+[    0.000000][    T0] Detected PIPT I-cache on CPU0
+[    0.000000][    T0] CPU features: detected: Address authentication (IMP DEF algorithm)
+[    0.000000][    T0] CPU features: detected: HCRX_EL2 register
+[    0.000000][    T0] CPU features: detected: Spectre-v4
+[    0.000000][    T0] CPU features: detected: Spectre-BHB
+[    0.000000][    T0] alternatives: applying boot alternatives
+[    0.000000][    T0] Kernel command line: console=ttynull stack_depot_disable=on cgroup_disable=pressure kasan.stacktrace=off kvm-arm.mode=protected bootconfig BOOT_IMAGE=(hd0,gpt7)/kernel binder.impl=rust firmware_class.path=/vendor/firmware/ log_buf_len=4M loop.max_part=7 printk.devkmsg=on rw vt.global_cursor_default=0 acpi=nospcr androidboot.verifiedbootstate=orange console=tty0 bootconfig androidboot.hw_timeout_multiplier=10 console=ttyAMA0 androidboot.console=ttyAMA0 loglevel=8 androidboot.insecure_adb=1 androidboot.selinux=permissive androidboot.insecure_adb=1 androidboot.theme=1 androidboot.console=hvc0 androidboot.seriallogging=hvc1 console=ttyAMA0
+[    0.000000][    T0] cgroup: Disabling pressure control group feature
+[    0.000000][    T0] SELinux: Force permissive as requested
+[    0.000000][    T0] printk: log buffer data + meta data: 4194304 + 14680064 = 18874368 bytes
+[    0.000000][    T0] printk: early log buf free: 126600(96%)
+[    0.000000][    T0] Dentry cache hash table entries: 1048576 (order: 11, 8388608 bytes, linear)
+[    0.000000][    T0] Inode-cache hash table entries: 524288 (order: 10, 4194304 bytes, linear)
+[    0.000000][    T0] Built 1 zonelists, mobility grouping on.  Total pages: 2097152
+[    0.000000][    T0] mem auto-init: stack:all(zero), heap alloc:on, heap free:off
+[    0.000000][    T0] stackdepot: disabled
+[    0.000000][    T0] software IO TLB: area num 4.
+[    0.000000][    T0] software IO TLB: mapped [mem 0x00000000fb000000-0x00000000ff000000] (64MB)
+[    0.000000][    T0] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=4, Nodes=1
+[    0.000000][    T0] rcu: Preemptible hierarchical RCU implementation.
+[    0.000000][    T0] rcu: 	RCU event tracing is enabled.
+[    0.000000][    T0] rcu: 	RCU restricting CPUs from NR_CPUS=32 to nr_cpu_ids=4.
+[    0.000000][    T0] rcu: 	RCU priority boosting: priority 1 delay 500 ms.
+[    0.000000][    T0] 	Trampoline variant of Tasks RCU enabled.
+[    0.000000][    T0] 	Tracing variant of Tasks RCU enabled.
+[    0.000000][    T0] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[    0.000000][    T0] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=4
+[    0.000000][    T0] RCU Tasks: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+[    0.000000][    T0] RCU Tasks Trace: Setting shift to 2 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=4.
+[    0.000000][    T0] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[    0.000000][    T0] Root IRQ handler: gic_handle_irq
+[    0.000000][    T0] GICv2m: ACPI overriding V2M MSI_TYPER (base:80, num:64)
+[    0.000000][    T0] GICv2m: range[mem 0x08020000-0x08020fff], SPI[80:143]
+[    0.000000][    T0] rcu: 	Offload RCU callbacks from CPUs: 0-3.
+[    0.000000][    T0] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000][    T0] arch_timer: cp15 timer(s) running at 62.50MHz (virt).
+[    0.000000][    T0] clocksource: arch_sys_counter: mask: 0x1ffffffffffffff max_cycles: 0x1cd42e208c, max_idle_ns: 881590405314 ns
+[    0.000042][    T0] sched_clock: 57 bits at 63MHz, resolution 16ns, wraps every 4398046511096ns
+[    0.003035][    T0] kfence: initialized - using 524288 bytes for 63 objects at 0x(____ptrval____)-0x(____ptrval____)
+[    0.015053][    T0] Console: colour dummy device 80x25
+[    0.016584][    T0] printk: legacy console [tty0] enabled
+[    0.020956][    T0] ACPI: Core revision 20240827
+[    0.024985][    T0] Calibrating delay loop (skipped), value calculated using timer frequency.. 125.00 BogoMIPS (lpj=250000)
+[    0.025460][    T0] pid_max: default: 32768 minimum: 301
+[    0.027495][    T0] LSM: initializing lsm=capability,landlock,safesetid,selinux,bpf
+[    0.029094][    T0] landlock: Up and running.
+[    0.029228][    T0] SELinux:  Initializing.
+[    0.035784][    T0] LSM support for eBPF active
+[    0.038486][    T0] Mount-cache hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[    0.038631][    T0] Mountpoint-cache hash table entries: 16384 (order: 5, 131072 bytes, linear)
+[    0.080505][    T1] rcu: Hierarchical SRCU implementation.
+[    0.080582][    T1] rcu: 	Max phase no-delay instances is 1000.
+[    0.085741][    T1] Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+[    0.089763][    T1] dyndbg: Ignore empty _ddebug table in a CONFIG_DYNAMIC_DEBUG_CORE build
+[    0.090858][    T1] Remapping and enabling EFI services.
+[    0.094542][    T1] smp: Bringing up secondary CPUs ...
+[    0.099199][    T0] Detected PIPT I-cache on CPU1
+[    0.101876][    T0] CPU1: Booted secondary processor 0x0000000001 [0x000f0510]
+[    0.106471][    T0] Detected PIPT I-cache on CPU2
+[    0.106768][    T0] CPU2: Booted secondary processor 0x0000000002 [0x000f0510]
+[    0.109152][    T0] Detected PIPT I-cache on CPU3
+[    0.109427][    T0] CPU3: Booted secondary processor 0x0000000003 [0x000f0510]
+[    0.109903][    T1] smp: Brought up 1 node, 4 CPUs
+[    0.110112][    T1] SMP: Total of 4 processors activated.
+[    0.110171][    T1] CPU: All CPU(s) started at EL1
+[    0.110399][    T1] CPU features: detected: Branch Target Identification
+[    0.110450][    T1] CPU features: detected: 32-bit EL0 Support
+[    0.110489][    T1] CPU features: detected: 32-bit EL1 Support
+[    0.110521][    T1] CPU features: detected: ARMv8.4 Translation Table Level
+[    0.110569][    T1] CPU features: detected: Data cache clean to the PoU not required for I/D coherence
+[    0.110622][    T1] CPU features: detected: Common not Private translations
+[    0.110656][    T1] CPU features: detected: CRC32 instructions
+[    0.110688][    T1] CPU features: detected: Data cache clean to Point of Deep Persistence
+[    0.110728][    T1] CPU features: detected: Data cache clean to Point of Persistence
+[    0.110841][    T1] CPU features: detected: Data independent timing control (DIT)
+[    0.110878][    T1] CPU features: detected: E0PD
+[    0.110907][    T1] CPU features: detected: Enhanced Privileged Access Never
+[    0.110942][    T1] CPU features: detected: Enhanced Virtualization Traps
+[    0.110976][    T1] CPU features: detected: Fine Grained Traps
+[    0.111054][    T1] CPU features: detected: Generic authentication (IMP DEF algorithm)
+[    0.111166][    T1] CPU features: detected: RCpc load-acquire (LDAPR)
+[    0.111225][    T1] CPU features: detected: 52-bit Virtual Addressing for KVM (LPA2)
+[    0.111263][    T1] CPU features: detected: LSE atomic instructions
+[    0.111296][    T1] CPU features: detected: Memory Copy and Memory Set instructions
+[    0.111334][    T1] CPU features: detected: Privileged Access Never
+[    0.111366][    T1] CPU features: detected: RAS Extension Support
+[    0.111399][    T1] CPU features: detected: Random Number Generator
+[    0.111431][    T1] CPU features: detected: Speculation barrier (SB)
+[    0.111463][    T1] CPU features: detected: Stage-2 Force Write-Back
+[    0.111496][    T1] CPU features: detected: Trap EL0 IMPLEMENTATION DEFINED functionality
+[    0.111535][    T1] CPU features: detected: TLB range maintenance instructions
+[    0.111613][    T1] CPU features: detected: Scalable Matrix Extension
+[    0.111647][    T1] CPU features: detected: FA64
+[    0.111676][    T1] CPU features: detected: Speculative Store Bypassing Safe (SSBS)
+[    0.111713][    T1] CPU features: detected: Scalable Vector Extension
+[    0.122933][    T1] alternatives: applying system-wide alternatives
+[    0.138132][    T1] CPU features: detected: Hardware dirty bit management on CPU0-3
+[    0.138754][    T1] SVE: maximum available vector length 256 bytes per vector
+[    0.138802][    T1] SVE: default vector length 64 bytes per vector
+[    0.139891][    T1] SME: minimum available vector length 16 bytes per vector
+[    0.139934][    T1] SME: maximum available vector length 256 bytes per vector
+[    0.139974][    T1] SME: default vector length 32 bytes per vector
+[    0.148175][    T1] Memory: 8047724K/8388608K available (20032K kernel code, 2514K rwdata, 16004K rodata, 4992K init, 679K bss, 319860K reserved, 16384K cma-reserved)
+[    0.184967][    T1] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    0.185575][    T1] futex hash table entries: 1024 (order: 4, 65536 bytes, linear)
+[    0.188365][    T1] 21648 pages in range for non-PLT usage
+[    0.188441][    T1] 513168 pages in range for PLT usage
+[    0.193168][    T1] pinctrl core: initialized pinctrl subsystem
+[    0.200632][    T1] SMBIOS 3.0.0 present.
+[    0.200800][    T1] DMI: QEMU QEMU Virtual Machine, BIOS 2024.02-2ubuntu0.10 09/23/2026
+[    0.200997][    T1] DMI: Memory slots populated: 1/1
+[    0.230244][    T1] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.240833][    T1] DMA: preallocated 1024 KiB GFP_KERNEL pool for atomic allocations
+[    0.241832][    T1] DMA: preallocated 1024 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations
+[    0.242208][    T1] audit: initializing netlink subsys (disabled)
+[    0.243810][   T50] audit: type=2000 audit(0.216:1): state=initialized audit_enabled=0 res=1
+[    0.338062][    T1] thermal_sys: Registered thermal governor 'bang_bang'
+[    0.338114][    T1] thermal_sys: Registered thermal governor 'step_wise'
+[    0.338177][    T1] thermal_sys: Registered thermal governor 'user_space'
+[    0.338214][    T1] thermal_sys: Registered thermal governor 'power_allocator'
+[    0.338642][    T1] cpuidle: using governor menu
+[    0.341086][    T1] hw-breakpoint: found 6 breakpoint and 4 watchpoint registers.
+[    0.341873][    T1] ASID allocator initialised with 65536 entries
+[    0.343239][    T1] Serial: AMBA PL011 UART driver
+[    0.356055][    T1] ACPI: Added _OSI(Module Device)
+[    0.356124][    T1] ACPI: Added _OSI(Processor Device)
+[    0.356160][    T1] ACPI: Added _OSI(Processor Aggregator Device)
+[    0.367927][    T1] ACPI: 1 ACPI AML tables successfully acquired and loaded
+[    0.375466][    T1] ACPI: Interpreter enabled
+[    0.375531][    T1] ACPI: Using GIC for interrupt routing
+[    0.375916][    T1] ACPI: MCFG table detected, 1 entries
+[    0.400321][    T1] ACPI: CPU0 has been hot-added
+[    0.401004][    T1] ACPI: CPU1 has been hot-added
+[    0.401281][    T1] ACPI: CPU2 has been hot-added
+[    0.401523][    T1] ACPI: CPU3 has been hot-added
+[    0.408629][    T1] ARMH0011:00: ttyAMA0 at MMIO 0x9000000 (irq = 12, base_baud = 0) is a SBSA
+[    0.409451][    T1] printk: legacy console [ttyAMA0] enabled
+[    0.456709][    T1] ACPI: PCI Root Bridge [PCI0] (domain 0000 [bus 00-ff])
+[    0.458170][    T1] acpi PNP0A08:00: _OSC: OS supports [ExtendedConfig ASPM ClockPM Segments MSI HPX-Type3]
+[    0.461755][    T1] acpi PNP0A08:00: _OSC: platform does not support [LTR]
+[    0.462945][    T1] acpi PNP0A08:00: _OSC: OS now controls [PCIeHotplug PME AER PCIeCapability]
+[    0.465520][    T1] acpi PNP0A08:00: ECAM area [mem 0x4010000000-0x401fffffff] reserved by PNP0C02:00
+[    0.466098][    T1] acpi PNP0A08:00: ECAM at [mem 0x4010000000-0x401fffffff] for [bus 00-ff]
+[    0.466982][    T1] ACPI: Remapped I/O 0x000000003eff0000 to [io  0x0000-0xffff window]
+[    0.468919][    T1] PCI host bridge to bus 0000:00
+[    0.469453][    T1] pci_bus 0000:00: root bus resource [mem 0x10000000-0x3efeffff window]
+[    0.469744][    T1] pci_bus 0000:00: root bus resource [io  0x0000-0xffff window]
+[    0.469958][    T1] pci_bus 0000:00: root bus resource [mem 0x8000000000-0xffffffffff window]
+[    0.470263][    T1] pci_bus 0000:00: root bus resource [bus 00-ff]
+[    0.471699][    T1] pci 0000:00:00.0: [1b36:0008] type 00 class 0x060000 conventional PCI endpoint
+[    0.474893][    T1] pci 0000:00:01.0: [1af4:1001] type 00 class 0x010000 conventional PCI endpoint
+[    0.475779][    T1] pci 0000:00:01.0: BAR 0 [io  0x0080-0x00ff]
+[    0.476213][    T1] pci 0000:00:01.0: BAR 1 [mem 0x1000a000-0x1000afff]
+[    0.477098][    T1] pci 0000:00:01.0: BAR 4 [mem 0x8000000000-0x8000003fff 64bit pref]
+[    0.478206][    T1] pci 0000:00:02.0: [1af4:1001] type 00 class 0x010000 conventional PCI endpoint
+[    0.478759][    T1] pci 0000:00:02.0: BAR 0 [io  0x0000-0x007f]
+[    0.479286][    T1] pci 0000:00:02.0: BAR 1 [mem 0x10009000-0x10009fff]
+[    0.480106][    T1] pci 0000:00:02.0: BAR 4 [mem 0x8000004000-0x8000007fff 64bit pref]
+[    0.481028][    T1] pci 0000:00:03.0: [1af4:1000] type 00 class 0x020000 conventional PCI endpoint
+[    0.481365][    T1] pci 0000:00:03.0: BAR 0 [io  0x01a0-0x01bf]
+[    0.481549][    T1] pci 0000:00:03.0: BAR 1 [mem 0x10008000-0x10008fff]
+[    0.481749][    T1] pci 0000:00:03.0: BAR 4 [mem 0x8000008000-0x800000bfff 64bit pref]
+[    0.482398][    T1] pci 0000:00:04.0: [1af4:1050] type 00 class 0x038000 conventional PCI endpoint
+[    0.483572][    T1] pci 0000:00:04.0: BAR 1 [mem 0x10007000-0x10007fff]
+[    0.485049][    T1] pci 0000:00:04.0: BAR 4 [mem 0x800000c000-0x800000ffff 64bit pref]
+[    0.487386][    T1] pci 0000:00:05.0: [1b36:000d] type 00 class 0x0c0330 PCIe Root Complex Integrated Endpoint
+[    0.487753][    T1] pci 0000:00:05.0: BAR 0 [mem 0x800001c000-0x800001ffff 64bit]
+[    0.488753][    T1] pci 0000:00:06.0: [1af4:1005] type 00 class 0x00ff00 conventional PCI endpoint
+[    0.489243][    T1] pci 0000:00:06.0: BAR 0 [io  0x0180-0x019f]
+[    0.489803][    T1] pci 0000:00:06.0: BAR 1 [mem 0x10006000-0x10006fff]
+[    0.490597][    T1] pci 0000:00:06.0: BAR 4 [mem 0x8000010000-0x8000013fff 64bit pref]
+[    0.491737][    T1] pci 0000:00:07.0: [1af4:1003] type 00 class 0x078000 conventional PCI endpoint
+[    0.492223][    T1] pci 0000:00:07.0: BAR 0 [io  0x0140-0x017f]
+[    0.492601][    T1] pci 0000:00:07.0: BAR 1 [mem 0x10005000-0x10005fff]
+[    0.493321][    T1] pci 0000:00:07.0: BAR 4 [mem 0x8000014000-0x8000017fff 64bit pref]
+[    0.494466][    T1] pci 0000:00:08.0: [1af4:1009] type 00 class 0x000200 conventional PCI endpoint
+[    0.494792][    T1] pci 0000:00:08.0: BAR 0 [io  0x0100-0x013f]
+[    0.494964][    T1] pci 0000:00:08.0: BAR 1 [mem 0x10004000-0x10004fff]
+[    0.495174][    T1] pci 0000:00:08.0: BAR 4 [mem 0x8000018000-0x800001bfff 64bit pref]
+[    0.495982][    T1] pci 0000:00:09.0: [8086:2668] type 00 class 0x040300 conventional PCI endpoint
+[    0.496256][    T1] pci 0000:00:09.0: BAR 0 [mem 0x10000000-0x10003fff]
+[    0.497135][    T1] pci_bus 0000:00: on NUMA node 0
+[    0.498212][    T1] pci 0000:00:01.0: BAR 4 [mem 0x8000000000-0x8000003fff 64bit pref]: assigned
+[    0.498616][    T1] pci 0000:00:02.0: BAR 4 [mem 0x8000004000-0x8000007fff 64bit pref]: assigned
+[    0.498919][    T1] pci 0000:00:03.0: BAR 4 [mem 0x8000008000-0x800000bfff 64bit pref]: assigned
+[    0.499163][    T1] pci 0000:00:04.0: BAR 4 [mem 0x800000c000-0x800000ffff 64bit pref]: assigned
+[    0.500277][    T1] pci 0000:00:05.0: BAR 0 [mem 0x8000010000-0x8000013fff 64bit]: assigned
+[    0.500554][    T1] pci 0000:00:06.0: BAR 4 [mem 0x8000014000-0x8000017fff 64bit pref]: assigned
+[    0.500793][    T1] pci 0000:00:07.0: BAR 4 [mem 0x8000018000-0x800001bfff 64bit pref]: assigned
+[    0.501029][    T1] pci 0000:00:08.0: BAR 4 [mem 0x800001c000-0x800001ffff 64bit pref]: assigned
+[    0.501276][    T1] pci 0000:00:09.0: BAR 0 [mem 0x10000000-0x10003fff]: assigned
+[    0.501479][    T1] pci 0000:00:01.0: BAR 1 [mem 0x10004000-0x10004fff]: assigned
+[    0.501680][    T1] pci 0000:00:02.0: BAR 1 [mem 0x10005000-0x10005fff]: assigned
+[    0.501883][    T1] pci 0000:00:03.0: BAR 1 [mem 0x10006000-0x10006fff]: assigned
+[    0.502081][    T1] pci 0000:00:04.0: BAR 1 [mem 0x10007000-0x10007fff]: assigned
+[    0.502283][    T1] pci 0000:00:06.0: BAR 1 [mem 0x10008000-0x10008fff]: assigned
+[    0.502481][    T1] pci 0000:00:07.0: BAR 1 [mem 0x10009000-0x10009fff]: assigned
+[    0.502678][    T1] pci 0000:00:08.0: BAR 1 [mem 0x1000a000-0x1000afff]: assigned
+[    0.502900][    T1] pci 0000:00:01.0: BAR 0 [io  0x1000-0x107f]: assigned
+[    0.503259][    T1] pci 0000:00:02.0: BAR 0 [io  0x1080-0x10ff]: assigned
+[    0.503616][    T1] pci 0000:00:07.0: BAR 0 [io  0x1100-0x113f]: assigned
+[    0.503979][    T1] pci 0000:00:08.0: BAR 0 [io  0x1140-0x117f]: assigned
+[    0.504261][    T1] pci 0000:00:03.0: BAR 0 [io  0x1180-0x119f]: assigned
+[    0.504444][    T1] pci 0000:00:06.0: BAR 0 [io  0x11a0-0x11bf]: assigned
+[    0.504923][    T1] pci_bus 0000:00: resource 4 [mem 0x10000000-0x3efeffff window]
+[    0.505149][    T1] pci_bus 0000:00: resource 5 [io  0x0000-0xffff window]
+[    0.505332][    T1] pci_bus 0000:00: resource 6 [mem 0x8000000000-0xffffffffff window]
+[    0.506987][    T1] ACPI: PCI: Interrupt link GSI0 configured for IRQ 35
+[    0.507318][    T1] ACPI: PCI: Interrupt link GSI1 configured for IRQ 36
+[    0.507534][    T1] ACPI: PCI: Interrupt link GSI2 configured for IRQ 37
+[    0.507746][    T1] ACPI: PCI: Interrupt link GSI3 configured for IRQ 38
+[    0.510042][    T1] iommu: Default domain type: Translated
+[    0.510246][    T1] iommu: DMA domain TLB invalidation policy: strict mode
+[    0.513864][    T1] SCSI subsystem initialized
+[    0.514512][    T1] ACPI: bus type USB registered
+[    0.514963][    T1] usbcore: registered new interface driver usbfs
+[    0.515355][    T1] usbcore: registered new interface driver hub
+[    0.515624][    T1] usbcore: registered new device driver usb
+[    0.516791][    T1] mc: Linux media interface: v0.10
+[    0.517076][    T1] videodev: Linux video capture interface: v2.00
+[    0.517738][    T1] EDAC MC: Ver: 3.0.0
+[    0.519507][    T1] scmi_core: SCMI protocol bus registered
+[    0.521094][    T1] efivars: Registered efivars operations
+[    0.523097][    T1] Advanced Linux Sound Architecture Driver Initialized.
+[    0.533466][    T1] clocksource: Switched to clocksource arch_sys_counter
+[    0.536365][    T1] VFS: Disk quotas dquot_6.6.0
+[    0.536827][    T1] VFS: Dquot-cache hash table entries: 512 (order 0, 4096 bytes)
+[    0.540385][    T1] pnp: PnP ACPI init
+[    0.542996][    T1] system 00:00: [mem 0x4010000000-0x401fffffff window] could not be reserved
+[    0.543491][    T1] pnp: PnP ACPI: found 1 devices
+[    0.554962][    T1] NET: Registered PF_INET protocol family
+[    0.558155][    T1] IP idents hash table entries: 131072 (order: 8, 1048576 bytes, linear)
+[    0.581038][    T1] tcp_listen_portaddr_hash hash table entries: 4096 (order: 4, 65536 bytes, linear)
+[    0.581769][    T1] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)
+[    0.582275][    T1] TCP established hash table entries: 65536 (order: 7, 524288 bytes, linear)
+[    0.583585][    T1] TCP bind hash table entries: 65536 (order: 9, 2097152 bytes, linear)
+[    0.584331][    T1] TCP: Hash tables configured (established 65536 bind 65536)
+[    0.585418][    T1] UDP hash table entries: 4096 (order: 5, 131072 bytes, linear)
+[    0.585888][    T1] UDP-Lite hash table entries: 4096 (order: 5, 131072 bytes, linear)
+[    0.586952][    T1] NET: Registered PF_UNIX/PF_LOCAL protocol family
+[    0.587443][    T1] NET: Registered PF_XDP protocol family
+[    0.588114][    T1] pci 0000:00:05.0: enabling device (0000 -> 0002)
+[    0.589001][    T1] PCI: CLS 0 bytes, default 64
+[    0.594902][    T1] kvm [1]: HYP mode not available
+[    0.601015][   T14] Trying to unpack rootfs image as initramfs...
+[    0.710297][    T1] Initialise system trusted keyrings
+[    0.712236][    T1] workingset: timestamp_bits=46 max_order=21 bucket_order=0
+[    0.716634][    T1] fuse: init (API version 7.41)
+[    0.717945][    T1] 9p: Installing v9fs 9p2000 file system support
+[    0.769065][    T1] Key type asymmetric registered
+[    0.769526][    T1] Asymmetric key parser 'x509' registered
+[    0.770031][    T1] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 241)
+[    0.770776][    T1] io scheduler mq-deadline registered
+[    0.771010][    T1] io scheduler kyber registered
+[    0.771369][    T1] io scheduler bfq registered
+[    0.781028][    T1] input: Power Button as /devices/LNXSYSTM:00/LNXSYBUS:00/PNP0C0C:00/input/input0
+[    0.782537][    T1] ACPI: button: Power Button [PWRB]
+[    0.796453][    T1] ACPI: \_SB_.PCI0.GSI1: Enabled at IRQ 36
+[    0.796928][    T1] virtio-pci 0000:00:01.0: enabling device (0005 -> 0007)
+[    0.801533][    T1] ACPI: \_SB_.PCI0.GSI2: Enabled at IRQ 37
+[    0.801831][    T1] virtio-pci 0000:00:02.0: enabling device (0005 -> 0007)
+[    0.804895][    T1] ACPI: \_SB_.PCI0.GSI3: Enabled at IRQ 38
+[    0.805275][    T1] virtio-pci 0000:00:03.0: enabling device (0000 -> 0003)
+[    0.808727][    T1] ACPI: \_SB_.PCI0.GSI0: Enabled at IRQ 35
+[    0.811498][    T1] virtio-pci 0000:00:06.0: enabling device (0005 -> 0007)
+[    0.814092][    T1] virtio-pci 0000:00:07.0: enabling device (0005 -> 0007)
+[    0.816463][    T1] virtio-pci 0000:00:08.0: enabling device (0000 -> 0003)
+[    0.820624][    T1] printk: legacy console [ttynull0] enabled
+[    0.839154][    T1] ACPI: bus type drm_connector registered
+[    0.844689][    T1] [drm] pci: virtio-gpu-pci detected at 0000:00:04.0
+[    0.846010][    T1] [drm] features: -virgl +edid -resource_blob -host_visible
+[    0.846094][    T1] [drm] features: -context_init
+[    0.853697][    T1] [drm] number of scanouts: 1
+[    0.853880][    T1] [drm] number of cap sets: 0
+[    0.861723][    T1] [drm] Initialized virtio_gpu 0.1.0 for 0000:00:04.0 on minor 0
+[    0.907782][    T1] Console: switching to colour frame buffer device 160x50
+[    0.919543][    T1] virtio-pci 0000:00:04.0: [drm] fb0: virtio_gpudrmfb frame buffer device
+[    0.946863][    T1] brd: module loaded
+[    0.983270][    T1] loop: module loaded
+[    0.984924][    T1] virtio_blk virtio0: 4/0/0 default/read/poll queues
+[    0.990214][    T1] virtio_blk virtio0: [vda] 10485760 512-byte logical blocks (5.37 GB/5.00 GiB)
+[    0.999578][    T1]  vda: vda1 vda2 vda3 vda4 vda5 vda6 vda7 vda8 vda9 vda10 vda11
+[    1.004717][    T1] virtio_blk virtio1: 4/0/0 default/read/poll queues
+[    1.008001][    T1] virtio_blk virtio1: [vdb] 16777216 512-byte logical blocks (8.59 GB/8.00 GiB)
+[    1.026890][    T1] wireguard: WireGuard 1.0.0 loaded. See www.wireguard.com for information.
+[    1.027337][    T1] wireguard: Copyright (C) 2015-2019 Jason A. Donenfeld <Jason@zx2c4.com>. All Rights Reserved.
+[    1.034711][    T1] tun: Universal TUN/TAP device driver, 1.6
+[    1.044572][    T1] VFIO - User Level meta-driver version: 0.3
+[    1.054029][    T1] xhci_hcd 0000:00:05.0: xHCI Host Controller
+[    1.055103][    T1] xhci_hcd 0000:00:05.0: new USB bus registered, assigned bus number 1
+[    1.058363][    T1] xhci_hcd 0000:00:05.0: hcc params 0x00087001 hci version 0x100 quirks 0x0000000000000010
+[    1.062840][    T1] xhci_hcd 0000:00:05.0: xHCI Host Controller
+[    1.063208][    T1] xhci_hcd 0000:00:05.0: new USB bus registered, assigned bus number 2
+[    1.063609][    T1] xhci_hcd 0000:00:05.0: Host supports USB 3.0 SuperSpeed
+[    1.068750][    T1] usb usb1: New USB device found, idVendor=1d6b, idProduct=0002, bcdDevice= 6.12
+[    1.069720][    T1] usb usb1: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    1.072764][    T1] usb usb1: Product: xHCI Host Controller
+[    1.073574][    T1] usb usb1: Manufacturer: Linux 6.12.81-4k-g4f6bf47200d9 xhci-hcd
+[    1.074191][    T1] usb usb1: SerialNumber: 0000:00:05.0
+[    1.078023][    T1] hub 1-0:1.0: USB hub found
+[    1.079062][    T1] hub 1-0:1.0: 4 ports detected
+[    1.086743][    T1] usb usb2: We don't know the algorithms for LPM for this host, disabling LPM.
+[    1.090861][    T1] usb usb2: New USB device found, idVendor=1d6b, idProduct=0003, bcdDevice= 6.12
+[    1.094363][    T1] usb usb2: New USB device strings: Mfr=3, Product=2, SerialNumber=1
+[    1.097710][    T1] usb usb2: Product: xHCI Host Controller
+[    1.100768][    T1] usb usb2: Manufacturer: Linux 6.12.81-4k-g4f6bf47200d9 xhci-hcd
+[    1.103967][    T1] usb usb2: SerialNumber: 0000:00:05.0
+[    1.108437][    T1] hub 2-0:1.0: USB hub found
+[    1.112439][    T1] hub 2-0:1.0: 4 ports detected
+[    1.121524][    T1] usbcore: registered new interface driver uas
+[    1.126118][    T1] usbcore: registered new interface driver usb-storage
+[    1.134138][    T1] usbcore: registered new interface driver xpad
+[    1.138621][    T1] gspca_main: v2.14.0 registered
+[    1.142778][    T1] usbcore: registered new interface driver uvcvideo
+[    1.147217][    T1] device-mapper: uevent: version 1.0.3
+[    1.151803][    T1] device-mapper: ioctl: 4.48.0-ioctl (2023-03-01) initialised: dm-devel@lists.linux.dev
+[    1.159591][    T1] sdhci: Secure Digital Host Controller Interface driver
+[    1.163628][    T1] sdhci: Copyright(c) Pierre Ossman
+[    1.167292][    T1] sdhci-pltfm: SDHCI platform and OF driver helper
+[    1.172169][    T1] pstore: Using crash dump compression: deflate
+[    1.175650][    T1] pstore: Registered efi_pstore as persistent store backend
+[    1.179489][    T1] hid: raw HID events driver (C) Jiri Kosina
+[    1.186752][    T1] usbcore: registered new interface driver usbhid
+[    1.190323][    T1] usbhid: USB HID core driver
+[    1.193860][    T1] ashmem: Using Rust implementation.
+[    1.195032][    T1] gunyah: Failed to find interrupt parent of resource manager
+[    1.204803][    T1] hw perfevents: enabled with armv8_pmuv3_0 PMU driver, 7 (0,8000003f) counters available
+[    1.209487][   T31] watchdog: NMI not fully supported
+[    1.212744][   T31] watchdog: Hard watchdog permanently disabled
+[    1.215596][    T1] snd_hda_intel 0000:00:09.0: enabling device (0000 -> 0002)
+[    1.221833][    T1] snd_hda_intel 0000:00:09.0: Force to snoop mode by module option
+[    1.229594][    T1] usbcore: registered new interface driver snd-usb-audio
+[    1.239194][   T10] snd_hda_codec_generic hdaudioC0D0: autoconfig for Generic: line_outs=1 (0x3/0x0/0x0/0x0/0x0) type:line
+[    1.239246][    T1] GACT probability on
+[    1.239480][   T10] snd_hda_codec_generic hdaudioC0D0:    speaker_outs=0 (0x0/0x0/0x0/0x0/0x0)
+[    1.239734][    T1] Mirror/redirect action on
+[    1.239773][   T10] snd_hda_codec_generic hdaudioC0D0:    hp_outs=0 (0x0/0x0/0x0/0x0/0x0)
+[    1.240113][    T1] netem: version 1.3
+[    1.243074][   T10] snd_hda_codec_generic hdaudioC0D0:    mono: mono_out=0x0
+[    1.243288][    T1] u32 classifier
+[    1.243301][    T1]     input device check on
+[    1.246045][   T10] snd_hda_codec_generic hdaudioC0D0:    inputs:
+[    1.246112][    T1]     Actions configured
+[    1.318802][   T14] Freeing initrd memory: 20036K
+[    1.341577][   T31] usb 1-1: new high-speed USB device number 2 using xhci_hcd
+[    1.365972][    T1] xt_time: kernel timezone is -0000
+[    1.370268][    T1] ipip: IPv4 and MPLS over IPv4 tunneling driver
+[    1.375814][    T1] gre: GRE over IPv4 demultiplexor driver
+[    1.379258][    T1] ip_gre: GRE over IPv4 tunneling driver
+[    1.390417][    T1] IPv4 over IPsec tunneling driver
+[    1.396757][    T1] Initializing XFRM netlink socket
+[    1.400251][    T1] IPsec XFRM device driver
+[    1.404571][    T1] NET: Registered PF_INET6 protocol family
+[    1.415866][    T1] Segment Routing with IPv6
+[    1.419257][    T1] In-situ OAM (IOAM) with IPv6
+[    1.422930][    T1] mip6: Mobile IPv6
+[    1.428200][    T1] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver
+[    1.435574][    T1] ip6_gre: GRE over IPv6 tunneling driver
+[    1.455321][    T1] NET: Registered PF_PACKET protocol family
+[    1.458849][    T1] NET: Registered PF_KEY protocol family
+[    1.462763][    T1] 9pnet: Installing 9P2000 support
+[    1.473573][    T1] NET: Registered PF_VSOCK protocol family
+[    1.486722][   T31] usb 1-1: New USB device found, idVendor=0627, idProduct=0001, bcdDevice= 0.00
+[    1.490046][   T31] usb 1-1: New USB device strings: Mfr=1, Product=3, SerialNumber=10
+[    1.493064][   T31] usb 1-1: Product: QEMU USB Tablet
+[    1.496031][   T31] usb 1-1: Manufacturer: QEMU
+[    1.498914][   T31] usb 1-1: SerialNumber: 28754-0000:00:05.0-1
+[    1.532539][    T1] registered taskstats version 1
+[    1.539095][    T1] Loading compiled-in X.509 certificates
+[    1.554111][    T1] Loaded X.509 cert 'Build time autogenerated kernel key: 09cbf3b50ce44c2d345b2ad5422db5d2e2bcabde'
+[    1.621901][   T31] input: QEMU QEMU USB Tablet as /devices/pci0000:00/0000:00:05.0/usb1/1-1/1-1:1.0/0003:0627:0001.0001/input/input1
+[    1.622528][    T1] page_owner is disabled
+[    1.626322][   T31] hid-generic 0003:0627:0001.0001: input,hidraw0: USB HID v0.01 Mouse [QEMU QEMU USB Tablet] on usb-0000:00:05.0-1/input0
+[    1.628821][    T1] Key type .fscrypt registered
+[    1.636507][    T1] Key type fscrypt-provisioning registered
+[    1.683413][    T1] clk: Disabling unused clocks
+[    1.687571][    T1] PM: genpd: Disabling unused power domains
+[    1.691209][    T1] ALSA device list:
+[    1.694499][    T1]   #0: HDA Intel at 0x10000000 irq 76
+[    1.753328][   T31] usb 1-2: new high-speed USB device number 3 using xhci_hcd
+[    1.796546][    T1] Freeing unused kernel memory: 4992K
+[    1.801975][    T1] Run /init as init process
+[    1.805672][    T1]   with arguments:
+[    1.809037][    T1]     /init
+[    1.811773][    T1]   with environment:
+[    1.814667][    T1]     HOME=/
+[    1.817521][    T1]     TERM=linux
+[    1.898373][   T31] usb 1-2: New USB device found, idVendor=0627, idProduct=0001, bcdDevice= 0.00
+[    1.902247][   T31] usb 1-2: New USB device strings: Mfr=1, Product=4, SerialNumber=11
+[    1.906873][   T31] usb 1-2: Product: QEMU USB Keyboard
+[    1.909725][   T31] usb 1-2: Manufacturer: QEMU
+[    1.912390][   T31] usb 1-2: SerialNumber: 68284-0000:00:05.0-2
+[    1.922095][   T31] input: QEMU QEMU USB Keyboard as /devices/pci0000:00/0000:00:05.0/usb1/1-2/1-2:1.0/0003:0627:0001.0002/input/input2
+[    1.963126][    T1] init: init first stage started!
+[    1.968736][    T1] init: Unable to open /lib/modules, skipping module loading.
+[    1.972272][    T1] init: First stage mount skipped (recovery mode)
+[    1.977475][    T1] init: [libfstab] Using Android DT directory /proc/device-tree/firmware/android/
+[    1.981872][    T1] init: [libfstab] ReadFstabFromDt(): failed to read fstab from dt
+[    1.987115][   T31] hid-generic 0003:0627:0001.0002: input,hidraw1: USB HID v1.11 Keyboard [QEMU QEMU USB Keyboard] on usb-0000:00:05.0-2/input0
+[    1.996480][    T1] init: Skipped setting INIT_AVB_VERSION (not vbmeta compatible)
+[    2.115515][    T1] init: [libfstab] Using Android DT directory /proc/device-tree/firmware/android/
+[    2.132203][    T1] init: Failed to open device-mapper: No such file or directory
+[    2.136846][    T1] init: DM_DEV_STATUS failed for system_ext: Bad file descriptor
+[    2.140457][    T1] init: Could not update logical partition
+[    2.144403][    T1] init: DM_DEV_STATUS failed for system_ext: Bad file descriptor
+[    2.148020][    T1] init: Could not update logical partition
+[    2.152954][    T1] init: DM_DEV_STATUS failed for product: Bad file descriptor
+[    2.156516][    T1] init: Could not update logical partition
+[    2.160548][    T1] init: DM_DEV_STATUS failed for product: Bad file descriptor
+[    2.164279][    T1] init: Could not update logical partition
+[    2.167973][    T1] init: Opening SELinux policy
+[    2.171219][    T1] init: Opening SELinux policy from monolithic file /sepolicy
+[    2.179681][    T1] init: Loading SELinux policy
+[    2.234188][    T1] SELinux:  Class memfd_file not defined in policy.
+[    2.238072][    T1] SELinux: the above unknown classes and permissions will be denied
+[    2.264780][    T1] SELinux:  policy capability network_peer_controls=1
+[    2.268890][    T1] SELinux:  policy capability open_perms=1
+[    2.272456][    T1] SELinux:  policy capability extended_socket_class=1
+[    2.275800][    T1] SELinux:  policy capability always_check_network=0
+[    2.278936][    T1] SELinux:  policy capability cgroup_seclabel=0
+[    2.282072][    T1] SELinux:  policy capability nnp_nosuid_transition=1
+[    2.285898][    T1] SELinux:  policy capability genfs_seclabel_symlinks=0
+[    2.288873][    T1] SELinux:  policy capability ioctl_skip_cloexec=0
+[    2.291621][    T1] SELinux:  policy capability userspace_initial_context=0
+[    2.294366][    T1] SELinux: policy capability memfd_class=0
+[    2.296985][    T1] SELinux: policy capability genfs_seclabel_wildcard=0
+[    2.299885][    T1] SELinux:  unknown policy capability 12
+[    2.321280][   T50] audit: type=1403 audit(2.284:2): auid=4294967295 ses=4294967295 lsm=selinux res=1
+[    2.338147][    T1] selinux: SELinux: Loaded file context from:
+[    2.341789][    T1] selinux: 		/plat_file_contexts
+[    2.344733][    T1] selinux: 		/system_ext_file_contexts
+[    2.347584][    T1] selinux: 		/product_file_contexts
+[    2.350786][    T1] selinux: 		/vendor_file_contexts
+[    2.354365][    T1] selinux: 		/odm_file_contexts
+[    2.469546][    T1] init: init second stage started!
+[    2.555656][    T1] selinux: SELinux: Loaded file context from:
+[    2.559667][    T1] selinux: 		/plat_file_contexts
+[    2.563141][    T1] selinux: 		/system_ext_file_contexts
+[    2.566707][    T1] selinux: 		/product_file_contexts
+[    2.570244][    T1] selinux: 		/vendor_file_contexts
+[    2.573920][    T1] selinux: 		/odm_file_contexts
+[    2.665949][    T1] init: [libfstab] Using Android DT directory /proc/device-tree/firmware/android/
+[    2.678722][    T1] init: Init cannot set 'ro.boot.insecure_adb' to '1': Read-only property was already set
+[    2.682621][    T1] init: Init cannot set 'ro.boot.console' to 'hvc0': Read-only property was already set
+[    2.698559][    T1] init: Overriding previous property 'ro.config.notification_sound':'OnTheHunt.ogg' with new value 'Argon.ogg'
+[    2.702282][    T1] init: Overriding previous property 'ro.config.alarm_alert':'Alarm_Classic.ogg' with new value 'Hassium.ogg'
+[    2.708531][    T1] init: Couldn't load property file '/system/build.prop': open() failed: No such file or directory
+[    2.721639][    T1] init: Setting product property ro.product.device to 'virtio_arm64only' (from ro.product.product.device)
+[    2.724869][    T1] init: Setting product property ro.product.name to 'lineage_virtio_arm64only' (from ro.product.product.name)
+[    2.728752][    T1] init: Setting property 'ro.product.cpu.abilist' to 'arm64-v8a'
+[    2.731957][    T1] init: Setting property 'ro.product.cpu.abilist32' to ''
+[    2.734740][    T1] init: Setting property 'ro.product.cpu.abilist64' to 'arm64-v8a'
+[    2.740572][    T1] init: Running restorecon...
+[    2.764955][    T1] selinux: SELinux:  Could not stat /dev/block: No such file or directory.
+[    2.784189][    T1] init: Created socket '/dev/socket/property_service_for_system', mode 660, user 0, group 1000
+[    2.790974][    T1] init: Created socket '/dev/socket/property_service', mode 666, user 0, group 0
+[    2.804519][    T1] init: [libfs_mgr] vendor overlay: vndk version not defined
+[    2.817054][    T1] init: SetupMountNamespaces done
+[    2.828295][    T1] init: Forked subcontext for 'u:r:vendor_init:s0' with pid 89
+[    2.832449][    T1] init: Parsing file /system/etc/init/hw/init.rc...
+[    2.836965][    T1] init: Added '/init.recovery.virtio.rc' to import list
+[    2.848823][    T1] init: Parsing file /init.recovery.virtio.rc...
+[    2.852664][    T1] init: Added '/init.recovery.virt.rc' to import list
+[    2.856362][    T1] init: Parsing file /init.recovery.virt.rc...
+[    2.860347][    T1] init: Parsing directory /system/etc/init...
+[    2.864115][    T1] init: Parsing file /system/etc/init/android.hardware.boot-service.grub_recovery.rc...
+[    2.867858][    T1] init: Parsing file /system/etc/init/android.hardware.fastboot-service.virt_recovery.rc...
+[    2.871620][    T1] init: Parsing file /system/etc/init/android.hardware.health-service.cuttlefish_recovery.rc...
+[    2.875671][    T1] init: Parsing file /system/etc/init/init.recovery.ethernet.dhcp.rc...
+[    2.879496][    T1] init: Parsing file /system/etc/init/init.recovery.mainline.rc...
+[    2.883405][    T1] init: Parsing file /system/etc/init/servicemanager.recovery.rc...
+[    2.887144][    T1] init: Parsing file /system/etc/init/tablet2multitouch.recovery.rc...
+[    2.890591][    T1] init: Parsing file /system_ext/etc/init...
+[    2.893858][    T1] init: Unable to read config file '/system_ext/etc/init': open() failed: No such file or directory
+[    2.897476][    T1] init: Parsing file /vendor/etc/init...
+[    2.900670][    T1] init: Unable to read config file '/vendor/etc/init': open() failed: No such file or directory
+[    2.906127][    T1] init: Parsing file /odm/etc/init...
+[    2.911153][    T1] init: Unable to read config file '/odm/etc/init': open() failed: No such file or directory
+[    2.914797][    T1] init: Parsing file /product/etc/init...
+[    2.917993][    T1] init: Unable to read config file '/product/etc/init': open() failed: No such file or directory
+[    2.927853][    T1] init: processing action (SetupCgroups) from (<Builtin Action>:0)
+[    2.947345][    T1] libprocessgroup: Using system/app isolation under: /sys/fs/cgroup
+[    2.961391][    T1] init: processing action (TestPerfEventSelinux) from (<Builtin Action>:0)
+[    2.969800][    T1] init: processing action (early-init) from (/system/etc/init/hw/init.rc:3)
+[    2.978077][    T1] init: starting service 'ueventd'...
+[    2.999703][    T1] libprocessgroup: Failed to read task profiles from /etc/task_profiles.json
+[    3.003907][    T1] libprocessgroup: Loading /etc/task_profiles.json for [1] failed
+[    3.008308][    T1] libprocessgroup: Failed to find NormalIoPriority process profile
+[    3.017079][    T1] init: ... started service 'ueventd' has pid 90
+[    3.023649][    T1] init: processing action (early-init) from (/init.recovery.virtio.rc:10)
+[    3.031083][    T1] init: processing action (ConnectEarlyStageSnapuserd) from (<Builtin Action>:0)
+[    3.035594][    T1] init: processing action (wait_for_coldboot_done) from (<Builtin Action>:0)
+[    3.126234][   T90] ueventd: ueventd started!
+[    3.145925][   T90] selinux: SELinux: Loaded file context from:
+[    3.150265][   T90] selinux: 		/plat_file_contexts
+[    3.154254][   T90] selinux: 		/system_ext_file_contexts
+[    3.158165][   T90] selinux: 		/product_file_contexts
+[    3.161872][   T90] selinux: 		/vendor_file_contexts
+[    3.165504][   T90] selinux: 		/odm_file_contexts
+[    3.172777][   T90] ueventd: Parsing file /system/etc/ueventd.rc...
+[    3.178405][   T90] ueventd: Added '/vendor/etc/ueventd.rc' to import list
+[    3.182613][   T90] ueventd: Added '/odm/etc/ueventd.rc' to import list
+[    3.189566][   T90] ueventd: Parsing file /vendor/etc/ueventd.rc...
+[    3.194071][   T90] ueventd: Unable to read config file '/vendor/etc/ueventd.rc': open() failed: No such file or directory
+[    3.197761][   T90] ueventd: Parsing file /odm/etc/ueventd.rc...
+[    3.200872][   T90] ueventd: Unable to read config file '/odm/etc/ueventd.rc': open() failed: No such file or directory
+[    3.208007][   T90] ueventd: [libfstab] Using Android DT directory /proc/device-tree/firmware/android/
+[    3.607306][   T88] init: Wait for property 'ro.cold_boot_done=true' took 567ms
+[    3.612792][    T1] init: processing action (CheckTradeInModeStatus) from (<Builtin Action>:0)
+[    3.614281][   T90] ueventd: Coldboot took 0.395 seconds
+[    3.618238][    T1] init: processing action (SetMmapRndBits) from (<Builtin Action>:0)
+[    3.632616][    T1] init: processing action (KeychordInit) from (<Builtin Action>:0)
+[    3.637081][    T1] init: processing action (init) from (/system/etc/init/hw/init.rc:15)
+[    3.645596][    T1] init: Command 'symlink /system/bin /bin' action=init (/system/etc/init/hw/init.rc:24) took 0ms and failed: symlink() failed: File exists
+[    3.650365][    T1] init: Command 'symlink /system/etc /etc' action=init (/system/etc/init/hw/init.rc:25) took 0ms and failed: symlink() failed: File exists
+[    3.655246][    T1] init: Command 'rmdir /sbin' action=init (/system/etc/init/hw/init.rc:26) took 0ms and failed: rmdir() failed: No such file or directory
+[    3.669097][    T1] binder: Using C Binder even though binder.impl=rust is set.
+[    3.676959][    T1] init: starting service 'servicemanager'...
+[    3.691630][    T1] libprocessgroup: Failed to find NormalIoPriority process profile
+[    3.701464][    T1] init: ... started service 'servicemanager' has pid 97
+[    3.720318][    T1] init: processing action (ro.debuggable=1 && init) from (/system/etc/init/hw/init.rc:106)
+[    3.726097][    T1] init: starting service 'console'...
+[    3.742240][    T1] libprocessgroup: Failed to find NormalIoPriority process profile
+[    3.750673][    T1] init: ... started service 'console' has pid 98
+[    3.756110][    T1] init: processing action (CopyRollbackLogs) from (<Builtin Action>:0)
+[    3.762024][    T1] init: processing action (late-init) from (/system/etc/init/hw/init.rc:80)
+[    3.769697][    T1] init: processing action (queue_property_triggers) from (<Builtin Action>:0)
+[    3.775177][    T1] init: processing action (early-fs) from (/init.recovery.virtio.rc:13)
+[    3.779704][    T1] init: starting service 'create_partition_table'...
+[    3.794051][    T1] libprocessgroup: Failed to find NormalIoPriority process profile
+[    3.799176][   T97] servicemanager: Starting sm instance on /dev/binder
+[    3.803967][    T1] init: ... started service 'create_partition_table' has pid 99
+[    3.809266][    T1] init: processing action (early-fs) from (/init.recovery.virt.rc:11)
+[    3.818993][    T1] init: processing action (sys.usb.configfs=0 && fs) from (/system/etc/init/hw/init.rc:150)
+[    3.822341][   T97] SELinux: Multiple same specifications for mapper/minigbm.
+[    3.828175][    T1] init: Command 'write /sys/class/android_usb/android0/iSerial ${ro.serialno}' action=sys.usb.configfs=0 && fs (/system/etc/init/hw/init.rc:155) took 0ms and failed: property 'ro.serialno' doesn't exist while expanding '${ro.serialno}'
+[    3.836359][    T1] init: processing action (fs) from (/system/etc/init/hw/init.rc:157)
+[    3.837283][   T97] SELinux: SELinux: Loaded service context from:
+[    3.845462][    T1] request_module fs-functionfs succeeded, but still no fs?
+[    3.848945][   T97] SELinux: 		/plat_service_contexts
+[    3.852445][    T1] init: Command 'mount functionfs adb /dev/usb-ffs/adb uid=2000,gid=2000' action=fs (/system/etc/init/hw/init.rc:160) took 7ms and failed: mount() failed: No such device
+[    3.856381][   T97] SELinux: 		/system_ext_service_contexts
+[    3.867897][    T1] init: Command 'mount functionfs fastboot /dev/usb-ffs/fastboot rmode=0770,fmode=0660,uid=1000,gid=1000' action=fs (/system/etc/init/hw/init.rc:162) took 0ms and failed: mount() failed: No such device
+[    3.870084][   T97] SELinux: 		/product_service_contexts
+[    3.877815][    T1] init: processing action (fs) from (/init.recovery.virt.rc:17)
+console:/ $ [    3.881992][   T97] SELinux: 		/vendor_service_contexts
+[    3.909026][    T1] init: processing action (firmware_mounts_complete) from (/system/etc/init/hw/init.rc:76)
+[    3.914493][    T1] init: processing action (early-boot) from (/init.recovery.virt.rc:21)
+[    3.919605][    T1] init: starting service 'vendor.boot-default'...
+[    3.937521][    T1] libprocessgroup: Failed to find NormalIoPriority process profile
+[    3.945421][    T1] init: ... started service 'vendor.boot-default' has pid 101
+[    3.950414][    T1] init: processing action (early-boot) from (/system/etc/init/init.recovery.ethernet.dhcp.rc:8)
+[    3.970813][    T1] init: starting service 'dhcpclient'...
+[    3.986409][    T1] libprocessgroup: Failed to find NormalIoPriority process profile
+[    3.996570][    T1] init: ... started service 'dhcpclient' has pid 102
+[    4.003679][    T1] init: processing action (boot) from (/system/etc/init/hw/init.rc:68)
+[    4.019642][    T1] init: service 'ueventd' requested start, but it is already running (flags: 36, pid: 90, started 1032ms ago)
+[    4.025594][    T1] init: Could not start service 'charger' as part of class 'default': Cannot find '/system/bin/charger': No such file or directory
+[    4.026136][   T50] audit: type=1400 audit(3.988:3): avc:  denied  { read } for  pid=102 comm="dhcpclient" name="bin" dev="rootfs" ino=106 scontext=u:r:dhcpclient:s0 tcontext=u:object_r:rootfs:s0 tclass=dir permissive=1
+[    4.031208][    T1] init: starting service 'recovery'...
+[    4.056702][    T1] init: Created socket '/dev/socket/recovery', mode 422, user 1000, group 1000
+[    4.072358][  T102] SELinux: unknown extended permission (3) will be ignored
+[    4.090508][    T1] libprocessgroup: Failed to find NormalIoPriority process profile
+[    4.090879][   T50] audit: type=1107 audit(4.056:4): pid=1 uid=0 auid=4294967295 ses=4294967295 subj=u:r:init:s0 msg='avc:  denied  { set } for property=vendor.net.eth0.gw pid=102 uid=0 gid=0 scontext=u:r:dhcpclient:s0 tcontext=u:object_r:vendor_default_prop:s0 tclass=property_service permissive=1'
+[    4.094902][   T97] servicemanager: getRecoveryHalManifest: Reading VINTF information.
+[    4.108261][    T1] init: ... started service 'recovery' has pid 104
+[    4.110557][   T97] servicemanager: getRecoveryHalManifest: Successfully processed VINTF information
+[    4.115298][    T1] init: service 'create_partition_table' requested start, but it is already running (flags: 134, pid: 99, started 326ms ago)
+[    4.122245][   T97] servicemanager: Caller(pid=101,uid=1000,sid=u:r:hal_bootctl_default:s0) Found android.hardware.boot.IBootControl/default in recovery VINTF manifest.
+[    4.125334][    T1] init: service 'dhcpclient' requested start, but it is already running (flags: 134, pid: 102, started 144ms ago)
+[    4.141657][    T1] init: service 'servicemanager' requested start, but it is already running (flags: 132, pid: 97, started 454ms ago)
+[    4.147596][    T1] init: starting service 'tablet2multitouch'...
+[    4.169984][    T1] libprocessgroup: Failed to find NormalIoPriority process profile
+[    4.186668][    T1] init: ... started service 'tablet2multitouch' has pid 105
+[    4.193980][    T1] init: Command 'class_start default' action=boot (/system/etc/init/hw/init.rc:73) took 174ms and succeeded
+[    4.201602][    T1] init: starting service 'vendor.fastboot-default'...
+[    4.220016][    T1] libprocessgroup: Failed to find NormalIoPriority process profile
+[    4.239360][    T1] init: ... started service 'vendor.fastboot-default' has pid 109
+[    4.253851][    T1] init: starting service 'vendor.health-cuttlefish'...
+[    4.300460][    T1] libprocessgroup: Failed to find NormalIoPriority process profile
+[    4.321625][    T1] init: ... started service 'vendor.health-cuttlefish' has pid 110
+[    4.327970][    T1] init: Command 'class_start hal' action=boot (/system/etc/init/hw/init.rc:74) took 126ms and succeeded
+[    4.335397][    T1] init: processing action (enable_property_trigger) from (<Builtin Action>:0)
+[    4.435142][  T104] recovery: [libfstab] Using Android DT directory /proc/device-tree/firmware/android/
+[    4.436666][   T97] servicemanager: Caller(pid=109,uid=1000,sid=u:r:hal_fastboot_default:s0) Found android.hardware.fastboot.IFastboot/default in recovery VINTF manifest.
+[    4.437059][  T110] android.hardware.health-service.cuttlefish: Starting health HAL.
+[    4.440382][  T110] healthd: No battery devices found
+[    4.442728][  T110] android.hardware.health-service.cuttlefish_recovery: default instance initializing with healthd_config...
+[    4.451324][  T105] input: tablet2multitouch as /devices/virtual/input/input3
+[    4.486905][   T97] servicemanager: Caller(pid=110,uid=1000,sid=u:r:hal_health_default:s0) Found android.hardware.health.IHealth/default in recovery VINTF manifest.
+[    4.499456][  T110] android.hardware.health-service.cuttlefish_recovery: default: Hal init done
+[    4.511033][  T110] HealthLoop: failed to load BPF program /sys/fs/bpf/vendor/prog_filterPowerSupplyEvents_skfilter_power_supply: No such file or directory. This is expected in recovery mode and also for kernel versions before 5.10.
+[    4.526072][  T110] healthd: battery none chg=
+[    4.566432][  T104] recovery: Boot command: boot-recovery
+[    4.572675][  T104] recovery: Got 2 arguments from boot message /system/bin/recovery, --fastboot
+[    4.582857][  T104] recovery: Writing BCB boot-recovery recovery
+[    4.584509][    T1] init: Service 'create_partition_table' (pid 99) exited with status 0 oneshot service took 0.795000 seconds in background
+[    4.588351][  T104] recovery: --fastboot
+[    4.588857][    T1] init: Sending SIGKILL to service 'create_partition_table' (pid 99) process group...
+[    4.593990][  T104] recovery: 
+[    4.606639][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_0/pid_99
+[    4.625760][  T104] recovery: [libfs_mgr] superblock s_max_mnt_count:65535,/dev/block/by-name/cache
+[    4.651597][  T104] EXT4-fs (vda5): mounted filesystem 22b74bf8-ed3e-5458-bc6a-53779012d742 r/w with ordered data mode. Quota mode: none.
+[    4.660029][  T104] recovery: [libfs_mgr] check_fs(): mount(/dev/block/by-name/cache,/cache,ext4)=0: Success
+[    4.673305][  T104] EXT4-fs (vda5): unmounting filesystem 22b74bf8-ed3e-5458-bc6a-53779012d742.
+[    4.684756][  T104] recovery: [libfs_mgr] umount_retry(): unmount(/cache) succeeded
+[    4.691138][  T104] recovery: [libfs_mgr] Running /system/bin/e2fsck on /dev/block/vda5
+[    4.798199][  T104] e2fsck: cache: clean, 14/12800 files, 1838/12800 blocks
+[    4.810246][  T104] recovery: [libfs_mgr] fsck on /cache took 177ms
+[    4.820928][  T104] EXT4-fs (vda5): mounted filesystem 22b74bf8-ed3e-5458-bc6a-53779012d742 r/w with ordered data mode. Quota mode: none.
+[    4.827484][  T104] recovery: [libfs_mgr] __mount(source=/dev/block/by-name/cache,target=/cache,type=ext4)=0: Success
+[    4.838021][  T104] recovery: Can't read /cache/recovery/last_locale: No such file or directory
+[    4.858668][  T104] recovery: vkeys: could not open /sys/board_properties/virtualkeys.tablet2multitouch
+[    4.865731][  T104] recovery: Failed to read max brightness: No such file or directory
+[    4.871276][  T104] recovery: Screensaver disabled
+[    5.102567][  T104] recovery: Starting recovery (pid 104) on Thu Jan  1 00:00:04 1970
+[    5.107736][  T104] recovery: 
+[    5.113037][  T104] recovery: locale is [en-US]
+[    6.146779][  T104] recovery: Our IPv6 link-local address is fe80::5054:ff:fe12:3456
+[    6.152498][  T104] recovery: Our IPv4 address is 10.0.2.15
+[    6.160410][    T1] init: processing action (sys.usb.config=none && sys.usb.configfs=0) from (/system/etc/init/hw/init.rc:170)
+[    6.173438][    T1] init: processing action (sys.usb.config=fastboot) from (/system/etc/init/hw/init.rc:167)
+[    6.178715][    T1] init: starting service 'fastbootd'...
+[    6.194846][    T1] libprocessgroup: Failed to find NormalIoPriority process profile
+[    6.203754][    T1] init: ... started service 'fastbootd' has pid 123
+[    6.209692][    T1] init: processing action (sys.usb.config=fastboot && sys.usb.configfs=0) from (/system/etc/init/hw/init.rc:188)
+[    6.234230][  T104] recovery: Clearing BCB
+[    6.346323][   T97] servicemanager: Caller(pid=123,uid=0,sid=u:r:fastbootd:s0) Found android.hardware.boot.IBootControl/default in recovery VINTF manifest.
+[    6.357731][  T123] libbinder.BackendUnifiedServiceManager: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: android.hardware.boot.IBootControl/default
+[    6.371486][  T123] fastbootd: Using AIDL version of IBootControl
+[    6.376974][  T123] libbinder.BpBinder: Linking to death on android.hardware.boot.IBootControl but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+[    6.392799][   T97] servicemanager: Caller(pid=123,uid=0,sid=u:r:fastbootd:s0) Found android.hardware.health.IHealth/default in recovery VINTF manifest.
+[    6.399859][  T123] libbinder.BackendUnifiedServiceManager: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: android.hardware.health.IHealth/default
+[    6.413475][   T97] servicemanager: Caller(pid=123,uid=0,sid=u:r:fastbootd:s0) Found android.hardware.fastboot.IFastboot/default in recovery VINTF manifest.
+[    6.420097][  T123] libbinder.BackendUnifiedServiceManager: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: android.hardware.fastboot.IFastboot/default
+[    6.432046][  T123] fastbootd: Found and using AIDL fastboot service
+[    6.447756][  T123] fastbootd: [libfstab] Using Android DT directory /proc/device-tree/firmware/android/
+[    6.466199][  T123] EXT4-fs (vda5): unmounting filesystem 22b74bf8-ed3e-5458-bc6a-53779012d742.
+[   24.263906][  T123] fastbootd: Fastboot command: getvar:product
+[   24.295044][  T123] fastbootd: Fastboot command: getvar:is-userspace
+[   24.305429][  T123] fastbootd: Fastboot command: getvar:product
+[   25.999630][  T123] fastbootd: Fastboot command: getvar:has-slot:vendor
+[   26.017731][  T123] fastbootd: Fastboot command: getvar:max-download-size
+[   26.084643][  T123] fastbootd: Fastboot command: getvar:is-logical:vendor
+[   26.094702][  T123] fastbootd: Fastboot command: resize-logical-partition:vendor:387223552
+[   26.115523][  T123] fastbootd: [liblp] Updated logical partition table at slot 0 on device /dev/block/by-name/super
+[   26.123980][  T123] fastbootd: [liblp] Updated logical partition table at slot 1 on device /dev/block/by-name/super
+[   26.129807][  T123] fastbootd: Fastboot command: getvar:is-logical:vendor
+[   26.138835][  T123] fastbootd: Fastboot command: download:0f0e01f8
+[   29.181799][  T123] fastbootd: Fastboot command: flash:vendor
+[   29.198936][  T123] fastbootd: [liblp] Updated logical partition table at slot 0 on device /dev/block/by-name/super
+[   29.207504][  T123] fastbootd: [liblp] Updated logical partition table at slot 1 on device /dev/block/by-name/super
+[   29.252912][  T123] fastbootd: [libfs_mgr] Created logical partition vendor on device /dev/block/dm-0
+[   30.085914][  T123] fastbootd: [libfs_mgr] Unmapped logical partition vendor
+[   30.111237][  T123] fastbootd: Fastboot command: getvar:has-slot:userdata
+[   30.121628][  T123] fastbootd: Fastboot command: getvar:partition-type:userdata
+[   30.129479][  T123] fastbootd: Fastboot command: erase:userdata
+[   30.979292][  T123] fastbootd: Fastboot command: delete-logical-partition:product
+[   30.993026][  T123] fastbootd: [liblp] Updated logical partition table at slot 0 on device /dev/block/by-name/super
+[   31.000791][  T123] fastbootd: [liblp] Updated logical partition table at slot 1 on device /dev/block/by-name/super
+[   31.010608][  T123] fastbootd: Fastboot command: delete-logical-partition:product_a
+[   31.022840][  T123] fastbootd: [liblp] Updated logical partition table at slot 0 on device /dev/block/by-name/super
+[   31.030436][  T123] fastbootd: [liblp] Updated logical partition table at slot 1 on device /dev/block/by-name/super
+[   31.039706][  T123] fastbootd: Fastboot command: delete-logical-partition:product_b
+[   31.051978][  T123] fastbootd: [liblp] Updated logical partition table at slot 0 on device /dev/block/by-name/super
+[   31.059351][  T123] fastbootd: [liblp] Updated logical partition table at slot 1 on device /dev/block/by-name/super
+[   31.068591][  T123] fastbootd: Fastboot command: delete-logical-partition:system_ext
+[   31.080495][  T123] fastbootd: [liblp] Updated logical partition table at slot 0 on device /dev/block/by-name/super
+[   31.088376][  T123] fastbootd: [liblp] Updated logical partition table at slot 1 on device /dev/block/by-name/super
+[   31.097593][  T123] fastbootd: Fastboot command: delete-logical-partition:system_ext_a
+[   31.109701][  T123] fastbootd: [liblp] Updated logical partition table at slot 0 on device /dev/block/by-name/super
+[   31.117102][  T123] fastbootd: [liblp] Updated logical partition table at slot 1 on device /dev/block/by-name/super
+[   31.126644][  T123] fastbootd: Fastboot command: delete-logical-partition:system_ext_b
+[   31.138339][  T123] fastbootd: [liblp] Updated logical partition table at slot 0 on device /dev/block/by-name/super
+[   31.145433][  T123] fastbootd: [liblp] Updated logical partition table at slot 1 on device /dev/block/by-name/super
 
 HEARTBEAT seq=1 mono=130.576 utc=2026-12-22T05:46:50Z
 CANARY d414b530c9b24a97 serial
@@ -1563,3 +1977,40 @@ HEARTBEAT seq=171 mono=514.202 utc=2026-12-22T05:53:14Z
 HEARTBEAT seq=172 mono=516.206 utc=2026-12-22T05:53:16Z
 HEARTBEAT seq=173 mono=518.208 utc=2026-12-22T05:53:18Z
 HEARTBEAT seq=174 mono=520.210 utc=2026-12-22T05:53:20Z
+HEARTBEAT seq=175 mono=522.945 utc=2026-12-22T05:53:22Z
+HEARTBEAT seq=176 mono=524.948 utc=2026-12-22T05:53:24Z
+HEARTBEAT seq=177 mono=526.950 utc=2026-12-22T05:53:26Z
+HEARTBEAT seq=178 mono=528.952 utc=2026-12-22T05:53:28Z
+HEARTBEAT seq=179 mono=530.955 utc=2026-12-22T05:53:30Z
+HEARTBEAT seq=180 mono=532.957 utc=2026-12-22T05:53:32Z
+HEARTBEAT seq=181 mono=534.959 utc=2026-12-22T05:53:35Z
+HEARTBEAT seq=182 mono=536.962 utc=2026-12-22T05:53:37Z
+HEARTBEAT seq=183 mono=538.965 utc=2026-12-22T05:53:39Z
+HEARTBEAT seq=184 mono=540.967 utc=2026-12-22T05:53:41Z
+HEARTBEAT seq=185 mono=542.969 utc=2026-12-22T05:53:43Z
+HEARTBEAT seq=186 mono=544.971 utc=2026-12-22T05:53:45Z
+HEARTBEAT seq=187 mono=546.973 utc=2026-12-22T05:53:47Z
+HEARTBEAT seq=188 mono=548.975 utc=2026-12-22T05:53:49Z
+HEARTBEAT seq=189 mono=550.977 utc=2026-12-22T05:53:51Z
+HEARTBEAT seq=190 mono=552.979 utc=2026-12-22T05:53:53Z
+HEARTBEAT seq=191 mono=554.981 utc=2026-12-22T05:53:55Z
+HEARTBEAT seq=192 mono=556.983 utc=2026-12-22T05:53:57Z
+HEARTBEAT seq=193 mono=558.985 utc=2026-12-22T05:53:59Z
+HEARTBEAT seq=194 mono=560.987 utc=2026-12-22T05:54:01Z
+HEARTBEAT seq=195 mono=562.989 utc=2026-12-22T05:54:03Z
+HEARTBEAT seq=196 mono=564.991 utc=2026-12-22T05:54:05Z
+HEARTBEAT seq=197 mono=566.993 utc=2026-12-22T05:54:07Z
+HEARTBEAT seq=198 mono=568.995 utc=2026-12-22T05:54:09Z
+HEARTBEAT seq=199 mono=571.177 utc=2026-12-22T05:54:11Z
+HEARTBEAT seq=200 mono=573.179 utc=2026-12-22T05:54:13Z
+HEARTBEAT seq=201 mono=575.181 utc=2026-12-22T05:54:15Z
+HEARTBEAT seq=202 mono=577.183 utc=2026-12-22T05:54:17Z
+HEARTBEAT seq=203 mono=579.186 utc=2026-12-22T05:54:19Z
+HEARTBEAT seq=204 mono=581.188 utc=2026-12-22T05:54:21Z
+HEARTBEAT seq=205 mono=583.190 utc=2026-12-22T05:54:23Z
+HEARTBEAT seq=206 mono=585.192 utc=2026-12-22T05:54:25Z
+HEARTBEAT seq=207 mono=587.194 utc=2026-12-22T05:54:27Z
+HEARTBEAT seq=208 mono=589.196 utc=2026-12-22T05:54:29Z
+HEARTBEAT seq=209 mono=591.198 utc=2026-12-22T05:54:31Z
+HEARTBEAT seq=210 mono=593.200 utc=2026-12-22T05:54:33Z
+HEARTBEAT seq=211 mono=595.202 utc=2026-12-22T05:54:35Z
