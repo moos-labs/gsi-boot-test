@@ -84,6 +84,44 @@
 2026-12-22T05:53:12Z	fail-fast-paused	base_or_recovery	276.199063
 2026-12-22T05:53:12Z reboot-to-fastbootd budget 600s
 2026-12-22T05:53:12Z	reboot-to-fastbootd	base_or_recovery	276.199063
+2026-12-22T05:54:07Z fastbootd reachable after 50s (serial form tcp:127.0.0.1:5554)
+2026-12-22T05:54:07Z fastbootd-up
+2026-12-22T05:54:07Z	fastbootd-up	base_or_recovery	24.263906
+2026-12-22T05:54:07Z fail-fast-restarted watching image boot only
+2026-12-22T05:54:07Z	fail-fast-restarted	base_or_recovery	24.263906
+2026-12-22T05:54:07Z fastbootd-proof devices=[] is-userspace: yes product: virtio_arm64only
+2026-12-22T05:54:07Z	fastbootd-proof	base_or_recovery	24.305429
+2026-12-22T05:54:07Z vendor-source already have vendor from the base boot, 387223552 bytes
+2026-12-22T05:54:07Z	vendor-source	base_or_recovery	24.305429
+2026-12-22T05:54:07Z vendor-fetched 387223552 bytes
+2026-12-22T05:54:07Z	vendor-fetched	base_or_recovery	24.305429
+2026-12-22T05:54:07Z vendor-fs magic at 0x438: 53ef (53ef = ext4)
+2026-12-22T05:54:07Z	vendor-fs	base_or_recovery	24.305429
+2026-12-22T05:54:07Z vendor-fstab-found before=/dev/block/vdb /data ext4 nodev,noatime,nosuid,discard latemount,check,quota,formattable,fileencryption,keydirectory=/metadata/vold/metadata_encryption,checkpoint=block /dev/block/vdb /data f2fs nodev,noatime,nosuid,discard,reserve_root=32768 latemount,check,quota,formattable,fileencryption,keydirec
+2026-12-22T05:54:07Z	vendor-fstab-found	base_or_recovery	24.305429
+2026-12-22T05:54:07Z vendor-fstab-rewritten after=/dev/block/vdb /data ext4 nodev,noatime,nosuid,discard latemount,check,quota,formattable,fileencryption,checkpoint=block /dev/block/vdb /data f2fs nodev,noatime,nosuid,discard,reserve_root=32768 latemount,check,quota,formattable,fileencryption,fscompress,checkpoint=fs 
+2026-12-22T05:54:07Z	vendor-fstab-rewritten	base_or_recovery	24.305429
+2026-12-22T05:54:07Z vendor-vndk-in-image /build.prop: ro.vndk.version=34
+2026-12-22T05:54:07Z	vendor-vndk-in-image	base_or_recovery	24.305429
+2026-12-22T05:54:07Z vendor-patched 387223552 bytes, /etc/fstab.virtio rewritten
+2026-12-22T05:54:07Z	vendor-patched	base_or_recovery	24.305429
+2026-12-22T05:54:09Z harness-nonce RUN_NONCE=50983734223-737cff47 written to /vendor/etc/harness-nonce
+2026-12-22T05:54:09Z	harness-nonce	base_or_recovery	24.305429
+2026-12-22T05:54:09Z harness-injected-image  492 100644 (1) 0 0 2959 22-Dec-2026 05:54 zz-harness-serial.rc|
+2026-12-22T05:54:09Z	harness-injected-image	base_or_recovery	24.305429
+2026-12-22T05:54:09Z vendor-flash-started 387223552 bytes
+2026-12-22T05:54:09Z	vendor-flash-started	base_or_recovery	24.305429
+2026-12-22T05:54:13Z vendor-flashed
+2026-12-22T05:54:13Z	vendor-flashed	base_or_recovery	30.085914
+2026-12-22T05:54:13Z erase-userdata budget 300s
+2026-12-22T05:54:13Z	erase-userdata	base_or_recovery	30.085914
+******** Did you mean to fastboot format this f2fs partition?
+Erasing 'userdata'                                 OKAY [  0.845s]
+Finished. Total time: 0.863s
+2026-12-22T05:54:14Z partitions-deleted
+2026-12-22T05:54:14Z	partitions-deleted	base_or_recovery	31.145433
+2026-12-22T05:54:14Z hw-timeout-multiplier value=1 profile=off set_in=build.prop of the flashed experiment copy lab_only=yes ships=no
+2026-12-22T05:54:14Z	hw-timeout-multiplier	base_or_recovery	31.145433
 
 HEARTBEAT seq=1 mono=130.577 utc=2026-12-22T05:46:50Z
 CANARY d414b530c9b24a97 qemu
@@ -272,3 +310,40 @@ HEARTBEAT seq=173 mono=518.209 utc=2026-12-22T05:53:18Z
 HEARTBEAT seq=174 mono=520.596 utc=2026-12-22T05:53:20Z
 HEARTBEAT seq=175 mono=522.947 utc=2026-12-22T05:53:22Z
 HEARTBEAT seq=176 mono=524.949 utc=2026-12-22T05:53:24Z
+HEARTBEAT seq=177 mono=526.952 utc=2026-12-22T05:53:26Z
+HEARTBEAT seq=178 mono=528.954 utc=2026-12-22T05:53:28Z
+HEARTBEAT seq=179 mono=530.956 utc=2026-12-22T05:53:30Z
+HEARTBEAT seq=180 mono=532.959 utc=2026-12-22T05:53:32Z
+HEARTBEAT seq=181 mono=534.961 utc=2026-12-22T05:53:35Z
+HEARTBEAT seq=182 mono=536.963 utc=2026-12-22T05:53:37Z
+HEARTBEAT seq=183 mono=538.966 utc=2026-12-22T05:53:39Z
+HEARTBEAT seq=184 mono=540.968 utc=2026-12-22T05:53:41Z
+HEARTBEAT seq=185 mono=542.970 utc=2026-12-22T05:53:43Z
+HEARTBEAT seq=186 mono=544.972 utc=2026-12-22T05:53:45Z
+HEARTBEAT seq=187 mono=546.974 utc=2026-12-22T05:53:47Z
+HEARTBEAT seq=188 mono=548.977 utc=2026-12-22T05:53:49Z
+HEARTBEAT seq=189 mono=550.979 utc=2026-12-22T05:53:51Z
+HEARTBEAT seq=190 mono=552.980 utc=2026-12-22T05:53:53Z
+HEARTBEAT seq=191 mono=554.982 utc=2026-12-22T05:53:55Z
+HEARTBEAT seq=192 mono=556.984 utc=2026-12-22T05:53:57Z
+HEARTBEAT seq=193 mono=558.986 utc=2026-12-22T05:53:59Z
+HEARTBEAT seq=194 mono=560.988 utc=2026-12-22T05:54:01Z
+HEARTBEAT seq=195 mono=562.990 utc=2026-12-22T05:54:03Z
+HEARTBEAT seq=196 mono=564.992 utc=2026-12-22T05:54:05Z
+HEARTBEAT seq=197 mono=566.994 utc=2026-12-22T05:54:07Z
+HEARTBEAT seq=198 mono=569.176 utc=2026-12-22T05:54:09Z
+HEARTBEAT seq=199 mono=571.178 utc=2026-12-22T05:54:11Z
+HEARTBEAT seq=200 mono=573.180 utc=2026-12-22T05:54:13Z
+HEARTBEAT seq=201 mono=575.183 utc=2026-12-22T05:54:15Z
+HEARTBEAT seq=202 mono=577.185 utc=2026-12-22T05:54:17Z
+HEARTBEAT seq=203 mono=579.187 utc=2026-12-22T05:54:19Z
+HEARTBEAT seq=204 mono=581.189 utc=2026-12-22T05:54:21Z
+HEARTBEAT seq=205 mono=583.191 utc=2026-12-22T05:54:23Z
+HEARTBEAT seq=206 mono=585.193 utc=2026-12-22T05:54:25Z
+HEARTBEAT seq=207 mono=587.195 utc=2026-12-22T05:54:27Z
+HEARTBEAT seq=208 mono=589.197 utc=2026-12-22T05:54:29Z
+HEARTBEAT seq=209 mono=591.199 utc=2026-12-22T05:54:31Z
+HEARTBEAT seq=210 mono=593.201 utc=2026-12-22T05:54:33Z
+HEARTBEAT seq=211 mono=595.204 utc=2026-12-22T05:54:35Z
+HEARTBEAT seq=212 mono=597.206 utc=2026-12-22T05:54:37Z
+HEARTBEAT seq=213 mono=599.208 utc=2026-12-22T05:54:39Z
