@@ -373,7 +373,8 @@ jobs:
           python3 - <<'PYEOF2'
           import pathlib
           p = pathlib.Path('harness/scripts/run-pass.sh'); t = p.read_text()
-          assert 'ro.apex.updatable=false' not in t
+          if 'vendor-apex-prop' in t:
+              print('v10 already in harness'); raise SystemExit(0)
           anchor = '  milestone "$OUT" vendor-fstab-adb-attempt-done'
           assert t.count(anchor) == 1
           inject = ("  adb_ shell 'echo ro.apex.updatable=false >> /vendor/build.prop; grep -H ro.apex.updatable /vendor/build.prop /vendor/default.prop 2>/dev/null; sync' 2>/dev/null | tr -d '\\r' > \"$OUT/vendor-apex-prop.txt\" || true\n"
