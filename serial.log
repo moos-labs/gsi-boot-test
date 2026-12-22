@@ -1,231 +1,4 @@
-ex
-[   56.646380][  T820] apexd: Found pre-installed APEX /system/apex/com.android.neuralnetworks.capex
-[   56.651407][  T820] apexd: Found pre-installed APEX /system/apex/com.android.uwb.capex
-[   56.656180][  T820] apexd: Found pre-installed APEX /system/apex/com.android.permission.capex
-[   56.658354][    T1] init: Service 'exec 12 (/bin/rm -rf /data/misc/virtualizationservice)' (pid 821) exited with status 0 waiting took 0.152000 seconds
-[   56.661047][  T820] apexd: Found pre-installed APEX /system/apex/com.android.mediaprovider.capex
-[   56.665665][    T1] init: Sending SIGKILL to service 'exec 12 (/bin/rm -rf /data/misc/virtualizationservice)' (pid 821) process group...
-[   56.670191][  T820] apexd: Found pre-installed APEX /system/apex/com.android.tethering.capex
-[   56.680467][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_1081/pid_821
-[   56.684392][  T820] apexd: Found pre-installed APEX /system/apex/com.android.configinfrastructure.capex
-[   56.688409][    T1] init: Not setting encryption policy on: /data/preloads
-[   56.690901][  T820] apexd: Found pre-installed APEX /system/apex/com.android.rkpd.apex
-[   56.703580][    T1] init: Encryption policy of /data/app-private set to 031aa95996383b82364b6b9f5ddf76f0 v2 modes 1/4 flags 0x2
-[   56.704663][  T820] apexd: Found pre-installed APEX /system/apex/com.android.resolv.capex
-[   56.712185][    T1] init: Encryption policy of /data/app-ephemeral set to 031aa95996383b82364b6b9f5ddf76f0 v2 modes 1/4 flags 0x2
-[   56.714652][  T820] apexd: Found pre-installed APEX /system/apex/com.android.media.capex
-[   56.724200][  T820] apexd: Found pre-installed APEX /system/apex/com.android.profiling.capex
-[   56.726321][    T1] init: Encryption policy of /data/app-asec set to 031aa95996383b82364b6b9f5ddf76f0 v2 modes 1/4 flags 0x2
-[   56.728999][  T820] apexd: Found pre-installed APEX /system/apex/com.android.telephonycore.capex
-[   56.740805][  T820] apexd: Found pre-installed APEX /system/apex/com.android.ipsec.capex
-[   56.742424][    T1] init: Encryption policy of /data/app-lib set to 031aa95996383b82364b6b9f5ddf76f0 v2 modes 1/4 flags 0x2
-[   56.746376][  T820] apexd: Found pre-installed APEX /system/apex/com.android.nfcservices.capex
-[   56.753716][    T1] init: Encryption policy of /data/app set to 031aa95996383b82364b6b9f5ddf76f0 v2 modes 1/4 flags 0x2
-[   56.759455][  T820] apexd: Found pre-installed APEX /system/apex/com.android.adservices.capex
-[   56.766037][    T1] init: Encryption policy of /data/app-metadata set to 031aa95996383b82364b6b9f5ddf76f0 v2 modes 1/4 flags 0x2
-[   56.768010][  T820] apexd: Found pre-installed APEX /system/apex/com.android.i18n.apex
-[   56.769718][    T1] init: Encryption policy of /data/fonts set to 031aa95996383b82364b6b9f5ddf76f0 v2 modes 1/4 flags 0x2
-[   56.773029][  T820] apexd: Found pre-installed APEX /system/apex/com.android.appsearch.capex
-[   56.785129][  T820] apexd: Found pre-installed APEX /system/apex/com.android.tzdata.apex
-[   56.789803][  T820] apexd: Found pre-installed APEX /system/apex/com.android.sdkext.apex
-[   56.790118][    T1] init: Encryption policy of /data/dalvik-cache set to 031aa95996383b82364b6b9f5ddf76f0 v2 modes 1/4 flags 0x2
-[   56.790346][  T820] apexd: Scanning /system_ext/apex for pre-installed ApexFiles
-[   56.792684][    T1] init: Encryption policy of /data/ota set to 031aa95996383b82364b6b9f5ddf76f0 v2 modes 1/4 flags 0x2
-[   56.795770][  T820] apexd: Found pre-installed APEX /system_ext/apex/com.android.vndk.v29.apex
-[   56.802032][    T1] init: Encryption policy of /data/ota_package set to 031aa95996383b82364b6b9f5ddf76f0 v2 modes 1/4 flags 0x2
-[   56.804161][  T820] apexd: Found pre-installed APEX /system_ext/apex/com.android.compos.apex
-[   56.806157][    T1] init: Encryption policy of /data/resource-cache set to 031aa95996383b82364b6b9f5ddf76f0 v2 modes 1/4 flags 0x2
-[   56.809011][  T820] apexd: Found pre-installed APEX /system_ext/apex/com.android.vndk.v31.apex
-[   56.809627][    T1] init: Not setting encryption policy on: /data/lost+found
-[   56.814201][  T820] apexd: Found pre-installed APEX /system_ext/apex/com.android.vndk.v34.apex
-[   56.814249][  T820] apexd: Found pre-installed APEX /system_ext/apex/com.android.vndk.v33.apex
-[   56.821782][    T1] init: Encryption policy of /data/drm set to 031aa95996383b82364b6b9f5ddf76f0 v2 modes 1/4 flags 0x2
-[   56.823609][  T820] apexd: Found pre-installed APEX /system_ext/apex/com.android.vndk.v30.apex
-[   56.830295][    T1] init: Encryption policy of /data/mediadrm set to 031aa95996383b82364b6b9f5ddf76f0 v2 modes 1/4 flags 0x2
-[   56.832751][  T820] apexd: Found pre-installed APEX /system_ext/apex/com.android.vndk.v28.apex
-[   56.839440][    T1] init: Encryption policy of /data/nfc set to 031aa95996383b82364b6b9f5ddf76f0 v2 modes 1/4 flags 0x2
-[   56.843584][  T820] apexd: Found pre-installed APEX /system_ext/apex/com.android.vndk.v32.apex
-[   56.850860][    T1] init: Encryption policy of /data/backup set to 031aa95996383b82364b6b9f5ddf76f0 v2 modes 1/4 flags 0x2
-[   56.855330][  T820] apexd: Scanning /product/apex for pre-installed ApexFiles
-[   56.862071][    T1] init: Encryption policy of /data/ss set to 031aa95996383b82364b6b9f5ddf76f0 v2 modes 1/4 flags 0x2
-[   56.864997][  T820] apexd: /product/apex does not exist. Skipping
-[   56.871864][    T1] init: Encryption policy of /data/system set to 031aa95996383b82364b6b9f5ddf76f0 v2 modes 1/4 flags 0x2
-[   56.874355][  T820] apexd: Scanning /vendor/apex for pre-installed ApexFiles
-[   56.894045][    T1] init: Not setting encryption policy on: /data/media
-[   56.897957][  T820] apexd: Found pre-installed APEX /vendor/apex/com.android.hardware.gatekeeper.nonsecure.apex
-[   56.904743][    T1] init: Not setting encryption policy on: /data/misc_ce
-[   56.910473][  T820] apexd: Found pre-installed APEX /vendor/apex/com.android.hardware.power.apex
-[   56.917161][    T1] init: Not setting encryption policy on: /data/misc_de
-[   56.921316][  T820] apexd: Found pre-installed APEX /vendor/apex/com.android.hardware.graphics.composer.drm_hwcomposer_upstream.apex
-[   56.928197][    T1] init: Not setting encryption policy on: /data/system_ce
-[   56.931660][  T820] apexd: Found pre-installed APEX /vendor/apex/com.android.hardware.boot.grub.apex
-[   56.938160][    T1] init: Not setting encryption policy on: /data/system_de
-[   56.941755][  T820] apexd: Found pre-installed APEX /vendor/apex/com.google.cf.health.apex
-[   56.949025][    T1] init: Not setting encryption policy on: /data/user
-[   56.952166][  T820] apexd: Found pre-installed APEX /vendor/apex/com.android.hardware.drm.clearkey.apex
-[   56.959384][    T1] init: Not setting encryption policy on: /data/user_de
-[   56.963871][  T820] apexd: Found pre-installed APEX /vendor/apex/com.android.hardware.sensors.apex
-[   56.970343][    T1] init: Not setting encryption policy on: /data/vendor_ce
-[   56.974086][  T820] apexd: Found pre-installed APEX /vendor/apex/org.lineageos.device.gralloc.minigbm_upstream.apex
-[   56.980423][    T1] init: Not setting encryption policy on: /data/vendor_de
-[   56.984086][  T820] apexd: Found pre-installed APEX /vendor/apex/com.android.hardware.wpa_supplicant.mainline_common.apex
-[   56.990417][    T1] init: Not setting encryption policy on: /data/storage_area
-[   56.994383][  T820] apexd: Found pre-installed APEX /vendor/apex/com.android.hardware.memtrack.apex
-[   57.003818][    T1] init: starting service 'exec 13 (/system/bin/chattr +F /data/media)'...
-[   57.004712][  T820] apexd: Found pre-installed APEX /vendor/apex/com.android.hardware.audio.apex
-[   57.019841][  T820] apexd: Found pre-installed APEX /vendor/apex/com.android.hardware.cas.apex
-[   57.025002][  T820] apexd: Scanning /odm/apex for pre-installed ApexFiles
-[   57.030162][  T820] apexd: /odm/apex does not exist. Skipping
-[   57.051656][    T1] init: ... started service 'exec 13 (/system/bin/chattr +F /data/media)' has pid 823
-[   57.061716][    T1] init: SVC_EXEC service 'exec 13 (/system/bin/chattr +F /data/media)' pid 823 (uid 1023 gid 1023+0 context default) started; waiting...
-[   57.077665][    T1] init: Command 'exec - media_rw media_rw -- /system/bin/chattr +F /data/media' action=post-fs-data (/system/etc/init/hw/init.rc:1003) took 74ms and succeeded
-[   57.142695][  T820] apexd: Populating APEX database from mounts...
-[   57.152732][  T820] apexd: 0 packages restored.
-[   57.158401][  T820] apexd: Marking APEXd as starting
-[   57.174874][  T820] apexd: No sessions to revert/activate.
-[   57.180391][  T820] apexd: Scanning /data/apex/active for data ApexFiles
-[   57.186352][  T820] apexd: Processing compressed APEX /system/apex/com.android.appsearch.capex
-[   57.193458][  T820] apexd: Decompressing/system/apex/com.android.appsearch.capex to /data/apex/decompressed/com.android.appsearch@361099999.decompressed.apex
-[   57.194318][    T1] init: Service 'exec 13 (/system/bin/chattr +F /data/media)' (pid 823) exited with status 0 waiting took 0.174000 seconds
-[   57.207660][    T1] init: Sending SIGKILL to service 'exec 13 (/system/bin/chattr +F /data/media)' (pid 823) process group...
-[   57.215257][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_1023/pid_823
-[   57.311767][    T1] init: Encryption policy of /data/cache set to 031aa95996383b82364b6b9f5ddf76f0 v2 modes 1/4 flags 0x2
-[   57.326195][    T1] init: Encryption policy of /data/rollback set to 031aa95996383b82364b6b9f5ddf76f0 v2 modes 1/4 flags 0x2
-[   57.335249][    T1] init: Encryption policy of /data/rollback-observer set to 031aa95996383b82364b6b9f5ddf76f0 v2 modes 1/4 flags 0x2
-[   57.343834][    T1] init: Encryption policy of /data/rollback-history set to 031aa95996383b82364b6b9f5ddf76f0 v2 modes 1/4 flags 0x2
-[   57.351905][    T1] init: Encryption policy of /data/incremental set to 031aa95996383b82364b6b9f5ddf76f0 v2 modes 1/4 flags 0x2
-[   57.640807][  T820] SELinux: SELinux: Loaded file context from:
-[   57.647345][  T820] SELinux: 		/system/etc/selinux/plat_file_contexts
-[   57.652642][  T820] SELinux: 		/system_ext/etc/selinux/system_ext_file_contexts
-[   57.657871][  T820] SELinux: 		/product/etc/selinux/product_file_contexts
-[   57.662879][  T820] SELinux: 		/vendor/etc/selinux/vendor_file_contexts
-[   57.668109][  T820] SELinux: 		/odm/etc/selinux/odm_file_contexts
-[   57.701508][  T820] apexd: Processing compressed APEX /system/apex/com.android.nfcservices.capex
-[   57.707209][  T820] apexd: Decompressing/system/apex/com.android.nfcservices.capex to /data/apex/decompressed/com.android.nfcservices@361099999.decompressed.apex
-[   58.610354][  T820] apexd: Processing compressed APEX /system/apex/com.android.ipsec.capex
-[   58.616120][  T820] apexd: Decompressing/system/apex/com.android.ipsec.capex to /data/apex/decompressed/com.android.ipsec@361099999.decompressed.apex
-[   58.713736][  T820] apexd: Processing compressed APEX /system/apex/com.android.resolv.capex
-[   58.719379][  T820] apexd: Decompressing/system/apex/com.android.resolv.capex to /data/apex/decompressed/com.android.resolv@361099999.decompressed.apex
-[   59.191775][  T820] apexd: Processing compressed APEX /system/apex/com.android.configinfrastructure.capex
-[   59.197549][  T820] apexd: Decompressing/system/apex/com.android.configinfrastructure.capex to /data/apex/decompressed/com.android.configinfrastructure@361099999.decompressed.apex
-[   59.727862][  T820] apexd: Processing compressed APEX /system/apex/com.android.mediaprovider.capex
-[   59.733758][  T820] apexd: Decompressing/system/apex/com.android.mediaprovider.capex to /data/apex/decompressed/com.android.mediaprovider@361099999.decompressed.apex
-[   62.624500][  T820] apexd: Processing compressed APEX /system/apex/com.android.telephonycore.capex
-[   62.630453][  T820] apexd: Decompressing/system/apex/com.android.telephonycore.capex to /data/apex/decompressed/com.android.telephonycore@361099999.decompressed.apex
-[   62.709762][  T820] apexd: Processing compressed APEX /system/apex/com.android.extservices.capex
-[   62.715765][  T820] apexd: Decompressing/system/apex/com.android.extservices.capex to /data/apex/decompressed/com.android.extservices@361099999.decompressed.apex
-[   64.932055][  T820] apexd: Processing compressed APEX /system/apex/com.android.neuralnetworks.capex
-[   64.938145][  T820] apexd: Decompressing/system/apex/com.android.neuralnetworks.capex to /data/apex/decompressed/com.android.neuralnetworks@361099999.decompressed.apex
-[   66.033675][  T820] apexd: Processing compressed APEX /system/apex/com.android.ondevicepersonalization.capex
-[   66.040077][  T820] apexd: Decompressing/system/apex/com.android.ondevicepersonalization.capex to /data/apex/decompressed/com.android.ondevicepersonalization@361099999.decompressed.apex
-[   67.964858][  T820] apexd: Processing compressed APEX /system/apex/com.android.uwb.capex
-[   67.971576][  T820] apexd: Decompressing/system/apex/com.android.uwb.capex to /data/apex/decompressed/com.android.uwb@361099999.decompressed.apex
-[   68.650556][  T820] apexd: Processing compressed APEX /system/apex/com.android.adbd.capex
-[   68.656837][  T820] apexd: Decompressing/system/apex/com.android.adbd.capex to /data/apex/decompressed/com.android.adbd@361099999.decompressed.apex
-[   69.677942][  T820] apexd: Processing compressed APEX /system/apex/com.android.uprobestats.capex
-[   69.684346][  T820] apexd: Decompressing/system/apex/com.android.uprobestats.capex to /data/apex/decompressed/com.android.uprobestats@361099999.decompressed.apex
-[   70.021799][  T820] apexd: Processing compressed APEX /system/apex/com.android.permission.capex
-[   70.028519][  T820] apexd: Decompressing/system/apex/com.android.permission.capex to /data/apex/decompressed/com.android.permission@361099999.decompressed.apex
-[   72.408559][  T820] apexd: Processing compressed APEX /system/apex/com.android.media.swcodec.capex
-[   72.415541][  T820] apexd: Decompressing/system/apex/com.android.media.swcodec.capex to /data/apex/decompressed/com.android.media.swcodec@361099999.decompressed.apex
-[   74.964419][  T820] apexd: Processing compressed APEX /system/apex/com.android.adservices.capex
-[   74.971224][  T820] apexd: Decompressing/system/apex/com.android.adservices.capex to /data/apex/decompressed/com.android.adservices@361099999.decompressed.apex
-[   76.835737][  T820] apexd: Processing compressed APEX /system/apex/com.android.profiling.capex
-[   76.842522][  T820] apexd: Decompressing/system/apex/com.android.profiling.capex to /data/apex/decompressed/com.android.profiling@361099999.decompressed.apex
-[   77.023519][  T820] apexd: Processing compressed APEX /system/apex/com.android.bt.capex
-[   77.030165][  T820] apexd: Decompressing/system/apex/com.android.bt.capex to /data/apex/decompressed/com.android.bt@361099999.decompressed.apex
-[   78.979923][  T820] apexd: Processing compressed APEX /system/apex/com.android.crashrecovery.capex
-[   78.986772][  T820] apexd: Decompressing/system/apex/com.android.crashrecovery.capex to /data/apex/decompressed/com.android.crashrecovery@361099999.decompressed.apex
-[   79.051420][  T820] apexd: Processing compressed APEX /system/apex/com.android.scheduling.capex
-[   79.058260][  T820] apexd: Decompressing/system/apex/com.android.scheduling.capex to /data/apex/decompressed/com.android.scheduling@361099999.decompressed.apex
-[   79.110147][  T820] apexd: Processing compressed APEX /system/apex/com.android.conscrypt.capex
-[   79.116836][  T820] apexd: Decompressing/system/apex/com.android.conscrypt.capex to /data/apex/decompressed/com.android.conscrypt@361099999.decompressed.apex
-[   79.753120][  T820] apexd: Processing compressed APEX /system/apex/com.android.art.capex
-[   79.760151][  T820] apexd: Decompressing/system/apex/com.android.art.capex to /data/apex/decompressed/com.android.art@361099999.decompressed.apex
-[   83.214764][  T820] apexd: Processing compressed APEX /system/apex/com.android.tethering.capex
-[   83.222215][  T820] apexd: Decompressing/system/apex/com.android.tethering.capex to /data/apex/decompressed/com.android.tethering@361099999.decompressed.apex
-[   85.570074][  T820] apexd: Processing compressed APEX /system/apex/com.android.cellbroadcast.capex
-[   85.577203][  T820] apexd: Decompressing/system/apex/com.android.cellbroadcast.capex to /data/apex/decompressed/com.android.cellbroadcast@361099999.decompressed.apex
-[   87.122390][  T820] apexd: Processing compressed APEX /system/apex/com.android.media.capex
-[   87.129560][  T820] apexd: Decompressing/system/apex/com.android.media.capex to /data/apex/decompressed/com.android.media@361099999.decompressed.apex
-[   87.745884][  T820] apexd: Processing compressed APEX /system/apex/com.android.wifi.capex
-[   87.753063][  T820] apexd: Decompressing/system/apex/com.android.wifi.capex to /data/apex/decompressed/com.android.wifi@361099999.decompressed.apex
-[   88.622758][  T880] loop9: detected capacity change from 0 to 19472
-[   88.633907][  T272] type=1400 audit(88.584:40): avc:  denied  { write } for  comm="logcat" path="pipe:[596]" dev="pipefs" ino=596 scontext=u:r:logpersist:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
-[   88.638912][  T906] loop10: detected capacity change from 0 to 28296
-[   88.650471][  T272] logd: HexToBytes: Invalid characters: ", p
-[   88.655271][  T882] loop11: detected capacity change from 0 to 7264
-[   88.671375][  T884] loop12: detected capacity change from 0 to 944
-[   88.681501][  T886] loop13: detected capacity change from 0 to 808
-[   88.689437][  T881] loop14: detected capacity change from 0 to 6016
-[   88.699392][  T885] loop15: detected capacity change from 0 to 2680
-[   88.707886][  T888] loop16: detected capacity change from 0 to 193464
-[   88.737329][  T883] loop17: detected capacity change from 0 to 3928
-[   88.744634][  T892] loop18: detected capacity change from 0 to 8640
-[   88.772386][  T880] EXT4-fs (loop9): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
-[   88.774284][  T906] device-mapper: verity: sha256 using shash "sha256-ce" (multibuffer)
-[   88.799480][  T882] EXT4-fs (loop11): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
-[   88.806110][  T884] EXT4-fs (loop12): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
-[   88.832706][  T906] EXT4-fs (dm-31): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
-[   88.869718][  T886] EXT4-fs (loop13): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
-[   88.872333][  T881] EXT4-fs (loop14): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
-[   88.872460][  T883] EXT4-fs (loop17): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
-[   88.886341][  T891] device-mapper: verity: sha256 using shash "sha256-ce" (multibuffer)
-[   88.889431][  T888] EXT4-fs (loop16): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
-[   88.913554][  T892] EXT4-fs (loop18): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
-[   88.920024][  T901] device-mapper: verity: sha256 using shash "sha256-ce" (multibuffer)
-[   88.926370][  T889] EXT4-fs (loop20): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
-[   88.928728][  T894] device-mapper: verity: sha256 using shash "sha256-ce" (multibuffer)
-[   88.937189][  T893] EXT4-fs (loop24): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
-[   88.940756][  T902] device-mapper: verity: sha256 using shash "sha256-ce" (multibuffer)
-[   88.943353][  T885] EXT4-fs (loop15): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
-[   88.949621][  T898] EXT4-fs (loop22): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
-[   88.966684][  T899] device-mapper: verity: sha256 using shash "sha256-ce" (multibuffer)
-[   88.969352][  T900] device-mapper: verity: sha256 using shash "sha256-ce" (multibuffer)
-[   88.974860][  T895] EXT4-fs (loop26): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
-[   88.977626][  T909] device-mapper: verity: sha256 using shash "sha256-ce" (multibuffer)
-[   88.989648][  T890] EXT4-fs (loop21): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
-[   88.990812][  T887] EXT4-fs (loop35): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
-[   88.997029][  T891] EXT4-fs (dm-21): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
-[   88.999128][  T897] EXT4-fs (loop28): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
-[   89.000052][  T896] EXT4-fs (loop19): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
-[   89.022286][  T907] device-mapper: verity: sha256 using shash "sha256-ce" (multibuffer)
-[   89.028210][  T927] EXT4-fs (loop52): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
-[   89.029544][  T905] device-mapper: verity: sha256 using shash "sha256-ce" (multibuffer)
-[   89.030733][  T912] EXT4-fs (loop36): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
-[   89.039547][  T904] device-mapper: verity: sha256 using shash "sha256-ce" (multibuffer)
-[   89.039664][  T919] device-mapper: verity: sha256 using shash "sha256-ce" (multibuffer)
-[   89.054508][  T917] device-mapper: verity: sha256 using shash "sha256-ce" (multibuffer)
-[   89.062812][  T911] device-mapper: verity: sha256 using shash "sha256-ce" (multibuffer)
-[   89.065987][  T918] device-mapper: verity: sha256 using shash "sha256-ce" (multibuffer)
-[   89.070541][  T928] device-mapper: verity: sha256 using shash "sha256-ce" (multibuffer)
-[   89.077560][  T923] device-mapper: verity: sha256 using shash "sha256-ce" (multibuffer)
-[   89.084152][  T924] device-mapper: verity: sha256 using shash "sha256-ce" (multibuffer)
-[   89.085646][  T903] device-mapper: verity: sha256 using shash "sha256-ce" (multibuffer)
-[   89.089130][  T908] device-mapper: verity: sha256 using shash "sha256-ce" (multibuffer)
-[   89.092138][  T926] device-mapper: verity: sha256 using shash "sha256-ce" (multibuffer)
-[   89.105253][  T916] EXT4-fs (loop45): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
-[   89.106373][  T894] EXT4-fs (dm-19): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
-[   89.116478][  T901] EXT4-fs (dm-26): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
-[   89.125236][  T902] EXT4-fs (dm-27): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
-[   89.131808][  T915] device-mapper: verity: sha256 using shash "sha256-ce" (multibuffer)
-[   89.142269][  T921] EXT4-fs (loop42): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
-[   89.148126][  T920] EXT4-fs (loop44): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
-[   89.152692][  T899] EXT4-fs (dm-25): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
-[   89.154120][  T932] device-mapper: verity: sha256 using shash "sha256-ce" (multibuffer)
-[   89.157044][  T922] EXT4-fs (loop48): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
-[   89.160622][  T930] device-mapper: verity: sha256 using shash "sha256-ce" (multibuffer)
-[   89.167871][  T919] EXT4-fs (dm-45): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
-[   89.174110][  T925] EXT4-fs (loop50): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
-[   89.176808][  T934] device-mapper: verity: sha256 using shash "sha256-ce" (multibuffer)
-[   89.176921][  T935] EXT4-fs (loop63): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
-[   89.179199][  T909] EXT4-fs (dm-30): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
-[   89.180755][  T907] EXT4-fs (dm-32): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
-[   89.202594][  T905] EXT4-fs (dm-29): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
-[   89.208899][  T900] EXT4-fs (dm-23): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
-[   89.213963][  T910] device-mapper: verity: sha256 using shash "sha256-ce" (multibuffer)
-[   89.227566][  T904] EXT4-fs (dm-33): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
-[   89.238304][  T914] EXT4-fs (loop55): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
+op55): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
 [   89.242779][  T928] EXT4-fs (dm-53): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
 [   89.243383][  T933] EXT4-fs (loop60): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
 [   89.248365][  T908] EXT4-fs (dm-34): mounted filesystem 7d1522e1-9dfa-5edb-a43e-98e3a4d20250 ro without journal. Quota mode: none.
@@ -1463,46 +1236,166 @@ HARNESS-PROBE alive name=harness-probe pid=1143 uid=0 uptime=107
 [  218.311450][  T272] logd: HexToBytes: Invalid size: 11
 [  218.330306][  T272] type=1400 audit(1779626138.876:148): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
 [  218.363561][  T272] logd: HexToBytes: Invalid size: 11
+[  218.727384][  T272] type=1400 audit(1779626139.320:149): avc:  denied  { read } for  comm="printf" path="pipe:[597]" dev="pipefs" ino=597 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  218.764263][  T272] logd: HexToBytes: Invalid characters: ", p
+[  218.787918][  T272] type=1400 audit(1779626139.320:150): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  218.811500][  T272] logd: HexToBytes: Invalid size: 11
+[  218.821922][  T260] servicemanager: Notifying artd they don't (previously: do) have clients when we now have no record of a client
+[  218.845569][  T260] servicemanager: Caller(pid=1668,uid=1082,sid=u:r:artd:s0) Unregistering artd
+[  218.859576][  T260] libbinder.BpBinder: onLastStrongRef automatically unlinking death recipients for descriptor: '(not cached)'
+[  218.991610][  T272] type=1400 audit(1779626139.508:151): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  219.030194][  T272] logd: HexToBytes: Invalid size: 11
+[  219.035277][    T1] init: Service 'artd' (pid 1668) exited with status 0 oneshot service took 63.549000 seconds in background
+[  219.055537][  T272] type=1400 audit(1779626139.640:152): avc:  denied  { read } for  comm="printf" path="pipe:[597]" dev="pipefs" ino=597 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  219.060039][    T1] init: Sending SIGKILL to service 'artd' (pid 1668) process group...
+[  219.083567][  T272] logd: HexToBytes: Invalid characters: ", p
+[  219.088226][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_1082/pid_1668
+[  219.844737][  T272] type=1400 audit(1779626140.440:153): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  219.863792][  T272] logd: HexToBytes: Invalid size: 11
+[  219.875745][  T272] type=1400 audit(1779626140.440:154): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  219.895505][  T272] logd: HexToBytes: Invalid size: 11
+[  221.253170][  T260] servicemanager: Caller(pid=2321,uid=1068,sid=u:r:secure_element:s0:c44,c260,c512,c768) Could not find android.hardware.secure_element.ISecureElement/eSE1 in the VINTF manifest. No alternative instances declared in VINTF.
+[  221.314188][  T260] servicemanager: Caller(pid=2321,uid=1068,sid=u:r:secure_element:s0:c44,c260,c512,c768) Could not find android.hardware.secure_element.ISecureElement/SIM1 in the VINTF manifest. No alternative instances declared in VINTF.
+[  221.562440][  T272] type=1400 audit(1779626142.152:155): avc:  denied  { write } for  comm="grep" path="pipe:[597]" dev="pipefs" ino=597 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  221.605965][  T272] logd: HexToBytes: Invalid characters: ", p
+[  221.621074][  T272] type=1400 audit(1779626142.160:156): avc:  denied  { write } for  comm="logcat" path="pipe:[596]" dev="pipefs" ino=596 scontext=u:r:logpersist:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  221.640432][  T272] logd: HexToBytes: Invalid characters: ", p
+[  221.653422][  T260] servicemanager: Caller(pid=2373,uid=1000,sid=u:r:system_app:s0) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+[  221.741388][  T260] servicemanager: Caller(pid=2373,uid=1000,sid=u:r:system_app:s0) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+[  221.776414][  T260] servicemanager: Caller(pid=2373,uid=1000,sid=u:r:system_app:s0) Found mapper/minigbm_upstream in device VINTF manifest.
+[  222.083400][  T272] type=1400 audit(1779626142.676:157): avc:  denied  { read } for  comm="printf" path="pipe:[597]" dev="pipefs" ino=597 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  222.115548][  T272] logd: HexToBytes: Invalid characters: ", p
+[  223.144926][  T260] servicemanager: Caller(pid=2131,uid=10137,sid=u:r:platform_app:s0:c512,c768) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+[  223.286456][  T260] servicemanager: Caller(pid=2131,uid=10137,sid=u:r:platform_app:s0:c512,c768) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+[  223.308087][  T260] servicemanager: Caller(pid=2131,uid=10137,sid=u:r:platform_app:s0:c512,c768) Found mapper/minigbm_upstream in device VINTF manifest.
+[  223.896497][    T1] init: Sending SIGKILL to service 'idmap2d' (pid 2249) process group...
+[  223.962683][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_1000/pid_2249
+[  223.996760][    T1] init: Control message: Processed ctl.stop for 'idmap2d' from pid: 1336 (system_server)
+[  224.006228][    T1] init: Service 'idmap2d' (pid 2249) received SIGKILL
+[  224.013348][    T1] init: Sending SIGKILL to service 'idmap2d' (pid 2249) process group...
+[  224.021355][    T1] libprocessgroup: Failed to write 1 to /sys/fs/cgroup/system/uid_1000/pid_2249/cgroup.kill: No such file or directory
+[  224.030226][    T1] libprocessgroup: Failed to open /sys/fs/cgroup/system/uid_1000/pid_2249/cgroup.procs: No such file or directory
+[  225.372078][  T272] type=1400 audit(1779626145.968:158): avc:  denied  { write } for  comm="grep" path="pipe:[597]" dev="pipefs" ino=597 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  225.395854][  T272] logd: HexToBytes: Invalid characters: ", p
+[  225.910771][  T260] servicemanager: Caller(pid=1336,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.input.processor.IInputProcessor/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  231.044015][  T272] type=1400 audit(1779626151.628:159): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  231.081485][  T272] logd: HexToBytes: Invalid size: 11
+[  231.100373][  T272] type=1400 audit(1779626151.632:160): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  231.116536][  T272] logd: HexToBytes: Invalid size: 11
+[  232.458391][    T1] init: Untracked process (pid: 2513 name: (crash_dump64) ppid: 1 pgrp: 2510 state: Z) exited with status 0
+[  232.466240][    T1] init: Untracked process (pid: 2513 name: (crash_dump64) ppid: 1 pgrp: 2510 state: Z) did not have an associated service entry and will not be reaped
+[  232.484426][    T1] init: Untracked process (pid: 2519 name: (servicemanager) ppid: 1 pgrp: 2519 state: Z) exited with status 0
+[  232.493825][    T1] init: Untracked process (pid: 2519 name: (servicemanager) ppid: 1 pgrp: 2519 state: Z) did not have an associated service entry and will not be reaped
+[  233.579393][    T1] init: Untracked process (pid: 2550 name: (crash_dump64) ppid: 1 pgrp: 2539 state: Z) exited with status 0
+[  233.595214][    T1] init: Untracked process (pid: 2550 name: (crash_dump64) ppid: 1 pgrp: 2539 state: Z) did not have an associated service entry and will not be reaped
+[  233.756876][    T1] init: starting service 'idmap2d'...
+[  233.791216][  T272] type=1400 audit(1797919184.958:161): avc:  denied  { read } for  comm="printf" path="pipe:[597]" dev="pipefs" ino=597 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  233.816025][  T272] logd: HexToBytes: Invalid characters: ", p
+[  233.868844][    T1] init: ... started service 'idmap2d' has pid 2585
+[  233.883502][    T1] init: Control message: Processed ctl.start for 'idmap2d' from pid: 1336 (system_server)
+[  233.905958][    T1] init: Untracked process (pid: 2559 name: (audioserver) ppid: 1 pgrp: 2559 state: Z) exited with status 0
+[  233.923391][    T1] init: Untracked process (pid: 2559 name: (audioserver) ppid: 1 pgrp: 2559 state: Z) did not have an associated service entry and will not be reaped
+[  235.680722][    T1] init: Untracked process (pid: 2599 name: (crash_dump64) ppid: 1 pgrp: 2597 state: Z) exited with status 0
+[  235.695442][    T1] init: Untracked process (pid: 2599 name: (crash_dump64) ppid: 1 pgrp: 2597 state: Z) did not have an associated service entry and will not be reaped
+[  235.722097][    T1] init: Untracked process (pid: 2601 name: (binder:1068_4) ppid: 1 pgrp: 2601 state: Z) exited with status 0
+[  235.735647][    T1] init: Untracked process (pid: 2601 name: (binder:1068_4) ppid: 1 pgrp: 2601 state: Z) did not have an associated service entry and will not be reaped
+[  235.920488][    T1] init: Untracked process (pid: 2576 name: (crash_dump64) ppid: 1 pgrp: 2557 state: Z) exited with status 0
+[  235.937304][    T1] init: Untracked process (pid: 2576 name: (crash_dump64) ppid: 1 pgrp: 2557 state: Z) did not have an associated service entry and will not be reaped
+[  235.960121][    T1] init: Untracked process (pid: 2583 name: (binder:1195_2) ppid: 1 pgrp: 2583 state: Z) exited with status 0
+[  235.966921][    T1] init: Untracked process (pid: 2583 name: (binder:1195_2) ppid: 1 pgrp: 2583 state: Z) did not have an associated service entry and will not be reaped
+[  235.980160][  T272] type=1400 audit(1797919187.138:162): avc:  denied  { write } for  comm="grep" path="pipe:[597]" dev="pipefs" ino=597 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  236.019657][  T272] logd: HexToBytes: Invalid characters: ", p
+[  236.029517][  T272] type=1400 audit(1797919187.138:163): avc:  denied  { write } for  comm="logcat" path="pipe:[596]" dev="pipefs" ino=596 scontext=u:r:logpersist:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  236.055415][  T272] logd: HexToBytes: Invalid characters: ", p
+[  239.053863][  T272] type=1400 audit(1797919190.222:164): avc:  denied  { getattr } for  comm="getprop" path="pipe:[32175]" dev="pipefs" ino=32175 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  239.070083][  T272] logd: HexToBytes: Invalid characters: ", p
+[  239.083616][  T272] type=1400 audit(1797919190.238:165): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  239.100255][  T272] logd: HexToBytes: Invalid size: 11
+[  239.172171][  T272] type=1400 audit(1797919190.342:166): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  239.195691][  T272] logd: HexToBytes: Invalid size: 11
+[  240.577344][  T260] servicemanager: Caller(pid=1336,uid=1000,sid=u:r:system_server:s0) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+[  240.617561][  T260] servicemanager: Caller(pid=1336,uid=1000,sid=u:r:system_server:s0) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+[  240.638650][  T260] servicemanager: Caller(pid=1336,uid=1000,sid=u:r:system_server:s0) Found mapper/minigbm_upstream in device VINTF manifest.
+[  244.284719][    T1] init: Sending SIGKILL to service 'idmap2d' (pid 2585) process group...
+[  244.479975][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_1000/pid_2585
+[  244.573418][    T1] init: Control message: Processed ctl.stop for 'idmap2d' from pid: 1336 (system_server)
+[  244.588641][    T1] init: Service 'idmap2d' (pid 2585) received SIGKILL
+[  244.599350][    T1] init: Sending SIGKILL to service 'idmap2d' (pid 2585) process group...
+[  244.615690][    T1] libprocessgroup: Failed to write 1 to /sys/fs/cgroup/system/uid_1000/pid_2585/cgroup.kill: No such file or directory
+[  244.627528][    T1] libprocessgroup: Failed to open /sys/fs/cgroup/system/uid_1000/pid_2585/cgroup.procs: No such file or directory
+[  244.689688][  T272] type=1400 audit(1797919195.858:167): avc:  denied  { read } for  comm="printf" path="pipe:[597]" dev="pipefs" ino=597 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  244.715429][  T272] logd: HexToBytes: Invalid characters: ", p
+[  246.487211][  T272] type=1400 audit(1797919197.654:168): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  246.507512][  T272] logd: HexToBytes: Invalid size: 11
+[  246.615851][  T272] type=1400 audit(1797919197.786:169): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  246.629600][  T272] logd: HexToBytes: Invalid size: 11
+[  248.246178][  T272] type=1400 audit(1797919199.406:170): avc:  denied  { write } for  comm="grep" path="pipe:[597]" dev="pipefs" ino=597 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  248.595206][  T272] logd: HexToBytes: Invalid characters: ", p
+[  248.633904][  T272] type=1400 audit(1797919199.554:171): avc:  denied  { write } for  comm="logcat" path="pipe:[596]" dev="pipefs" ino=596 scontext=u:r:logpersist:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  248.699734][  T272] logd: HexToBytes: Invalid characters: ", p
+[  249.839195][  T260] servicemanager: Caller(pid=2706,uid=1001,sid=u:r:radio:s0) Could not find android.hardware.radio.data.IRadioData/slot1 in the VINTF manifest. No alternative instances declared in VINTF.
+[  249.855821][  T260] servicemanager: Caller(pid=2706,uid=1001,sid=u:r:radio:s0) Could not find android.hardware.radio.messaging.IRadioMessaging/slot1 in the VINTF manifest. No alternative instances declared in VINTF.
+[  249.876939][  T260] servicemanager: Caller(pid=2706,uid=1001,sid=u:r:radio:s0) Could not find android.hardware.radio.modem.IRadioModem/slot1 in the VINTF manifest. No alternative instances declared in VINTF.
+[  249.896444][  T260] servicemanager: Caller(pid=2706,uid=1001,sid=u:r:radio:s0) Could not find android.hardware.radio.network.IRadioNetwork/slot1 in the VINTF manifest. No alternative instances declared in VINTF.
+[  249.911217][  T260] servicemanager: Caller(pid=2706,uid=1001,sid=u:r:radio:s0) Could not find android.hardware.radio.sim.IRadioSim/slot1 in the VINTF manifest. No alternative instances declared in VINTF.
+[  249.926831][  T260] servicemanager: Caller(pid=2706,uid=1001,sid=u:r:radio:s0) Could not find android.hardware.radio.voice.IRadioVoice/slot1 in the VINTF manifest. No alternative instances declared in VINTF.
+[  249.942549][  T260] servicemanager: Caller(pid=2706,uid=1001,sid=u:r:radio:s0) Could not find android.hardware.radio.ims.IRadioIms/slot1 in the VINTF manifest. No alternative instances declared in VINTF.
+[  250.010091][  T260] servicemanager: Caller(pid=2706,uid=1001,sid=u:r:radio:s0) Could not find android.hardware.radio.data.IRadioData/slot1 in the VINTF manifest. No alternative instances declared in VINTF.
+[  250.038114][  T260] servicemanager: Caller(pid=2706,uid=1001,sid=u:r:radio:s0) Could not find android.hardware.radio.messaging.IRadioMessaging/slot1 in the VINTF manifest. No alternative instances declared in VINTF.
+[  250.061013][  T260] servicemanager: Caller(pid=2706,uid=1001,sid=u:r:radio:s0) Could not find android.hardware.radio.modem.IRadioModem/slot1 in the VINTF manifest. No alternative instances declared in VINTF.
+[  250.075997][  T260] servicemanager: Caller(pid=2706,uid=1001,sid=u:r:radio:s0) Could not find android.hardware.radio.network.IRadioNetwork/slot1 in the VINTF manifest. No alternative instances declared in VINTF.
+[  250.092781][  T260] servicemanager: Caller(pid=2706,uid=1001,sid=u:r:radio:s0) Could not find android.hardware.radio.sim.IRadioSim/slot1 in the VINTF manifest. No alternative instances declared in VINTF.
+[  250.108749][  T260] servicemanager: Caller(pid=2706,uid=1001,sid=u:r:radio:s0) Could not find android.hardware.radio.voice.IRadioVoice/slot1 in the VINTF manifest. No alternative instances declared in VINTF.
+[  250.123486][  T260] servicemanager: Caller(pid=2706,uid=1001,sid=u:r:radio:s0) Could not find android.hardware.radio.ims.IRadioIms/slot1 in the VINTF manifest. No alternative instances declared in VINTF.
+[  250.500782][   T38] binder: undelivered TRANSACTION_COMPLETE
+[  250.508022][   T38] binder: undelivered transaction 34891, process died.
+[  250.915507][  T272] type=1400 audit(1797919202.026:172): avc:  denied  { read } for  comm="printf" path="pipe:[597]" dev="pipefs" ino=597 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  250.943552][  T272] logd: HexToBytes: Invalid characters: ", p
+[  252.317832][  T260] servicemanager: Caller(pid=2759,uid=1001,sid=u:r:radio:s0) Could not find android.hardware.radio.data.IRadioData/slot1 in the VINTF manifest. No alternative instances declared in VINTF.
+[  252.350494][  T260] servicemanager: Caller(pid=2759,uid=1001,sid=u:r:radio:s0) Could not find android.hardware.radio.messaging.IRadioMessaging/slot1 in the VINTF manifest. No alternative instances declared in VINTF.
+[  252.377963][  T260] servicemanager: Caller(pid=2759,uid=1001,sid=u:r:radio:s0) Could not find android.hardware.radio.modem.IRadioModem/slot1 in the VINTF manifest. No alternative instances declared in VINTF.
+[  252.399668][  T260] servicemanager: Caller(pid=2759,uid=1001,sid=u:r:radio:s0) Could not find android.hardware.radio.network.IRadioNetwork/slot1 in the VINTF manifest. No alternative instances declared in VINTF.
+[  252.421538][  T260] servicemanager: Caller(pid=2759,uid=1001,sid=u:r:radio:s0) Could not find android.hardware.radio.sim.IRadioSim/slot1 in the VINTF manifest. No alternative instances declared in VINTF.
+[  252.445921][  T260] servicemanager: Caller(pid=2759,uid=1001,sid=u:r:radio:s0) Could not find android.hardware.radio.voice.IRadioVoice/slot1 in the VINTF manifest. No alternative instances declared in VINTF.
+[  252.469440][  T260] servicemanager: Caller(pid=2759,uid=1001,sid=u:r:radio:s0) Could not find android.hardware.radio.ims.IRadioIms/slot1 in the VINTF manifest. No alternative instances declared in VINTF.
+[  252.508447][  T260] servicemanager: Caller(pid=2759,uid=1001,sid=u:r:radio:s0) Could not find android.hardware.radio.data.IRadioData/slot1 in the VINTF manifest. No alternative instances declared in VINTF.
+[  252.527756][  T260] servicemanager: Caller(pid=2759,uid=1001,sid=u:r:radio:s0) Could not find android.hardware.radio.messaging.IRadioMessaging/slot1 in the VINTF manifest. No alternative instances declared in VINTF.
+[  252.544740][  T260] servicemanager: Caller(pid=2759,uid=1001,sid=u:r:radio:s0) Could not find android.hardware.radio.modem.IRadioModem/slot1 in the VINTF manifest. No alternative instances declared in VINTF.
+[  252.561604][  T260] servicemanager: Caller(pid=2759,uid=1001,sid=u:r:radio:s0) Could not find android.hardware.radio.network.IRadioNetwork/slot1 in the VINTF manifest. No alternative instances declared in VINTF.
+[  252.580885][  T260] servicemanager: Caller(pid=2759,uid=1001,sid=u:r:radio:s0) Could not find android.hardware.radio.sim.IRadioSim/slot1 in the VINTF manifest. No alternative instances declared in VINTF.
+[  252.599337][  T260] servicemanager: Caller(pid=2759,uid=1001,sid=u:r:radio:s0) Could not find android.hardware.radio.voice.IRadioVoice/slot1 in the VINTF manifest. No alternative instances declared in VINTF.
+[  252.616472][  T260] servicemanager: Caller(pid=2759,uid=1001,sid=u:r:radio:s0) Could not find android.hardware.radio.ims.IRadioIms/slot1 in the VINTF manifest. No alternative instances declared in VINTF.
+[  252.653691][  T260] servicemanager: Caller(pid=2759,uid=1001,sid=u:r:radio:s0) Could not find android.hardware.radio.messaging.IRadioMessaging/slot1 in the VINTF manifest. No alternative instances declared in VINTF.
+[  252.673324][  T260] servicemanager: Caller(pid=2759,uid=1001,sid=u:r:radio:s0) Could not find android.hardware.radio.ims.IRadioIms/slot1 in the VINTF manifest. No alternative instances declared in VINTF.
+[  252.690730][  T260] servicemanager: Caller(pid=2759,uid=1001,sid=u:r:radio:s0) Could not find android.hardware.radio.voice.IRadioVoice/slot1 in the VINTF manifest. No alternative instances declared in VINTF.
+[  252.710198][  T260] servicemanager: Caller(pid=2759,uid=1001,sid=u:r:radio:s0) Could not find android.hardware.radio.data.IRadioData/slot1 in the VINTF manifest. No alternative instances declared in VINTF.
+[  252.738249][  T260] servicemanager: Caller(pid=2759,uid=1001,sid=u:r:radio:s0) Could not find android.hardware.radio.data.IRadioData/slot1 in the VINTF manifest. No alternative instances declared in VINTF.
+[  252.760070][  T260] servicemanager: Caller(pid=2759,uid=1001,sid=u:r:radio:s0) Could not find android.hardware.radio.data.IRadioData/slot1 in the VINTF manifest. No alternative instances declared in VINTF.
+[  252.792664][  T260] servicemanager: Caller(pid=2759,uid=1001,sid=u:r:radio:s0) Could not find android.hardware.radio.messaging.IRadioMessaging/slot1 in the VINTF manifest. No alternative instances declared in VINTF.
+[  252.812571][  T260] servicemanager: Caller(pid=2759,uid=1001,sid=u:r:radio:s0) Could not find android.hardware.radio.messaging.IRadioMessaging/slot1 in the VINTF manifest. No alternative instances declared in VINTF.
+[  253.038491][  T260] servicemanager: Caller(pid=2759,uid=1001,sid=u:r:radio:s0) Could not find android.hardware.radio.modem.IRadioModem/slot1 in the VINTF manifest. No alternative instances declared in VINTF.
+[  253.060287][  T260] servicemanager: Caller(pid=2759,uid=1001,sid=u:r:radio:s0) Could not find android.hardware.radio.modem.IRadioModem/slot1 in the VINTF manifest. No alternative instances declared in VINTF.
+[  253.086250][  T260] servicemanager: Caller(pid=2759,uid=1001,sid=u:r:radio:s0) Could not find android.hardware.radio.network.IRadioNetwork/slot1 in the VINTF manifest. No alternative instances declared in VINTF.
+[  253.132921][  T260] servicemanager: Caller(pid=2759,uid=1001,sid=u:r:radio:s0) Could not find android.hardware.radio.network.IRadioNetwork/slot1 in the VINTF manifest. No alternative instances declared in VINTF.
+[  253.165362][  T260] servicemanager: Caller(pid=2759,uid=1001,sid=u:r:radio:s0) Could not find android.hardware.radio.sim.IRadioSim/slot1 in the VINTF manifest. No alternative instances declared in VINTF.
+[  253.185350][  T260] servicemanager: Caller(pid=2759,uid=1001,sid=u:r:radio:s0) Could not find android.hardware.radio.sim.IRadioSim/slot1 in the VINTF manifest. No alternative instances declared in VINTF.
+[  253.203568][  T260] servicemanager: Caller(pid=2759,uid=1001,sid=u:r:radio:s0) Could not find android.hardware.radio.voice.IRadioVoice/slot1 in the VINTF manifest. No alternative instances declared in VINTF.
+[  253.223392][  T260] servicemanager: Caller(pid=2759,uid=1001,sid=u:r:radio:s0) Could not find android.hardware.radio.voice.IRadioVoice/slot1 in the VINTF manifest. No alternative instances declared in VINTF.
+[  253.242522][  T260] servicemanager: Caller(pid=2759,uid=1001,sid=u:r:radio:s0) Could not find android.hardware.radio.ims.IRadioIms/slot1 in the VINTF manifest. No alternative instances declared in VINTF.
+[  254.034297][  T272] type=1400 audit(1797919205.202:173): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  254.060104][  T272] logd: HexToBytes: Invalid size: 11
+[  254.758695][  T272] type=1400 audit(1797919205.926:174): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  254.791424][  T272] logd: HexToBytes: Invalid size: 11
+[  254.803705][  T272] type=1400 audit(1797919205.958:175): avc:  denied  { read } for  comm="printf" path="pipe:[597]" dev="pipefs" ino=597 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  254.823356][  T272] logd: HexToBytes: Invalid characters: ", p
+[  256.506210][  T272] type=1400 audit(1797919207.662:176): avc:  denied  { write } for  comm="grep" path="pipe:[597]" dev="pipefs" ino=597 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  256.537991][  T272] logd: HexToBytes: Invalid characters: ", p
+[  256.545843][  T272] type=1400 audit(1797919207.674:177): avc:  denied  { write } for  comm="logcat" path="pipe:[596]" dev="pipefs" ino=596 scontext=u:r:logpersist:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  256.560491][  T272] logd: HexToBytes: Invalid characters: ", p
+[  274.780456][  T272] type=1400 audit(1797919225.938:178): avc:  denied  { getattr } for  comm="getprop" path="pipe:[36958]" dev="pipefs" ino=36958 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  274.814252][  T272] logd: HexToBytes: Invalid characters: ", p
 
-47:18Z
-HEARTBEAT seq=16 mono=160.609 utc=2026-12-22T05:47:20Z
-HEARTBEAT seq=17 mono=162.611 utc=2026-12-22T05:47:22Z
-HEARTBEAT seq=18 mono=164.613 utc=2026-12-22T05:47:24Z
-HEARTBEAT seq=1 mono=164.915 utc=2026-12-22T05:47:24Z
-HEARTBEAT seq=2 mono=166.918 utc=2026-12-22T05:47:26Z
-HEARTBEAT seq=3 mono=168.920 utc=2026-12-22T05:47:28Z
-HEARTBEAT seq=4 mono=171.437 utc=2026-12-22T05:47:31Z
-HEARTBEAT seq=5 mono=174.137 utc=2026-12-22T05:47:34Z
-HEARTBEAT seq=6 mono=176.139 utc=2026-12-22T05:47:36Z
-HEARTBEAT seq=7 mono=178.141 utc=2026-12-22T05:47:38Z
-HEARTBEAT seq=8 mono=180.142 utc=2026-12-22T05:47:40Z
-HEARTBEAT seq=9 mono=182.144 utc=2026-12-22T05:47:42Z
-HEARTBEAT seq=10 mono=184.147 utc=2026-12-22T05:47:44Z
-HEARTBEAT seq=11 mono=186.149 utc=2026-12-22T05:47:46Z
-HEARTBEAT seq=12 mono=188.320 utc=2026-12-22T05:47:48Z
-HEARTBEAT seq=13 mono=190.468 utc=2026-12-22T05:47:50Z
-HEARTBEAT seq=14 mono=192.566 utc=2026-12-22T05:47:52Z
-HEARTBEAT seq=15 mono=194.808 utc=2026-12-22T05:47:54Z
-HEARTBEAT seq=16 mono=196.947 utc=2026-12-22T05:47:56Z
-HEARTBEAT seq=17 mono=199.858 utc=2026-12-22T05:47:59Z
-HEARTBEAT seq=18 mono=202.628 utc=2026-12-22T05:48:02Z
-HEARTBEAT seq=19 mono=205.397 utc=2026-12-22T05:48:05Z
-HEARTBEAT seq=20 mono=208.417 utc=2026-12-22T05:48:08Z
-HEARTBEAT seq=21 mono=211.387 utc=2026-12-22T05:48:11Z
-HEARTBEAT seq=22 mono=214.027 utc=2026-12-22T05:48:14Z
-HEARTBEAT seq=23 mono=216.669 utc=2026-12-22T05:48:16Z
-HEARTBEAT seq=24 mono=219.448 utc=2026-12-22T05:48:19Z
-HEARTBEAT seq=25 mono=221.450 utc=2026-12-22T05:48:21Z
-HEARTBEAT seq=26 mono=223.452 utc=2026-12-22T05:48:23Z
-HEARTBEAT seq=27 mono=225.454 utc=2026-12-22T05:48:25Z
-HEARTBEAT seq=28 mono=227.456 utc=2026-12-22T05:48:27Z
-HEARTBEAT seq=29 mono=229.458 utc=2026-12-22T05:48:29Z
-HEARTBEAT seq=30 mono=231.460 utc=2026-12-22T05:48:31Z
-HEARTBEAT seq=31 mono=233.462 utc=2026-12-22T05:48:33Z
-HEARTBEAT seq=32 mono=235.580 utc=2026-12-22T05:48:35Z
-HEARTBEAT seq=33 mono=237.582 utc=2026-12-22T05:48:37Z
-HEARTBEAT seq=34 mono=239.584 utc=2026-12-22T05:48:39Z
-HEARTBEAT seq=35 mono=241.586 utc=2026-12-22T05:48:41Z
+12-22T05:48:41Z
 HEARTBEAT seq=36 mono=243.590 utc=2026-12-22T05:48:43Z
 HEARTBEAT seq=37 mono=245.594 utc=2026-12-22T05:48:45Z
 HEARTBEAT seq=38 mono=247.596 utc=2026-12-22T05:48:47Z
@@ -1824,3 +1717,40 @@ HEARTBEAT seq=353 mono=882.201 utc=2026-12-22T05:59:22Z
 HEARTBEAT seq=354 mono=884.204 utc=2026-12-22T05:59:24Z
 HEARTBEAT seq=355 mono=886.207 utc=2026-12-22T05:59:26Z
 HEARTBEAT seq=356 mono=888.212 utc=2026-12-22T05:59:28Z
+HEARTBEAT seq=357 mono=890.214 utc=2026-12-22T05:59:30Z
+HEARTBEAT seq=358 mono=892.218 utc=2026-12-22T05:59:32Z
+HEARTBEAT seq=359 mono=894.220 utc=2026-12-22T05:59:34Z
+HEARTBEAT seq=360 mono=896.223 utc=2026-12-22T05:59:36Z
+HEARTBEAT seq=361 mono=898.230 utc=2026-12-22T05:59:38Z
+HEARTBEAT seq=362 mono=900.235 utc=2026-12-22T05:59:40Z
+HEARTBEAT seq=363 mono=902.240 utc=2026-12-22T05:59:42Z
+HEARTBEAT seq=364 mono=904.242 utc=2026-12-22T05:59:44Z
+HEARTBEAT seq=365 mono=906.246 utc=2026-12-22T05:59:46Z
+HEARTBEAT seq=366 mono=908.248 utc=2026-12-22T05:59:48Z
+HEARTBEAT seq=367 mono=910.250 utc=2026-12-22T05:59:50Z
+HEARTBEAT seq=368 mono=912.252 utc=2026-12-22T05:59:52Z
+HEARTBEAT seq=369 mono=914.254 utc=2026-12-22T05:59:54Z
+HEARTBEAT seq=370 mono=916.259 utc=2026-12-22T05:59:56Z
+HEARTBEAT seq=371 mono=918.264 utc=2026-12-22T05:59:58Z
+HEARTBEAT seq=372 mono=920.269 utc=2026-12-22T06:00:00Z
+HEARTBEAT seq=373 mono=922.271 utc=2026-12-22T06:00:02Z
+HEARTBEAT seq=374 mono=924.273 utc=2026-12-22T06:00:04Z
+HEARTBEAT seq=375 mono=926.279 utc=2026-12-22T06:00:06Z
+HEARTBEAT seq=376 mono=928.281 utc=2026-12-22T06:00:08Z
+HEARTBEAT seq=377 mono=930.285 utc=2026-12-22T06:00:10Z
+HEARTBEAT seq=378 mono=932.288 utc=2026-12-22T06:00:12Z
+HEARTBEAT seq=379 mono=934.290 utc=2026-12-22T06:00:14Z
+HEARTBEAT seq=380 mono=936.292 utc=2026-12-22T06:00:16Z
+HEARTBEAT seq=381 mono=938.297 utc=2026-12-22T06:00:18Z
+HEARTBEAT seq=382 mono=940.298 utc=2026-12-22T06:00:20Z
+HEARTBEAT seq=383 mono=942.303 utc=2026-12-22T06:00:22Z
+HEARTBEAT seq=384 mono=944.305 utc=2026-12-22T06:00:24Z
+HEARTBEAT seq=385 mono=946.309 utc=2026-12-22T06:00:26Z
+HEARTBEAT seq=386 mono=948.311 utc=2026-12-22T06:00:28Z
+HEARTBEAT seq=387 mono=950.314 utc=2026-12-22T06:00:30Z
+HEARTBEAT seq=388 mono=952.316 utc=2026-12-22T06:00:32Z
+HEARTBEAT seq=389 mono=954.321 utc=2026-12-22T06:00:34Z
+HEARTBEAT seq=390 mono=956.322 utc=2026-12-22T06:00:36Z
+HEARTBEAT seq=391 mono=958.325 utc=2026-12-22T06:00:38Z
+HEARTBEAT seq=392 mono=960.327 utc=2026-12-22T06:00:40Z
+HEARTBEAT seq=393 mono=962.329 utc=2026-12-22T06:00:42Z
