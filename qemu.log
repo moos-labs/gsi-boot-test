@@ -1,3 +1,70 @@
+2026-12-22T05:47:26Z marker path: /system/priv-app/Tag
+2026-12-22T05:47:26Z pass control (full) on /mnt/romtest/gsi.img (2733260800 bytes)
+2026-12-22T05:47:33Z image says: release=16 fingerprint=google/lineage_arm64_bvN4/generic_arm64:16/BP4A.251205.006/eng.andrew:userdebug/release-keys
+2026-12-22T05:47:33Z preparing the VM
+2026-12-22T05:47:33Z downloading https://github.com/jqssun/android-lineage-qemu/releases/download/v2026.09.17/UTM-VM-lineage-23.2-20260917-jqssun-virtio_arm64only.zip
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+  0 1072M    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0 11 1072M   11  120M    0     0  97.1M      0  0:00:11  0:00:01  0:00:10  124M 24 1072M   24  260M    0     0   114M      0  0:00:09  0:00:02  0:00:07  129M 35 1072M   35  378M    0     0   116M      0  0:00:09  0:00:03  0:00:06  127M 48 1072M   48  517M    0     0   121M      0  0:00:08  0:00:04  0:00:04  130M 61 1072M   61  663M    0     0   126M      0  0:00:08  0:00:05  0:00:03  133M 73 1072M   73  790M    0     0   126M      0  0:00:08  0:00:06  0:00:02  133M 85 1072M   85  920M    0     0   126M      0  0:00:08  0:00:07  0:00:01  132M 99 1072M   99 1070M    0     0   129M      0  0:00:08  0:00:08 --:--:--  137M100 1072M  100 1072M    0     0   129M      0  0:00:08  0:00:08 --:--:--  137M
+2026-12-22T05:47:42Z verified vm.zip: 1124762006 bytes, sha256 0a50afc821d905848b4560c33a5a706e6aee5ac414f85b31f9e52fc1ffabbd61
+2026-12-22T05:48:01Z disk-free-before-convert /dev/root       145G   37G  108G  26% /
+2026-12-22T05:48:01Z	disk-free-before-convert	base_or_recovery	unobserved
+2026-12-22T05:48:08Z disk-free-after-convert /dev/root       145G   37G  108G  26% /
+2026-12-22T05:48:08Z	disk-free-after-convert	base_or_recovery	unobserved
+2026-12-22T05:48:14Z raw disk /mnt/romtest/out-control/vda.raw on /dev/loop0
+2026-12-22T05:48:14Z vendor-vndk-offline losetup failed at 3618635776+387223552
+2026-12-22T05:48:14Z	vendor-vndk-offline	base_or_recovery	unobserved
+2026-12-22T05:48:14Z patched ESP grub.cfg: androidboot.hw_timeout_multiplier=10
+2026-12-22T05:48:14Z ESP grub.cfg force_normal_boot occurrences left: 0
+2026-12-22T05:48:14Z persist grubenv: 1 line(s) insecure_adb=1
+2026-12-22T05:48:14Z esp-boot-listing /mnt/esp/boot/grub/.is_esp_part_on_android_boot_device /mnt/esp/boot/grub/grub.cfg /mnt/esp/boot/grub/grub.cfg.orig 
+2026-12-22T05:48:14Z	esp-boot-listing	base_or_recovery	unobserved
+2026-12-22T05:48:14Z esp-grub-cfg insmod normal|insmod gfxmenu|insmod gfxterm_background|insmod android_bootimg_fs|insmod echo|insmod eval|insmod linux|insmod loadenv|insmod loadstring|insmod reboot|insmod serial|insmod sleep|insmod test|insmod true|initrd_no_align_up|search.fs_label PERSIST partition_persist (hd0,gpt4) (hd0,gpt9) (hd1,gpt4) (hd1,gpt9) (hd2,gpt4) (hd2,gpt9)|	set kernel_cmdline_dynamic=" androidboot.hw_timeout_multiplier=10 console=ttyAMA0 androidboot.console=ttyAMA0 loglevel=8 androidboot.insecure_adb=1 androidboot.selinux=permissive"|		set kernel_cmdline_dynamic="${kernel_cmdline_dynamic} androidboot.hwui_renderer=${android_hwui_renderer}"|		set kernel_cmdline_dynamic="${kernel_cmdline_dynamic} androidboot.
+2026-12-22T05:48:14Z	esp-grub-cfg	base_or_recovery	unobserved
+2026-12-22T05:48:15Z boot-partition-structure vendor_boot: {"kind": "vendor_boot", "header_version": 4, "page_size": 2048, "header_size": 2128, "vendor_ramdisk_size": 4474525, "dtb_size": 0, "table_off": 4478976, "table_size": 108, "table_entry_num": 1, "table_entry_size": 108, "fragments": [{"name": "", "type": 1, "size": 4474525}], "ramdisks": {"": {"bytes": 4474525, "compression": "lz4-legacy", "entry_count": 223, "fstab_entries": ["system/etc/fstab.virtio", "system/etc/fstab.virtio.gsi.sda", "system/etc/fstab.virtio.gsi.vdc"], "first_stage": []}}, "changed": true, "fragment": "", "entry": "system/etc/fstab.virtio", "before": ["/dev/block/vdb /data
+2026-12-22T05:48:15Z	boot-partition-structure	base_or_recovery	unobserved
+2026-12-22T05:48:15Z boot-partition-fstabs vendor_boot: {"kind": "fstabs", "path": "/mnt/romtest/out-control/first-stage/vendor_boot.img", "fragments": [{"name": "", "size": 4474525, "fstabs": [{"name": "system/etc/fstab.virtio", "data": ["/dev/block/vdb /data ext4 nodev,noatime,nosuid,discard latemount,check,quota,formattable,fileencryption,keydirectory=/metadata/vold/metadata_encryption,checkpoint=block", "/dev/block/vdb /data f2fs nodev,noatime,nosuid,discard,reserve_root=32768 latemount,check,quota,formattable,fileencryption,keydirectory=/metadata/vold/metadata_encryption,fscompress,checkpoint=fs"]}, {"name": "system/etc/fstab.virtio.gsi.sda", "data": ["/dev/block/vdb /data ext4 nodev,noatime,nosuid,discard latemount,check,quota,formattable,fileencryption,keydirectory=/metadata/vold/metadata_encryption,checkpoint=block", "/dev/block/vdb /data f2fs nodev,noatime,nosuid,discard,reserve_root=32768 latemount,check,quota,formattable,fileencryp
+2026-12-22T05:48:15Z	boot-partition-fstabs	base_or_recovery	unobserved
+2026-12-22T05:48:15Z first-stage fstab found in partition vendor_boot
+2026-12-22T05:48:15Z write-target vendor_boot start=9650176 part=/dev/loop0p11 raw=/mnt/romtest/out-control/vda.raw free=/dev/root 145G 37G 108G 26% /
+2026-12-22T05:48:15Z	write-target	base_or_recovery	unobserved
+2026-12-22T05:48:18Z first-stage-fstab-patched partition:vendor_boot {"kind": "vendor_boot", "header_version": 4, "page_size": 2048, "header_size": 2128, "vendor_ramdisk_size": 4474525, "dtb_size": 0, "table_off": 4478976, "table_size": 108, "table_entry_num": 1, "table_entry_size": 108, "fragments": [{"name": "", "type": 1, "size": 4474525}], "changed": true, "fragment": "", "entry": "system/etc/fstab.virtio", "before": ["/dev/block/vdb /data ext4 nodev,noatime,nosuid,discard latemou
+2026-12-22T05:48:18Z	first-stage-fstab-patched	base_or_recovery	unobserved
+2026-12-22T05:48:18Z first-stage-fstab-verified partition:vendor_boot read back: {"kind": "vendor_boot", "header_version": 4, "page_size": 2048, "header_size": 2128, "vendor_ramdisk_size": 4486700, "dtb_size": 0, "table_off": 4491264, "table_size": 108, "table_entry_num": 1, "table_entry_size": 108, "fragments": [{"name": "", "type": 1, "size": 4486700}], "changed": true, "fragment": "", "entry": "system/etc/fstab.virtio", "before": ["/dev/block/vdb /data ext4 nodev,noatime,no
+2026-12-22T05:48:18Z	first-stage-fstab-verified	base_or_recovery	unobserved
+2026-12-22T05:48:18Z boot-partition-structure boot: {"kind": "boot_image", "header_version": 4, "page_size": 4096, "ramdisk_size": 1433205, "bytes": 1433205, "compression": "lz4-legacy", "entry_count": 14, "fstab_entries": [], "first_stage": [], "changed": false, "reason": "no fstab entry with a /data record in the boot ramdisk", "entries": []}
+2026-12-22T05:48:18Z	boot-partition-structure	base_or_recovery	unobserved
+2026-12-22T05:48:18Z boot-partition-fstabs boot: {"kind": "fstabs", "path": "/mnt/romtest/out-control/first-stage/boot.img", "fstabs": []}
+2026-12-22T05:48:18Z	boot-partition-fstabs	base_or_recovery	unobserved
+2026-12-22T05:48:18Z boot-partition-no-fstab boot: {"kind": "boot_image", "header_version": 4, "page_size": 4096, "ramdisk_size": 1433205, "changed": false, "reason": "no fstab entry with a /data record in the boot ramdisk", "entries": []}
+2026-12-22T05:48:18Z	boot-partition-no-fstab	base_or_recovery	unobserved
+2026-12-22T05:48:19Z disk-partitions loop0p1:EFI:268435456 loop0p10:BIOS:4194304 loop0p11:vendor_boot:104857600 loop0p2:super:4294967296 loop0p3:misc:1048576 loop0p4:metadata:33554432 loop0p5:cache:52428800 loop0p6:boot:67108864 loop0p7:recovery:67108864 loop0p8:firmware:134217728 loop0p9:persist:16777216 
+2026-12-22T05:48:19Z	disk-partitions	base_or_recovery	unobserved
+2026-12-22T05:48:19Z super is /dev/loop0p2; extracting vendor from its LP metadata
+2026-12-22T05:48:19Z super-first-bytes 00000000000000000000000000000000 (expect 6744c661 for LP geometry)
+2026-12-22T05:48:19Z	super-first-bytes	base_or_recovery	unobserved
+2026-12-22T05:48:19Z warning: could not extract vendor from super: no LP geometry magic at offset 0 (found 0x00000000)
+2026-12-22T05:48:19Z vendor-extract-failed no LP geometry magic at offset 0 (found 0x00000000) 
+2026-12-22T05:48:19Z	vendor-extract-failed	base_or_recovery	unobserved
+2026-12-22T05:48:19Z patched VM disk ready at /mnt/romtest/out-control/vda.raw
+2026-12-22T05:48:19Z adb-host-key fingerprint=unreadable source=/home/runner/.android/adbkey.pub share=hostshare/adbkey.pub
+2026-12-22T05:48:19Z	adb-host-key	base_or_recovery	unobserved
+2026-12-22T05:48:19Z booting the guest straight into fastbootd
+2026-12-22T05:48:19Z qemu: machine=virt cpu=max,pauth-impdef=on mem=8192 smp=4 host_mem_kb=16324036 host_nproc=4
+2026-12-22T05:48:19Z boot: UEFI firmware /usr/share/AAVMF/AAVMF_CODE.fd with a fresh variable store
+2026-12-22T05:48:19Z boot disk: /mnt/romtest/out-control/vda.raw
+2026-12-22T05:48:20Z qemu started, pid 10132
+2026-12-22T05:48:20Z console tap started, pid 10145
+2026-12-22T05:48:25Z HARNESS-STREAM-GATE host=live ok serial.log=329B(+193) qemu-host.log=4237B hvc-console.log=0B qemu_pid=10132
+2026-12-22T05:48:25Z stream-gate-host stream-gate host=live guest=unknown restarts=0 checked_at=2026-12-22T05:48:25Z host:ok serial.log=329B(+193) qemu-host.log=4237B hvc-console.log=0B qemu_pid=10132
+2026-12-22T05:48:25Z	stream-gate-host	base_or_recovery	unobserved
+2026-12-22T05:48:25Z run-nonce RUN_NONCE=50983734223-737cff47
+2026-12-22T05:48:25Z	run-nonce	base_or_recovery	unobserved
+2026-12-22T05:48:25Z dispatch-flags INSECURE_ADB=on SELINUX=permissive HW_TIMEOUT_MULTIPLIER=10 STAGE_BASE_BOOT=900 STAGE_ADB_TRIES=unset
+2026-12-22T05:48:25Z	dispatch-flags	base_or_recovery	unobserved
+2026-12-22T05:48:25Z base-vm-wait-started budget 900s
+2026-12-22T05:48:25Z	base-vm-wait-started	base_or_recovery	unobserved
 
 HEARTBEAT seq=1 mono=130.577 utc=2026-12-22T05:46:50Z
 CANARY d414b530c9b24a97 qemu
@@ -5,3 +72,37 @@ HEARTBEAT seq=10 mono=148.598 utc=2026-12-22T05:47:08Z
 HEARTBEAT seq=11 mono=150.600 utc=2026-12-22T05:47:10Z
 HEARTBEAT seq=12 mono=152.602 utc=2026-12-22T05:47:12Z
 HEARTBEAT seq=13 mono=154.604 utc=2026-12-22T05:47:14Z
+HEARTBEAT seq=14 mono=156.606 utc=2026-12-22T05:47:16Z
+HEARTBEAT seq=15 mono=158.608 utc=2026-12-22T05:47:18Z
+HEARTBEAT seq=16 mono=160.610 utc=2026-12-22T05:47:20Z
+HEARTBEAT seq=17 mono=162.612 utc=2026-12-22T05:47:22Z
+HEARTBEAT seq=18 mono=164.614 utc=2026-12-22T05:47:24Z
+HEARTBEAT seq=1 mono=164.917 utc=2026-12-22T05:47:24Z
+HEARTBEAT seq=2 mono=166.919 utc=2026-12-22T05:47:26Z
+HEARTBEAT seq=3 mono=169.167 utc=2026-12-22T05:47:29Z
+HEARTBEAT seq=4 mono=171.887 utc=2026-12-22T05:47:31Z
+HEARTBEAT seq=5 mono=174.138 utc=2026-12-22T05:47:34Z
+HEARTBEAT seq=6 mono=176.140 utc=2026-12-22T05:47:36Z
+HEARTBEAT seq=7 mono=178.142 utc=2026-12-22T05:47:38Z
+HEARTBEAT seq=8 mono=180.144 utc=2026-12-22T05:47:40Z
+HEARTBEAT seq=9 mono=182.146 utc=2026-12-22T05:47:42Z
+HEARTBEAT seq=10 mono=184.148 utc=2026-12-22T05:47:44Z
+HEARTBEAT seq=11 mono=186.319 utc=2026-12-22T05:47:46Z
+HEARTBEAT seq=12 mono=188.467 utc=2026-12-22T05:47:48Z
+HEARTBEAT seq=13 mono=190.562 utc=2026-12-22T05:47:50Z
+HEARTBEAT seq=14 mono=192.807 utc=2026-12-22T05:47:52Z
+HEARTBEAT seq=15 mono=194.897 utc=2026-12-22T05:47:54Z
+HEARTBEAT seq=16 mono=197.487 utc=2026-12-22T05:47:57Z
+HEARTBEAT seq=17 mono=200.197 utc=2026-12-22T05:48:00Z
+HEARTBEAT seq=18 mono=203.067 utc=2026-12-22T05:48:03Z
+HEARTBEAT seq=19 mono=205.829 utc=2026-12-22T05:48:05Z
+HEARTBEAT seq=20 mono=208.867 utc=2026-12-22T05:48:08Z
+HEARTBEAT seq=21 mono=211.808 utc=2026-12-22T05:48:11Z
+HEARTBEAT seq=22 mono=214.317 utc=2026-12-22T05:48:14Z
+HEARTBEAT seq=23 mono=216.888 utc=2026-12-22T05:48:16Z
+HEARTBEAT seq=24 mono=219.449 utc=2026-12-22T05:48:19Z
+HEARTBEAT seq=25 mono=221.451 utc=2026-12-22T05:48:21Z
+HEARTBEAT seq=26 mono=223.453 utc=2026-12-22T05:48:23Z
+HEARTBEAT seq=27 mono=225.455 utc=2026-12-22T05:48:25Z
+HEARTBEAT seq=28 mono=227.457 utc=2026-12-22T05:48:27Z
+HEARTBEAT seq=29 mono=229.459 utc=2026-12-22T05:48:29Z
