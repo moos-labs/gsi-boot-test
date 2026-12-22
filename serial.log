@@ -1,238 +1,4 @@
-ng...
-[   16.686065][  T272] type=1400 audit(16.636:28): avc:  denied  { read } for  comm="grep" path="pipe:[596]" dev="pipefs" ino=596 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
-[   16.709481][    T1] init: Service 'exec 4 (/system/bin/recovery-refresh)' (pid 322) exited with status 254 oneshot service took 0.140000 seconds in background
-[   16.717545][  T272] logd: HexToBytes: Invalid characters: ", p
-[   16.720474][    T1] init: Sending SIGKILL to service 'exec 4 (/system/bin/recovery-refresh)' (pid 322) process group...
-[   16.732654][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_1000/pid_322
-[   17.245821][  T272] type=1400 audit(17.196:29): avc:  denied  { read } for  comm="grep" name="build.prop" dev="dm-4" ino=240 scontext=u:r:vndk_detect:s0 tcontext=u:object_r:unlabeled:s0 tclass=file permissive=1
-[   17.257639][  T272] type=1400 audit(17.196:30): avc:  denied  { open } for  comm="grep" path="/vendor/build.prop" dev="dm-4" ino=240 scontext=u:r:vndk_detect:s0 tcontext=u:object_r:unlabeled:s0 tclass=file permissive=1
-[   17.269853][  T272] logd: HexToBytes: Invalid characters: ", /
-[   17.276480][  T272] type=1400 audit(17.196:31): avc:  denied  { getattr } for  comm="grep" path="/vendor/build.prop" dev="dm-4" ino=240 scontext=u:r:vndk_detect:s0 tcontext=u:object_r:unlabeled:s0 tclass=file permissive=1
-[   17.296401][  T272] logd: HexToBytes: Invalid characters: ", /
-[   17.772405][    T1] init: Service 'exec 5 (/system/bin/vndk-detect)' (pid 323) exited with status 0 waiting took 1.168000 seconds
-[   17.778705][    T1] init: Sending SIGKILL to service 'exec 5 (/system/bin/vndk-detect)' (pid 323) process group...
-[   17.786379][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_0/pid_323
-[   17.793350][    T1] init: starting service 'exec 6 (/system/bin/twrp.sh)'...
-[   17.813490][    T1] init: ... started service 'exec 6 (/system/bin/twrp.sh)' has pid 341
-[   17.819643][    T1] init: SVC_EXEC service 'exec 6 (/system/bin/twrp.sh)' pid 341 (uid 0 gid 0+0 context u:r:phhsu_daemon:s0) started; waiting...
-[   17.924787][    T1] init: Service 'exec 6 (/system/bin/twrp.sh)' (pid 341) exited with status 0 waiting took 0.119000 seconds
-[   17.931283][    T1] init: Sending SIGKILL to service 'exec 6 (/system/bin/twrp.sh)' (pid 341) process group...
-[   17.938355][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_0/pid_341
-[   17.945072][    T1] init: processing action (post-fs) from (/system/etc/init/vndk.rc:1)
-[   17.952063][    T1] init: starting service 'exec 7 (/system/bin/vndk-detect)'...
-[   17.972374][    T1] init: ... started service 'exec 7 (/system/bin/vndk-detect)' has pid 342
-[   17.978346][    T1] init: SVC_EXEC service 'exec 7 (/system/bin/vndk-detect)' pid 342 (uid 0 gid 0+0 context default) started; waiting...
-[   18.770673][    T1] init: Service 'exec 7 (/system/bin/vndk-detect)' (pid 342) exited with status 0 waiting took 0.806000 seconds
-[   18.777031][    T1] init: Sending SIGKILL to service 'exec 7 (/system/bin/vndk-detect)' (pid 342) process group...
-[   18.784498][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_0/pid_342
-[   18.792273][    T1] init: starting service 'exec 8 (/system/bin/rw-system.sh)'...
-[   18.812764][    T1] init: ... started service 'exec 8 (/system/bin/rw-system.sh)' has pid 356
-[   18.818677][    T1] init: SVC_EXEC service 'exec 8 (/system/bin/rw-system.sh)' pid 356 (uid 0 gid 0+0 context default) started; waiting...
-[   19.880260][  T272] type=1400 audit(19.832:32): avc:  denied  { getattr } for  comm="mount" name="/" dev="vda1" ino=1 scontext=u:r:phhsu_daemon:s0 tcontext=u:object_r:efi_file:s0 tclass=filesystem permissive=1
-[   19.892193][  T272] type=1400 audit(19.844:33): avc:  denied  { getattr } for  comm="mount" name="/" dev="vda9" ino=1 scontext=u:r:phhsu_daemon:s0 tcontext=u:object_r:persist_file:s0 tclass=filesystem permissive=1
-[   20.021084][  T368] EXT4-fs (dm-2): re-mounted 91a1c064-d3f3-55eb-8c0e-d12bb3eaea2c r/w.
-[   20.512967][  T272] type=1400 audit(20.464:34): avc:  denied  { ioctl } for  comm="blockdev" path="/dev/tmp-phh" dev="tmpfs" ino=1358 ioctlcmd=0x125d scontext=u:r:phhsu_daemon:s0 tcontext=u:object_r:device:s0 tclass=blk_file permissive=1
-[   20.526702][  T272] logd: HexToBytes: Invalid characters: ", /
-[   20.730756][  T272] type=1400 audit(20.680:35): avc:  denied  { ioctl } for  comm="resize2fs" path="/dev/tmp-phh" dev="tmpfs" ino=1358 ioctlcmd=0x127c scontext=u:r:phhsu_daemon:s0 tcontext=u:object_r:device:s0 tclass=blk_file permissive=1
-[   20.738129][  T377] EXT4-fs (dm-2): resizing filesystem from 656750 to 667300 blocks
-[   20.757126][  T272] logd: HexToBytes: Invalid characters: ", /
-[   20.761063][  T377] EXT4-fs (dm-2): resized filesystem to 667300
-[   20.765414][  T272] type=1400 audit(20.688:36): avc:  denied  { ioctl } for  comm="resize2fs" path="/" dev="dm-2" ino=2 ioctlcmd=0x6610 scontext=u:r:phhsu_daemon:s0 tcontext=u:object_r:rootfs:s0 tclass=dir permissive=1
-[   20.784321][  T272] logd: HexToBytes: Invalid size: 3
-[   21.017980][  T379] EXT4-fs (dm-2): re-mounted 91a1c064-d3f3-55eb-8c0e-d12bb3eaea2c ro.
-[   34.638287][    T1] init: Control message: Processed ctl.stop for 'console' from pid: 557 (setprop ctl.stop console)
-[   46.112732][  T102] init: Unable to set property 'ro.product.first_api_level' from uid:0 gid:0 pid:683: Read-only property was already set
-[   52.611678][    T1] init: Service 'exec 8 (/system/bin/rw-system.sh)' (pid 356) exited with status 0 waiting took 33.806000 seconds
-[   52.618351][    T1] init: Sending SIGKILL to service 'exec 8 (/system/bin/rw-system.sh)' (pid 356) process group...
-[   52.631035][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_0/pid_356
-[   52.642342][  T102] init: Unable to set property 'ro.vndk.version' from uid:0 gid:0 pid:1: Read-only property was already set
-[   52.651153][    T1] init: Command 'start watchdogd-gsi' action=post-fs (/system/etc/init/vndk.rc:7) took 0ms and failed: service watchdogd-gsi not found
-[   52.658224][    T1] init: processing action (late-fs) from (/system/etc/init/hw/init.rc:675)
-[   52.659864][  T272] type=1400 audit(52.604:37): avc:  denied  { write } for  comm="grep" path="pipe:[597]" dev="pipefs" ino=597 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
-[   52.671480][    T1] init: starting service 'system_suspend'...
-[   52.680304][  T272] logd: HexToBytes: Invalid characters: ", p
-[   52.725527][    T1] init: ... started service 'system_suspend' has pid 781
-[   52.733219][    T1] init: starting service 'keystore2'...
-[   52.772872][    T1] init: ... started service 'keystore2' has pid 782
-[   52.780554][    T1] init: starting service 'vendor.keymint-default'...
-[   52.812879][    T1] init: ... started service 'vendor.keymint-default' has pid 783
-[   52.822490][    T1] init: starting service 'suspend_blocker'...
-[   52.851496][    T1] init: ... started service 'suspend_blocker' has pid 784
-[   52.866252][    T1] init: starting service 'vendor.boot-default'...
-[   52.901739][    T1] init: ... started service 'vendor.boot-default' has pid 787
-[   52.909089][  T260] servicemanager: Caller(pid=781,uid=1000,sid=u:r:system_suspend:s0) Found android.system.suspend.ISystemSuspend/default in framework VINTF manifest.
-[   52.910702][    T1] init: starting service 'vendor.gatekeeper_nonsecure'...
-[   52.957996][    T1] init: ... started service 'vendor.gatekeeper_nonsecure' has pid 788
-[   52.965014][    T1] init: Command 'class_start early_hal' action=late-fs (/system/etc/init/hw/init.rc:682) took 298ms and succeeded
-[   52.972515][    T1] init: processing action (late-fs) from (/system/etc/init/hw/init.rc:693)
-[   52.981171][    T1] init: processing action (late-fs) from (/vendor/etc/init/hw/init.virtio.rc:32)
-[   53.017507][    T1] init: Calling: /system/bin/vdc checkpoint restoreCheckpoint /dev/block/vdb
-[   53.154646][  T260] servicemanager: Caller(pid=783,uid=9999,sid=u:r:hal_keymint_default:s0) Found android.hardware.security.keymint.IKeyMintDevice/default in device VINTF manifest.
-[   53.184696][  T260] servicemanager: Caller(pid=783,uid=9999,sid=u:r:hal_keymint_default:s0) Found android.hardware.security.secureclock.ISecureClock/default in device VINTF manifest.
-[   53.220451][  T260] servicemanager: Caller(pid=787,uid=1000,sid=u:r:hal_bootctl_default:s0) Found android.hardware.boot.IBootControl/default in device VINTF manifest.
-[   53.242361][  T260] servicemanager: Caller(pid=783,uid=9999,sid=u:r:hal_keymint_default:s0) Found android.hardware.security.sharedsecret.ISharedSecret/default in device VINTF manifest.
-[   53.258118][  T272] type=1400 audit(53.208:38): avc:  denied  { write } for  comm="logcat" path="pipe:[596]" dev="pipefs" ino=596 scontext=u:r:logpersist:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
-[   53.268619][  T789] libbinder.BackendUnifiedServiceManager: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: vold
-[   53.276082][  T272] logd: HexToBytes: Invalid characters: ", p
-[   53.283567][  T260] servicemanager: Caller(pid=783,uid=9999,sid=u:r:hal_keymint_default:s0) Found android.hardware.security.keymint.IRemotelyProvisionedComponent/default in device VINTF manifest.
-[   53.285879][  T789] vdc: Waited 0ms for vold
-[   53.300939][  T280] Checkpoint: No magic
-[   53.310324][  T260] servicemanager: Caller(pid=784,uid=0,sid=u:r:suspend_blocker:s0) Found android.system.suspend.ISystemSuspend/default in framework VINTF manifest.
-[   53.327363][  T789] vdc: Command: checkpoint restoreCheckpoint /dev/block/vdb Failed: Status(-8, EX_SERVICE_SPECIFIC): '22: No magic'
-[   53.333542][  T260] servicemanager: Caller(pid=788,uid=1000,sid=u:r:hal_gatekeeper_default:s0) Found android.hardware.security.sharedsecret.ISharedSecret/gatekeeper in device VINTF manifest.
-[   53.346748][    T1] vdc: vdc terminated by exit(25)
-[   53.353568][    T1] vdc: 
-[   53.361196][  T260] servicemanager: Caller(pid=788,uid=1000,sid=u:r:hal_gatekeeper_default:s0) Found android.hardware.gatekeeper.IGatekeeper/default in device VINTF manifest.
-[   53.361524][  T272] type=1400 audit(53.312:39): avc:  denied  { read } for  comm="grep" path="pipe:[596]" dev="pipefs" ino=596 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
-[   53.364447][    T1] init: vdc call failed with error code: 25
-[   53.372647][  T272] logd: HexToBytes: Invalid characters: ", p
-[   53.385693][    T1] init: Calling: /system/bin/vdc checkpoint needsCheckpoint
-[   53.409782][  T260] servicemanager: Caller(pid=782,uid=1017,sid=u:r:keystore:s0) Found android.system.keystore2.IKeystoreService/default in framework VINTF manifest.
-[   53.523546][  T796] libbinder.BackendUnifiedServiceManager: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: vold
-[   53.536503][  T796] vdc: Waited 0ms for vold
-[   53.547478][  T260] servicemanager: Caller(pid=280,uid=0,sid=u:r:vold:s0) Found android.hardware.boot.IBootControl/default in device VINTF manifest.
-[   53.574892][    T1] init: [libfs_mgr] Invalid ext4 superblock on '/dev/block/vdb'
-[   53.582371][    T1] init: [libfs_mgr] mount_with_alternatives(): skipping mount due to invalid magic, mountpoint=/data blk_dev=/dev/block/vdb rec[7].fs_type=ext4
-[   53.595270][    T1] init: [libfs_mgr] Invalid f2fs superblock on '/dev/block/vdb'
-[   53.602128][    T1] init: [libfs_mgr] mount_with_alternatives(): skipping mount due to invalid magic, mountpoint=/data blk_dev=/dev/block/vdb rec[8].fs_type=f2fs
-[   53.614976][    T1] init: [libfs_mgr] fs_mgr_mount_all(): /dev/block/vdb is wiped and /data ext4 is formattable. Format it.
-[   53.621833][    T1] init: [libfs_mgr] fs_mgr_do_format: Format /dev/block/vdb as 'ext4'
-[   53.805352][    T1] mke2fs: mke2fs 1.47.2 (1-Jan-2025)
-[   53.818342][    T1] mke2fs: Discarding device blocks:       0/2097152               done                            
-[   53.825996][    T1] mke2fs: Creating filesystem with 2097152 4k blocks and 524288 inodes
-[   53.832753][    T1] mke2fs: Filesystem UUID: 28690468-7849-48ad-aa0c-0316c58f8cc4
-[   53.839475][    T1] mke2fs: Superblock backups stored on blocks: 
-[   53.845978][    T1] mke2fs: 	32768, 98304, 163840, 229376, 294912, 819200, 884736, 1605632
-[   53.852370][    T1] mke2fs: 
-[   53.858195][    T1] mke2fs: Allocating group tables:  0/64     done                            
-[   53.864331][    T1] mke2fs: Writing inode tables:  0/64     done                            
-[   53.870334][    T1] mke2fs: Creating journal (16384 blocks): done
-[   53.876069][    T1] mke2fs: Writing superblocks and filesystem accounting information:  0/64     done
-[   53.881876][    T1] mke2fs: 
-[   54.011294][    T1] e2fsdroid: Created filesystem with 11/524288 inodes and 82071/2097152 blocks
-[   54.019201][    T1] init: Calling: /system/bin/vdc checkpoint restoreCheckpoint /dev/block/vdb
-[   54.141883][  T800] libbinder.BackendUnifiedServiceManager: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: vold
-[   54.153578][  T800] vdc: Waited 0ms for vold
-[   54.161434][  T280] Checkpoint: No magic
-[   54.172651][  T800] vdc: Command: checkpoint restoreCheckpoint /dev/block/vdb Failed: Status(-8, EX_SERVICE_SPECIFIC): '22: No magic'
-[   54.182790][    T1] vdc: vdc terminated by exit(25)
-[   54.188404][    T1] vdc: 
-[   54.194468][    T1] init: vdc call failed with error code: 25
-[   54.201168][    T1] init: [libfs_mgr] superblock s_max_mnt_count:65535,/dev/block/vdb
-[   54.207606][    T1] init: [libfs_mgr] Enabling quotas on /dev/block/vdb
-[   54.312333][    T1] tune2fs: tune2fs 1.47.2 (1-Jan-2025)
-[   54.367250][    T1] EXT4-fs (vdb): mounted filesystem 28690468-7849-48ad-aa0c-0316c58f8cc4 r/w with ordered data mode. Quota mode: journalled.
-[   54.375856][    T1] init: [libfs_mgr] check_fs(): mount(/dev/block/vdb,/data,ext4)=0: Success
-[   54.386198][    T1] EXT4-fs (vdb): unmounting filesystem 28690468-7849-48ad-aa0c-0316c58f8cc4.
-[   54.397480][    T1] init: [libfs_mgr] umount_retry(): unmount(/data) succeeded
-[   54.403527][    T1] init: [libfs_mgr] Running /system/bin/e2fsck on /dev/block/vdb
-[   54.507541][    T1] e2fsck: e2fsck 1.47.2 (1-Jan-2025)
-[   54.543565][    T1] e2fsck: Pass 1: Checking inodes, blocks, and sizes
-[   54.580849][    T1] e2fsck: Pass 2: Checking directory structure
-[   54.586303][    T1] e2fsck: Pass 3: Checking directory connectivity
-[   54.591513][    T1] e2fsck: Pass 4: Checking reference counts
-[   54.645493][    T1] e2fsck: Pass 5: Checking group summary information
-[   54.672391][    T1] e2fsck: /dev/block/vdb: 12/524288 files (0.0% non-contiguous), 82077/2097152 blocks
-[   54.683873][    T1] init: [libfs_mgr] fsck on /data took 333ms
-[   54.689365][    T1] init: [libfs_mgr] superblock s_max_mnt_count:65535,/dev/block/vdb
-[   54.694825][    T1] init: [libfs_mgr] Enabling ext4 flags encrypt on /dev/block/vdb
-[   54.796040][    T1] tune2fs: tune2fs 1.47.2 (1-Jan-2025)
-[   54.812925][    T1] init: [libfs_mgr] Enabling ext4 verity on /dev/block/vdb
-[   54.913446][    T1] tune2fs: tune2fs 1.47.2 (1-Jan-2025)
-[   54.930243][    T1] init: [libfs_mgr] Enabling ext4 casefold on /dev/block/vdb
-[   55.029833][    T1] tune2fs: tune2fs 1.47.2 (1-Jan-2025)
-[   55.036032][    T1] tune2fs: Setting encoding to 'utf8'
-[   55.048731][    T1] EXT4-fs (vdb): Using encoding defined by superblock: utf8-12.1.0 with flags 0x0
-[   55.057940][    T1] EXT4-fs (vdb): mounted filesystem 28690468-7849-48ad-aa0c-0316c58f8cc4 r/w with ordered data mode. Quota mode: journalled.
-[   55.063147][    T1] init: [libfs_mgr] __mount(source=/dev/block/vdb,target=/data,type=ext4)=0: Success
-[   55.069591][    T1] init: [libfs_mgr] mount_with_alternatives(): skipping fstab dup mountpoint=/data rec[8].fs_type=f2fs already mounted as ext4
-[   55.074114][    T1] init: [libfs_mgr] /data is file encrypted
-[   55.092982][    T1] init: Keyring created with id 696242811 in process 1
-[   55.098558][    T1] init: Command 'mount_all --late' action=late-fs (/vendor/etc/init/hw/init.virtio.rc:34) took 2111ms and succeeded
-[   55.117458][    T1] init: processing action (post-fs-data) from (/system/etc/init/hw/init.rc:707)
-[   55.123960][    T1] init: starting service 'exec 9 (/system/bin/vdc checkpoint prepareCheckpoint)'...
-[   55.155855][    T1] init: ... started service 'exec 9 (/system/bin/vdc checkpoint prepareCheckpoint)' has pid 811
-[   55.160945][    T1] init: SVC_EXEC service 'exec 9 (/system/bin/vdc checkpoint prepareCheckpoint)' pid 811 (uid 1000 gid 1000+0 context default) started; waiting...
-[   55.281818][    T1] init: Service 'exec 9 (/system/bin/vdc checkpoint prepareCheckpoint)' (pid 811) exited with status 0 waiting took 0.147000 seconds
-[   55.287228][    T1] init: Sending SIGKILL to service 'exec 9 (/system/bin/vdc checkpoint prepareCheckpoint)' (pid 811) process group...
-[   55.293656][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_1000/pid_811
-[   55.324107][    T1] init: starting service 'exec 10 (/system/bin/vdc --wait cryptfs enablefilecrypto)'...
-[   55.348773][    T1] init: ... started service 'exec 10 (/system/bin/vdc --wait cryptfs enablefilecrypto)' has pid 812
-[   55.354119][    T1] init: SVC_EXEC service 'exec 10 (/system/bin/vdc --wait cryptfs enablefilecrypto)' pid 812 (uid 0 gid 0+0 context default) started; waiting...
-[   55.364299][    T1] init: Command 'installkey /data' action=post-fs-data (/system/etc/init/hw/init.rc:719) took 53ms and succeeded
-[   55.460806][  T812] libbinder.BackendUnifiedServiceManager: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: vold
-[   55.471562][  T812] vdc: Waited 0ms for vold
-[   55.535583][  T280] vold: keystore2 Keystore generateKey returned service specific error: -67
-[   55.541119][  T280] vold: Failed to generate rollback-resistant key.  This is expected if keystore doesn't support rollback resistance.  Falling back to non-rollback-resistant key.
-[   55.619456][    T1] init: Service 'exec 10 (/system/bin/vdc --wait cryptfs enablefilecrypto)' (pid 812) exited with status 0 waiting took 0.283000 seconds
-[   55.625076][    T1] init: Sending SIGKILL to service 'exec 10 (/system/bin/vdc --wait cryptfs enablefilecrypto)' (pid 812) process group...
-[   55.632078][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_0/pid_812
-[   55.647331][    T1] init: Encryption policy of /data/bootchart set to 031aa95996383b82364b6b9f5ddf76f0 v2 modes 1/4 flags 0x2
-[   55.653917][    T1] fscrypt: AES-256-CBC-CTS using implementation "cts-cbc-aes-ce"
-[   55.661225][    T1] init: Command 'copy /data/system/entropy.dat /dev/urandom' action=post-fs-data (/system/etc/init/hw/init.rc:727) took 0ms and failed: Could not read input file '/data/system/entropy.dat': open() failed: No such file or directory
-[   55.673492][    T1] init: Encryption policy of /data/vendor set to 031aa95996383b82364b6b9f5ddf76f0 v2 modes 1/4 flags 0x2
-[   55.683640][    T1] init: Encryption policy of /data/anr set to 031aa95996383b82364b6b9f5ddf76f0 v2 modes 1/4 flags 0x2
-[   55.691680][    T1] init: Encryption policy of /data/tombstones set to 031aa95996383b82364b6b9f5ddf76f0 v2 modes 1/4 flags 0x2
-[   55.702552][    T1] init: starting service 'tombstoned'...
-[   55.710827][    T1] init: Created socket '/dev/socket/tombstoned_crash', mode 666, user 1000, group 1000
-[   55.717687][    T1] init: Created socket '/dev/socket/tombstoned_intercept', mode 666, user 1000, group 1000
-[   55.724546][    T1] init: Created socket '/dev/socket/tombstoned_java_trace', mode 666, user 1000, group 1000
-[   55.760687][    T1] init: ... started service 'tombstoned' has pid 815
-[   55.767435][    T1] init: Command 'start tombstoned' action=post-fs-data (/system/etc/init/hw/init.rc:737) took 65ms and succeeded
-[   55.775568][    T1] init: Switched to default mount namespace
-[   55.785447][    T1] init: Encryption policy of /data/misc set to 031aa95996383b82364b6b9f5ddf76f0 v2 modes 1/4 flags 0x2
-[   55.798513][    T1] init: starting service 'exec 11 (/system/bin/vdc keymaster earlyBootEnded)'...
-[   55.832635][    T1] init: ... started service 'exec 11 (/system/bin/vdc keymaster earlyBootEnded)' has pid 816
-[   55.839857][    T1] init: SVC_EXEC service 'exec 11 (/system/bin/vdc keymaster earlyBootEnded)' pid 816 (uid 1000 gid 1000+0 context default) started; waiting...
-[   55.852576][    T1] init: Command 'exec - system system -- /system/bin/vdc keymaster earlyBootEnded' action=post-fs-data (/system/etc/init/hw/init.rc:759) took 54ms and succeeded
-[   56.004908][  T817] fscrypt: AES-256-XTS using implementation "xts-aes-ce"
-[   56.129624][    T1] init: Service 'exec 11 (/system/bin/vdc keymaster earlyBootEnded)' (pid 816) exited with status 0 waiting took 0.317000 seconds
-[   56.136278][    T1] init: Sending SIGKILL to service 'exec 11 (/system/bin/vdc keymaster earlyBootEnded)' (pid 816) process group...
-[   56.144108][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_1000/pid_816
-[   56.153518][    T1] init: Encryption policy of /data/property set to 031aa95996383b82364b6b9f5ddf76f0 v2 modes 1/4 flags 0x2
-[   56.161948][  T101] init: Could not load single persistent property file, trying legacy directory: Unable to read persistent property file: open() failed: No such file or directory
-[   56.182359][  T101] init: Wait for property 'ro.persistent_properties.ready=true' took 21ms
-[   56.190487][    T1] init: starting service 'logd-reinit'...
-[   56.223162][    T1] init: ... started service 'logd-reinit' has pid 819
-[   56.230512][    T1] init: Not setting encryption policy on: /data/apex
-[   56.245790][    T1] init: Encryption policy of /data/apex/decompressed set to 031aa95996383b82364b6b9f5ddf76f0 v2 modes 1/4 flags 0x2
-[   56.256886][    T1] init: Encryption policy of /data/app-staging set to 031aa95996383b82364b6b9f5ddf76f0 v2 modes 1/4 flags 0x2
-[   56.265552][    T1] init: Encryption policy of /data/apex/ota_reserved set to 031aa95996383b82364b6b9f5ddf76f0 v2 modes 1/4 flags 0x2
-[   56.274728][    T1] init: starting service 'apexd'...
-[   56.305188][    T1] init: ... started service 'apexd' has pid 820
-[   56.318671][    T1] init: Command 'copy /data/misc/recovery/ro.build.fingerprint /data/misc/recovery/ro.build.fingerprint.1' action=post-fs-data (/system/etc/init/hw/init.rc:799) took 0ms and failed: Could not read input file '/data/misc/recovery/ro.build.fingerprint': open() failed: No such file or directory
-[   56.336625][    T1] init: Command 'copy /data/misc/recovery/proc/version /data/misc/recovery/proc/version.1' action=post-fs-data (/system/etc/init/hw/init.rc:806) took 0ms and failed: Could not read input file '/data/misc/recovery/proc/version': open() failed: No such file or directory
-[   56.343225][  T264] logd: logd reinit
-[   56.362775][  T264] logd: FrameworkListener: read() failed (Connection reset by peer)
-[   56.363640][    T1] init: Service 'logd-reinit' (pid 819) exited with status 0 oneshot service took 0.160000 seconds in background
-[   56.376291][    T1] init: Sending SIGKILL to service 'logd-reinit' (pid 819) process group...
-[   56.385921][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_1036/pid_819
-[   56.435861][    T1] init: Encryption policy of /data/local set to 031aa95996383b82364b6b9f5ddf76f0 v2 modes 1/4 flags 0x2
-[   56.459773][  T820] apexd: Started. subcommand = (null)
-[   56.478004][  T820] libbinder.BackendUnifiedServiceManager: Thread Pool max thread count is 0. Cannot cache binder as linkToDeath cannot be implemented. serviceName: vold
-[   56.487265][    T1] init: starting service 'exec 12 (/bin/rm -rf /data/misc/virtualizationservice)'...
-[   56.498765][  T820] apexd: Scanning /system/apex for pre-installed ApexFiles
-[   56.510082][  T820] apexd: Found pre-installed APEX /system/apex/com.android.cellbroadcast.capex
-[   56.515862][  T820] apexd: Found pre-installed APEX /system/apex/com.android.os.statsd.apex
-[   56.521474][  T820] apexd: Found pre-installed APEX /system/apex/com.android.wifi.capex
-[   56.527549][  T820] apexd: Found pre-installed APEX /system/apex/com.android.adbd.capex
-[   56.533168][  T820] apexd: Found pre-installed APEX /system/apex/com.android.conscrypt.capex
-[   56.537015][    T1] init: ... started service 'exec 12 (/bin/rm -rf /data/misc/virtualizationservice)' has pid 821
-[   56.539877][  T820] apexd: Found pre-installed APEX /system/apex/com.android.extservices.capex
-[   56.545676][    T1] init: SVC_EXEC service 'exec 12 (/bin/rm -rf /data/misc/virtualizationservice)' pid 821 (uid 1081 gid 1000+0 context default) started; waiting...
-[   56.553306][  T820] apexd: Found pre-installed APEX /system/apex/com.android.uprobestats.capex
-[   56.562375][    T1] init: Command 'exec - virtualizationservice system -- /bin/rm -rf /data/misc/virtualizationservice' action=post-fs-data (/system/etc/init/hw/init.rc:888) took 76ms and succeeded
-[   56.567978][  T820] apexd: Found pre-installed APEX /system/apex/com.android.bt.capex
-[   56.584639][  T820] apexd: Found pre-installed APEX /system/apex/com.android.runtime.apex
-[   56.590268][  T820] apexd: Found pre-installed APEX /system/apex/com.android.crashrecovery.capex
-[   56.596186][  T820] apexd: Found pre-installed APEX /system/apex/com.android.apex.cts.shim.apex
-[   56.601808][  T820] apexd: Found pre-installed APEX /system/apex/com.android.virt.apex
-[   56.608098][  T820] apexd: Found pre-installed APEX /system/apex/com.android.healthfitness.apex
-[   56.614369][  T820] apexd: Found pre-installed APEX /system/apex/com.android.ondevicepersonalization.capex
-[   56.620193][  T820] apexd: Found pre-installed APEX /system/apex/com.android.devicelock.apex
-[   56.626047][  T820] apexd: Found pre-installed APEX /system/apex/com.android.media.swcodec.capex
-[   56.636077][  T820] apexd: Found pre-installed APEX /system/apex/com.android.art.capex
-[   56.641417][  T820] apexd: Found pre-installed APEX /system/apex/com.android.scheduling.capex
+ex
 [   56.646380][  T820] apexd: Found pre-installed APEX /system/apex/com.android.neuralnetworks.capex
 [   56.651407][  T820] apexd: Found pre-installed APEX /system/apex/com.android.uwb.capex
 [   56.656180][  T820] apexd: Found pre-installed APEX /system/apex/com.android.permission.capex
@@ -1527,23 +1293,178 @@ HARNESS-PROBE alive name=harness-probe pid=1143 uid=0 uptime=107
 [  144.483384][  T260] servicemanager: Caller(pid=1221,uid=1041,sid=u:r:audioserver:s0) Since 'sensor_privacy' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
 [  144.523541][    T1] init: Control message: Could not find 'aidl/sensor_privacy' for ctl.interface_start from pid: 260 (/system/bin/servicemanager)
 [  144.545375][ T1556] servicemanager: Caller(pid=1221,uid=1041,sid=u:r:audioserver:s0) Tried to start aidl service sensor_privacy as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[  144.885192][  T272] type=1400 audit(144.836:106): avc:  denied  { read } for  comm="printf" path="pipe:[597]" dev="pipefs" ino=597 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  144.916472][  T272] logd: HexToBytes: Invalid characters: ", p
+[  145.535904][  T260] servicemanager: Caller(pid=1221,uid=1041,sid=u:r:audioserver:s0) Since 'sensor_privacy' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[  145.589408][    T1] init: Control message: Could not find 'aidl/sensor_privacy' for ctl.interface_start from pid: 260 (/system/bin/servicemanager)
+[  145.615260][ T1564] servicemanager: Caller(pid=1221,uid=1041,sid=u:r:audioserver:s0) Tried to start aidl service sensor_privacy as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+[  146.259139][  T272] type=1400 audit(146.208:107): avc:  denied  { write } for  comm="grep" path="pipe:[597]" dev="pipefs" ino=597 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  146.291674][  T272] logd: HexToBytes: Invalid characters: ", p
+[  146.350301][  T260] libbinder.BpBinder: onLastStrongRef automatically unlinking death recipients for descriptor: '(not cached)'
+[  146.398783][  T260] servicemanager: Caller(pid=1336,uid=1000,sid=u:r:system_server:s0) Found android.hardware.sensors.ISensors/default in device VINTF manifest.
+[  146.485329][  T260] servicemanager: Caller(pid=1336,uid=1000,sid=u:r:system_server:s0) Found android.hardware.health.IHealth/default in device VINTF manifest.
+[  146.562357][ T1119] healthd: battery none chg=
+[  150.046727][  T260] servicemanager: Caller(pid=1336,uid=1000,sid=u:r:system_server:s0) Found android.hardware.power.IPower/default in device VINTF manifest.
+[  151.153221][  T260] servicemanager: Caller(pid=1336,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.vibrator.IVibratorManager/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  151.177482][  T260] servicemanager: Caller(pid=1336,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.vibrator.IVibrator/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  151.180585][  T272] type=1400 audit(151.132:108): avc:  denied  { getattr } for  comm="getprop" path="pipe:[22622]" dev="pipefs" ino=22622 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  151.199495][  T260] SELinux: avc:  denied  { find } for pid=1336 uid=1000 name=android.hardware.vibrator.IVibrator/vibratorfeature scontext=u:r:system_server:s0 tcontext=u:object_r:default_android_service:s0 tclass=service_manager permissive=1
+[  151.223395][  T272] logd: HexToBytes: Invalid characters: ", p
+[  151.231821][  T260] servicemanager: Caller(pid=1336,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.vibrator.IVibrator/vibratorfeature in the VINTF manifest. No alternative instances declared in VINTF.
+[  151.271837][  T260] servicemanager: Caller(pid=1336,uid=1000,sid=u:r:system_server:s0) Found android.frameworks.vibrator.IVibratorControlService/default in framework VINTF manifest.
+[  151.289922][  T260] servicemanager: Caller(pid=1336,uid=1000,sid=u:r:system_server:s0) Found android.frameworks.vibrator.IVibratorControlService/default in framework VINTF manifest.
+[  151.801018][  T260] servicemanager: Caller(pid=1336,uid=1000,sid=u:r:system_server:s0) Found android.frameworks.devicestate.IDeviceStateService/default in framework VINTF manifest.
+[  151.821490][  T260] servicemanager: Caller(pid=1336,uid=1000,sid=u:r:system_server:s0) Found android.frameworks.devicestate.IDeviceStateService/default in framework VINTF manifest.
+[  153.146797][  T260] servicemanager: Caller(pid=1336,uid=1000,sid=u:r:system_server:s0) Found android.frameworks.sensorservice.ISensorManager/default in framework VINTF manifest.
+[  153.203560][  T272] type=1400 audit(1779626073.796:109): avc:  denied  { read } for  comm="InputReader" name="country" dev="sysfs" ino=27330 scontext=u:r:system_server:s0 tcontext=u:object_r:sysfs:s0 tclass=file permissive=1
+[  153.227174][  T272] type=1400 audit(1779626073.796:110): avc:  denied  { open } for  comm="InputReader" path="/sys/devices/pci0000:00/0000:00:05.0/usb1/1-2/1-2:1.0/0003:0627:0001.0002/country" dev="sysfs" ino=27330 scontext=u:r:system_server:s0 tcontext=u:object_r:sysfs:s0 tclass=file permissive=1
+[  153.251364][  T272] logd: HexToBytes: Invalid size: 83
+[  153.267484][  T272] type=1400 audit(1779626073.796:111): avc:  denied  { getattr } for  comm="InputReader" path="/sys/devices/pci0000:00/0000:00:05.0/usb1/1-2/1-2:1.0/0003:0627:0001.0002/country" dev="sysfs" ino=27330 scontext=u:r:system_server:s0 tcontext=u:object_r:sysfs:s0 tclass=file permissive=1
+[  153.299662][  T272] logd: HexToBytes: Invalid size: 83
+[  153.952225][    T1] init: processing action (sys.sysctl.extra_free_kbytes=*) from (/system/etc/init/hw/init.rc:1307)
+[  153.971398][    T1] init: starting service 'exec 24 (/system/bin/extra_free_kbytes.sh 12000)'...
+[  154.090465][    T1] init: ... started service 'exec 24 (/system/bin/extra_free_kbytes.sh 12000)' has pid 1648
+[  154.120133][    T1] init: Command 'exec_background -- /system/bin/extra_free_kbytes.sh ${sys.sysctl.extra_free_kbytes}' action=sys.sysctl.extra_free_kbytes=* (/system/etc/init/hw/init.rc:1308) took 156ms and succeeded
+[  154.432881][  T272] type=1400 audit(1779626075.028:112): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  154.457904][  T272] logd: HexToBytes: Invalid size: 11
+[  154.470751][  T272] type=1400 audit(1779626075.048:113): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  154.506387][  T272] logd: HexToBytes: Invalid size: 11
+[  154.682482][  T272] type=1400 audit(1779626075.272:114): avc:  denied  { write } for  comm="logcat" path="pipe:[596]" dev="pipefs" ino=596 scontext=u:r:logpersist:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  154.716027][  T272] logd: HexToBytes: Invalid characters: ", p
+[  154.726776][    T1] init: processing action (persist.sys.theme=*) from (/vendor/etc/init/hw/init.virt.rc:18)
+[  154.763805][    T1] init: starting service 'vendor.grub-editenv-set-android_theme'...
+[  154.969952][    T1] init: ... started service 'vendor.grub-editenv-set-android_theme' has pid 1655
+[  154.988175][    T1] init: Command 'start vendor.grub-editenv-set-android_theme' action=persist.sys.theme=* (/vendor/etc/init/hw/init.virt.rc:19) took 237ms and succeeded
+[  155.317833][    T1] init: Service 'vendor.grub-editenv-set-android_theme' (pid 1655) exited with status 0 oneshot service took 0.427000 seconds in background
+[  155.333576][  T272] type=1400 audit(1779626075.928:115): avc:  denied  { read } for  comm="grep" path="pipe:[596]" dev="pipefs" ino=596 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  155.335768][    T1] init: Sending SIGKILL to service 'vendor.grub-editenv-set-android_theme' (pid 1655) process group...
+[  155.386978][  T272] logd: HexToBytes: Invalid characters: ", p
+[  155.388653][  T260] servicemanager: Caller(pid=1336,uid=1000,sid=u:r:system_server:s0) Since 'artd' could not be found trying to start it as a lazy AIDL service. (if it's not configured to be a lazy service, it may be stuck starting or still starting).
+[  155.410799][  T272] type=1400 audit(1779626076.004:116): avc:  denied  { write } for  comm="grep" path="pipe:[597]" dev="pipefs" ino=597 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  155.428042][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_1000/pid_1655
+[  155.437089][  T272] logd: HexToBytes: Invalid characters: ", p
+[  155.461775][    T1] init: starting service 'artd'...
+[  155.529912][    T1] init: ... started service 'artd' has pid 1668
+[  155.543899][    T1] init: Control message: Processed ctl.interface_start for 'aidl/artd' from pid: 260 (/system/bin/servicemanager)
+[  156.222831][    T1] init: Sending SIGKILL to service 'idmap2d' (pid 1202) process group...
+[  156.368134][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_1000/pid_1202
+[  156.408157][    T1] init: Control message: Processed ctl.stop for 'idmap2d' from pid: 1336 (system_server)
+[  156.432924][    T1] init: Service 'idmap2d' (pid 1202) received SIGKILL
+[  156.444908][  T260] servicemanager: Notifying artd they do (previously: don't) have clients when service is guaranteed to be in use
+[  156.459645][    T1] init: Sending SIGKILL to service 'idmap2d' (pid 1202) process group...
+[  156.476197][  T260] libbinder.BpBinder: onLastStrongRef automatically unlinking death recipients for descriptor: '(not cached)'
+[  156.491792][    T1] libprocessgroup: Failed to write 1 to /sys/fs/cgroup/system/uid_1000/pid_1202/cgroup.kill: No such file or directory
+[  156.516761][    T1] libprocessgroup: Failed to open /sys/fs/cgroup/system/uid_1000/pid_1202/cgroup.procs: No such file or directory
+[  159.285525][    T1] init: Service 'exec 24 (/system/bin/extra_free_kbytes.sh 12000)' (pid 1648) exited with status 0 oneshot service took 5.257000 seconds in background
+[  159.319931][    T1] init: Sending SIGKILL to service 'exec 24 (/system/bin/extra_free_kbytes.sh 12000)' (pid 1648) process group...
+[  159.355524][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_0/pid_1648
+[  186.395454][  T260] servicemanager: Caller(pid=280,uid=0,sid=u:r:vold:s0) Found android.system.suspend.ISystemSuspend/default in framework VINTF manifest.
+[  186.452714][  T272] type=1400 audit(1779626107.040:117): avc:  denied  { read } for  comm="binder:280_2" name="/" dev="vda1" ino=1 scontext=u:r:vold:s0 tcontext=u:object_r:efi_file:s0 tclass=dir permissive=1
+[  186.478440][  T272] type=1400 audit(1779626107.060:118): avc:  denied  { open } for  comm="binder:280_2" path="/mnt/vendor/EFI" dev="vda1" ino=1 scontext=u:r:vold:s0 tcontext=u:object_r:efi_file:s0 tclass=dir permissive=1
+[  186.503417][  T272] logd: HexToBytes: Invalid size: 17
+[  186.520405][  T272] type=1400 audit(1779626107.060:119): avc:  denied  { ioctl } for  comm="binder:280_2" path="/mnt/vendor/EFI" dev="vda1" ino=1 ioctlcmd=0x5879 scontext=u:r:vold:s0 tcontext=u:object_r:efi_file:s0 tclass=dir permissive=1
+[  186.556258][  T272] logd: HexToBytes: Invalid size: 17
+[  186.571695][  T272] type=1400 audit(1779626107.140:120): avc:  denied  { read } for  comm="binder:280_2" name="/" dev="vda9" ino=1 scontext=u:r:vold:s0 tcontext=u:object_r:persist_file:s0 tclass=dir permissive=1
+[  186.648023][  T272] type=1400 audit(1779626107.140:121): avc:  denied  { open } for  comm="binder:280_2" path="/mnt/vendor/persist" dev="vda9" ino=1 scontext=u:r:vold:s0 tcontext=u:object_r:persist_file:s0 tclass=dir permissive=1
+[  186.662132][  T272] logd: HexToBytes: Invalid size: 21
+[  186.668794][  T272] type=1400 audit(1779626107.140:122): avc:  denied  { ioctl } for  comm="binder:280_2" path="/mnt/vendor/persist" dev="vda9" ino=1 ioctlcmd=0x5879 scontext=u:r:vold:s0 tcontext=u:object_r:persist_file:s0 tclass=dir permissive=1
+[  186.681569][  T272] logd: HexToBytes: Invalid size: 21
+[  186.820264][  T260] servicemanager: Caller(pid=1336,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.oemlock.IOemLock/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  188.059265][  T260] servicemanager: Caller(pid=1336,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.wifi.IWifi/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  188.128718][  T260] servicemanager: Caller(pid=1336,uid=1000,sid=u:r:system_server:s0) Found android.hardware.wifi.supplicant.ISupplicant/default in device VINTF manifest.
+[  188.153203][  T260] servicemanager: Caller(pid=1336,uid=1000,sid=u:r:system_server:s0) Found android.hardware.wifi.supplicant.ISupplicant/default in device VINTF manifest.
+[  190.147954][  T260] servicemanager: Caller(pid=1336,uid=1000,sid=u:r:system_server:s0) Found android.frameworks.location.altitude.IAltitudeService/default in framework VINTF manifest.
+[  190.901001][  T260] servicemanager: Caller(pid=1336,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.soundtrigger3.ISoundTriggerHw/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  191.247313][  T260] servicemanager: Caller(pid=1336,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.thermal.IThermal/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  191.280945][  T260] servicemanager: Caller(pid=1336,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.usb.gadget.IUsbGadget/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  191.505135][  T260] servicemanager: Caller(pid=1336,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.usb.IUsb/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  192.864536][  T260] servicemanager: Caller(pid=1336,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.biometrics.fingerprint.IFingerprint/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  192.908613][  T260] servicemanager: Caller(pid=1336,uid=1000,sid=u:r:system_server:s0) Could not find vendor.samsung.hardware.sysinput.ISehSysInputDev/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  194.067989][  T260] servicemanager: Caller(pid=1336,uid=1000,sid=u:r:system_server:s0) Could not find vendor.lineage.health.IChargingControl/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  194.097295][  T260] servicemanager: Caller(pid=1336,uid=1000,sid=u:r:system_server:s0) Could not find vendor.lineage.health.IFastCharge/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  194.456965][  T260] servicemanager: Caller(pid=1336,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.authsecret.IAuthSecret/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  194.747527][  T272] type=1400 audit(1779626115.324:123): avc:  denied  { read } for  comm="android.system." name="name" dev="sysfs" ino=27129 scontext=u:r:system_suspend:s0 tcontext=u:object_r:sysfs:s0 tclass=file permissive=1
+[  194.762783][  T272] type=1400 audit(1779626115.332:124): avc:  denied  { open } for  comm="android.system." path="/sys/devices/pci0000:00/0000:00:05.0/usb1/1-2/wakeup/wakeup4/name" dev="sysfs" ino=27129 scontext=u:r:system_suspend:s0 tcontext=u:object_r:sysfs:s0 tclass=file permissive=1
+[  194.783779][  T272] logd: HexToBytes: Invalid size: 67
+[  197.948501][  T260] servicemanager: Caller(pid=1336,uid=1000,sid=u:r:system_server:s0) Found android.hardware.health.IHealth/default in device VINTF manifest.
+[  199.475692][  T260] servicemanager: Notifying apexservice they do (previously: don't) have clients when service is guaranteed to be in use
+[  199.492849][ T1024] libbinder.AidlLazyServiceRegistrar: Process has 1 (of 1 available) client(s) in use after notification apexservice has clients: 1
+[  199.509134][ T1023] apexd: getSessions() received by ApexService
+[  199.555250][ T1024] libbinder.AidlLazyServiceRegistrar: Shutdown prevented by forcePersist override flag.
+[  201.605227][  T272] type=1400 audit(1779626122.196:125): avc:  denied  { getattr } for  comm="getprop" path="pipe:[26816]" dev="pipefs" ino=26816 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  201.628778][  T272] logd: HexToBytes: Invalid characters: ", p
+[  201.881057][  T260] servicemanager: Caller(pid=1336,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.thermal.IThermal/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  202.035507][  T260] servicemanager: Caller(pid=1336,uid=1000,sid=u:r:system_server:s0) Could not find vendor.lineage.touch.IHighTouchPollingRate/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  202.059798][  T260] servicemanager: Caller(pid=1336,uid=1000,sid=u:r:system_server:s0) Could not find vendor.lineage.touch.IGloveMode/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  202.077835][  T260] servicemanager: Caller(pid=1336,uid=1000,sid=u:r:system_server:s0) Could not find vendor.lineage.touch.IStylusMode/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  202.127412][  T260] servicemanager: Caller(pid=1336,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.input.processor.IInputProcessor/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  202.825989][  T260] servicemanager: Caller(pid=1210,uid=1013,sid=u:r:mediaserver:s0) Found android.hardware.media.c2.IComponentStore/software in framework VINTF manifest.
+[  203.360948][  T260] servicemanager: Caller(pid=1216,uid=1046,sid=u:r:mediaswcodec:s0) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+[  203.387709][  T260] servicemanager: Caller(pid=1216,uid=1046,sid=u:r:mediaswcodec:s0) Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+[  203.414707][  T260] servicemanager: Caller(pid=1216,uid=1046,sid=u:r:mediaswcodec:s0) Found mapper/minigbm_upstream in device VINTF manifest.
+[  203.661871][  T272] type=1400 audit(1779626124.256:126): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  203.679265][  T272] logd: HexToBytes: Invalid size: 11
+[  203.798696][  T272] type=1400 audit(1779626124.392:127): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  203.821241][  T260] servicemanager: Notifying apexservice they don't (previously: do) have clients when we now have no record of a client
+[  203.831391][  T272] logd: HexToBytes: Invalid size: 11
+[  203.836369][ T1024] libbinder.AidlLazyServiceRegistrar: Process has 0 (of 1 available) client(s) in use after notification apexservice has clients: 0
+[  203.859221][ T1024] libbinder.AidlLazyServiceRegistrar: Shutdown prevented by forcePersist override flag.
+[  204.299764][  T272] type=1400 audit(1779626124.892:128): avc:  denied  { read } for  comm="printf" path="pipe:[597]" dev="pipefs" ino=597 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  204.435219][  T272] logd: HexToBytes: Invalid characters: ", p
+[  205.399743][  T272] type=1400 audit(1779626125.992:129): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  205.414484][  T272] logd: HexToBytes: Invalid size: 11
+[  205.424277][  T272] type=1400 audit(1779626125.996:130): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  205.438567][  T272] logd: HexToBytes: Invalid size: 11
+[  205.446197][  T272] type=1400 audit(1779626126.016:131): avc:  denied  { read } for  comm="printf" path="pipe:[597]" dev="pipefs" ino=597 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  205.460230][  T272] logd: HexToBytes: Invalid characters: ", p
+[  206.449920][  T272] type=1400 audit(1779626127.044:132): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  206.475367][  T272] logd: HexToBytes: Invalid size: 11
+[  206.614020][  T272] type=1400 audit(1779626127.208:133): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  206.644627][  T272] logd: HexToBytes: Invalid size: 11
+[  206.656598][  T272] type=1400 audit(1779626127.252:134): avc:  denied  { read } for  comm="printf" path="pipe:[597]" dev="pipefs" ino=597 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  206.670279][  T272] logd: HexToBytes: Invalid characters: ", p
+[  208.026417][  T260] servicemanager: Caller(pid=1336,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.gnss.IGnss/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  208.034591][  T272] type=1400 audit(1779626128.628:135): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  208.075502][  T272] logd: HexToBytes: Invalid size: 11
+[  208.087477][  T272] type=1400 audit(1779626128.652:136): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  208.115442][  T272] logd: HexToBytes: Invalid size: 11
+[  209.459608][  T272] type=1400 audit(1779626130.044:137): avc:  denied  { write } for  comm="grep" path="pipe:[597]" dev="pipefs" ino=597 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  209.536583][  T272] logd: HexToBytes: Invalid characters: ", p
+[  209.547699][  T272] type=1400 audit(1779626130.140:138): avc:  denied  { write } for  comm="logcat" path="pipe:[596]" dev="pipefs" ino=596 scontext=u:r:logpersist:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  209.576965][  T272] logd: HexToBytes: Invalid characters: ", p
+[  210.036191][  T272] type=1400 audit(1779626130.632:139): avc:  denied  { read } for  comm="printf" path="pipe:[597]" dev="pipefs" ino=597 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  210.051383][  T272] logd: HexToBytes: Invalid characters: ", p
+[  210.464696][  T272] type=1400 audit(1779626131.060:140): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  210.488822][  T272] logd: HexToBytes: Invalid size: 11
+[  210.496111][  T272] type=1400 audit(1779626131.060:141): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  210.511673][  T272] logd: HexToBytes: Invalid size: 11
+[  211.088067][    T1] init: starting service 'idmap2d'...
+[  211.175245][    T1] init: ... started service 'idmap2d' has pid 2249
+[  211.182261][    T1] init: Control message: Processed ctl.start for 'idmap2d' from pid: 1336 (system_server)
+[  211.224056][  T272] type=1400 audit(1779626131.816:142): avc:  denied  { read } for  comm="printf" path="pipe:[597]" dev="pipefs" ino=597 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  211.243509][  T272] logd: HexToBytes: Invalid characters: ", p
+[  211.831183][    T1] init: Service 'fps_hal.oplus.compat' (pid 1222) exited with status 0 oneshot service took 100.602997 seconds in background
+[  211.842128][    T1] init: Sending SIGKILL to service 'fps_hal.oplus.compat' (pid 1222) process group...
+[  211.859148][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_1000/pid_1222
+[  211.881408][    T1] init: Service 'fps_hal.oppo.compat' (pid 1223) exited with status 0 oneshot service took 100.612999 seconds in background
+[  211.891305][    T1] init: Sending SIGKILL to service 'fps_hal.oppo.compat' (pid 1223) process group...
+[  211.904607][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_1000/pid_1223
+[  214.918675][  T272] type=1400 audit(1779626135.508:143): avc:  denied  { write } for  comm="grep" path="pipe:[597]" dev="pipefs" ino=597 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  214.966405][  T272] logd: HexToBytes: Invalid characters: ", p
+[  215.769670][  T260] servicemanager: Caller(pid=1336,uid=1000,sid=u:r:system_server:s0) Found android.hardware.media.c2.IComponentStore/software in framework VINTF manifest.
+[  217.413490][  T272] type=1400 audit(1779626138.008:144): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  217.432044][  T272] logd: HexToBytes: Invalid size: 11
+[  217.439626][  T272] type=1400 audit(1779626138.028:145): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  217.460309][  T272] logd: HexToBytes: Invalid size: 11
+[  217.519513][  T272] type=1400 audit(1779626138.052:146): avc:  denied  { read } for  comm="printf" path="pipe:[597]" dev="pipefs" ino=597 scontext=u:r:toolbox:s0 tcontext=u:r:init:s0 tclass=fifo_file permissive=1
+[  217.535422][  T272] logd: HexToBytes: Invalid characters: ", p
+[  218.051388][  T260] servicemanager: Caller(pid=1336,uid=1000,sid=u:r:system_server:s0) Could not find android.hardware.weaver.IWeaver/default in the VINTF manifest. No alternative instances declared in VINTF.
+[  218.280947][  T272] type=1400 audit(1779626138.876:147): avc:  denied  { getattr } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  218.311450][  T272] logd: HexToBytes: Invalid size: 11
+[  218.330306][  T272] type=1400 audit(1779626138.876:148): avc:  denied  { write } for  comm="printf" path="/dev/hvc1" dev="tmpfs" ino=1075 scontext=u:r:toolbox:s0 tcontext=u:object_r:console_device:s0 tclass=chr_file permissive=1
+[  218.363561][  T272] logd: HexToBytes: Invalid size: 11
 
-HEARTBEAT seq=1 mono=130.576 utc=2026-12-22T05:46:50Z
-CANARY d414b530c9b24a97 serial
-HEARTBEAT seq=2 mono=132.578 utc=2026-12-22T05:46:52Z
-HEARTBEAT seq=3 mono=134.580 utc=2026-12-22T05:46:54Z
-HEARTBEAT seq=4 mono=136.582 utc=2026-12-22T05:46:56Z
-HEARTBEAT seq=5 mono=138.584 utc=2026-12-22T05:46:58Z
-HEARTBEAT seq=6 mono=140.590 utc=2026-12-22T05:47:00Z
-HEARTBEAT seq=7 mono=142.592 utc=2026-12-22T05:47:02Z
-HEARTBEAT seq=8 mono=144.594 utc=2026-12-22T05:47:04Z
-HEARTBEAT seq=9 mono=146.595 utc=2026-12-22T05:47:06Z
-HEARTBEAT seq=10 mono=148.597 utc=2026-12-22T05:47:08Z
-HEARTBEAT seq=11 mono=150.599 utc=2026-12-22T05:47:10Z
-HEARTBEAT seq=12 mono=152.601 utc=2026-12-22T05:47:12Z
-HEARTBEAT seq=13 mono=154.603 utc=2026-12-22T05:47:14Z
-HEARTBEAT seq=14 mono=156.605 utc=2026-12-22T05:47:16Z
-HEARTBEAT seq=15 mono=158.607 utc=2026-12-22T05:47:18Z
+47:18Z
 HEARTBEAT seq=16 mono=160.609 utc=2026-12-22T05:47:20Z
 HEARTBEAT seq=17 mono=162.611 utc=2026-12-22T05:47:22Z
 HEARTBEAT seq=18 mono=164.613 utc=2026-12-22T05:47:24Z
@@ -1866,3 +1787,40 @@ HEARTBEAT seq=316 mono=808.085 utc=2026-12-22T05:58:08Z
 HEARTBEAT seq=317 mono=810.089 utc=2026-12-22T05:58:10Z
 HEARTBEAT seq=318 mono=812.092 utc=2026-12-22T05:58:12Z
 HEARTBEAT seq=319 mono=814.094 utc=2026-12-22T05:58:14Z
+HEARTBEAT seq=320 mono=816.099 utc=2026-12-22T05:58:16Z
+HEARTBEAT seq=321 mono=818.106 utc=2026-12-22T05:58:18Z
+HEARTBEAT seq=322 mono=820.113 utc=2026-12-22T05:58:20Z
+HEARTBEAT seq=323 mono=822.115 utc=2026-12-22T05:58:22Z
+HEARTBEAT seq=324 mono=824.117 utc=2026-12-22T05:58:24Z
+HEARTBEAT seq=325 mono=826.121 utc=2026-12-22T05:58:26Z
+HEARTBEAT seq=326 mono=828.123 utc=2026-12-22T05:58:28Z
+HEARTBEAT seq=327 mono=830.125 utc=2026-12-22T05:58:30Z
+HEARTBEAT seq=328 mono=832.128 utc=2026-12-22T05:58:32Z
+HEARTBEAT seq=329 mono=834.133 utc=2026-12-22T05:58:34Z
+HEARTBEAT seq=330 mono=836.135 utc=2026-12-22T05:58:36Z
+HEARTBEAT seq=331 mono=838.138 utc=2026-12-22T05:58:38Z
+HEARTBEAT seq=332 mono=840.141 utc=2026-12-22T05:58:40Z
+HEARTBEAT seq=333 mono=842.143 utc=2026-12-22T05:58:42Z
+HEARTBEAT seq=334 mono=844.145 utc=2026-12-22T05:58:44Z
+HEARTBEAT seq=335 mono=846.147 utc=2026-12-22T05:58:46Z
+HEARTBEAT seq=336 mono=848.153 utc=2026-12-22T05:58:48Z
+HEARTBEAT seq=337 mono=850.155 utc=2026-12-22T05:58:50Z
+HEARTBEAT seq=338 mono=852.157 utc=2026-12-22T05:58:52Z
+HEARTBEAT seq=339 mono=854.159 utc=2026-12-22T05:58:54Z
+HEARTBEAT seq=340 mono=856.164 utc=2026-12-22T05:58:56Z
+HEARTBEAT seq=341 mono=858.167 utc=2026-12-22T05:58:58Z
+HEARTBEAT seq=342 mono=860.170 utc=2026-12-22T05:59:00Z
+HEARTBEAT seq=343 mono=862.173 utc=2026-12-22T05:59:02Z
+HEARTBEAT seq=344 mono=864.175 utc=2026-12-22T05:59:04Z
+HEARTBEAT seq=345 mono=866.177 utc=2026-12-22T05:59:06Z
+HEARTBEAT seq=346 mono=868.180 utc=2026-12-22T05:59:08Z
+HEARTBEAT seq=347 mono=870.182 utc=2026-12-22T05:59:10Z
+HEARTBEAT seq=348 mono=872.185 utc=2026-12-22T05:59:12Z
+HEARTBEAT seq=349 mono=874.187 utc=2026-12-22T05:59:14Z
+HEARTBEAT seq=350 mono=876.189 utc=2026-12-22T05:59:16Z
+HEARTBEAT seq=351 mono=878.192 utc=2026-12-22T05:59:18Z
+HEARTBEAT seq=352 mono=880.199 utc=2026-12-22T05:59:20Z
+HEARTBEAT seq=353 mono=882.201 utc=2026-12-22T05:59:22Z
+HEARTBEAT seq=354 mono=884.204 utc=2026-12-22T05:59:24Z
+HEARTBEAT seq=355 mono=886.207 utc=2026-12-22T05:59:26Z
+HEARTBEAT seq=356 mono=888.212 utc=2026-12-22T05:59:28Z
