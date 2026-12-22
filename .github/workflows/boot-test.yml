@@ -183,7 +183,7 @@ on:
         description: "Lane name (evidence tag)"
         type: choice
         default: baseline
-        options: [baseline, odsign-disable, enforcing-off, postfs-diagnostic, long-budget, odsign-probe, odsign-override, odsign-wrapper, odsign-ldpath, odsign-stop, ldpath-all, ldpath-core, ldpath-min, ldpath-sr, ldpath-si, ldpath-minvf, odsign-setenv, odsign-setenv-wide, win-capture-in-guest, win-control-in-guest, stability-in-guest, live-control-in-guest, interactive-live-control]
+        options: [control, baseline, odsign-disable, enforcing-off, postfs-diagnostic, long-budget, odsign-probe, odsign-override, odsign-wrapper, odsign-ldpath, odsign-stop, ldpath-all, ldpath-core, ldpath-min, ldpath-sr, ldpath-si, ldpath-minvf, odsign-setenv, odsign-setenv-wide, win-capture-in-guest, win-control-in-guest, stability-in-guest, live-control-in-guest, interactive-live-control]
       selinux_mode:
         description: "SELINUX_MODE for boot pass"
         type: choice
@@ -300,8 +300,14 @@ jobs:
           echo "variant=$VARIANT extra_vendor_props=$EXTRA_VENDOR_PROPS evidence_trigger=$EVIDENCE_TRIGGER anr_mode=$ANR_MODE geom=$GEOM"
           echo "- variant: $VARIANT" >> "$GITHUB_STEP_SUMMARY"
           git clone "$HARNESS_REPO" harness
-          git -C harness checkout -q 71586dc1d40fb5d7f1b90f204539e423aef8516b
+          git -C harness checkout -q 192936c739ba60613437784393887e8b535dc987
           echo "harness_head=$(git -C harness rev-parse HEAD)" >> /tmp/fetch-diag.txt
+          # STEP-03 pre-dispatch gate (diagnosis 2026-12-22): fail = INFRA_FAIL, no boot
+          if [ "$VARIANT" = "control" ]; then
+            [ "$(git -C harness rev-parse HEAD)" = "192936c739ba60613437784393887e8b535dc987" ] || { echo "INFRA_FAIL harness_head != STEP-01 baseline"; exit 1; }
+            case "$EXTRA_VENDOR_PROPS" in *ro.vndk.version=34*) ;; *) echo "INFRA_FAIL G-05 ro.vndk.version=34 missing"; exit 1;; esac
+            echo "STEP03_GATE_PASS variant=control harness=192936c7 G-05 present"
+          fi
           git -C harness rev-parse HEAD
           echo "harness commit: $(git -C harness rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
           # Cross-check the pins this workflow carries against the harness's own.
@@ -438,7 +444,7 @@ jobs:
             printf '%s\n' '' 'service odsign /system/bin/sh -c "LD_LIBRARY_PATH=/apex/com.android.os.statsd/lib64 exec /system/bin/odsign"' '    class core' '    user root' '    group system' '    capabilities SYS_NICE' '    disabled' '    override' >> "$rc"
             tail -8 "$rc"
           fi
-          if [ "$VARIANT" = "odsign-ldpath" ]; then
+          if [ "$VARIANT" = "odsign-ldpath" ] || [ "$VARIANT" = "control" ]; then
             rc=harness/scripts/harness-vendor/zz-harness-serial.rc
             printf '%s\n' '' 'on init' '    export LD_LIBRARY_PATH /apex/com.android.os.statsd/lib64' >> "$rc"
             tail -4 "$rc"
