@@ -1,73 +1,4 @@
-4] servicemanager: Notifying apexservice they do (previously: don't) have clients when service is guaranteed to be in use
-[  228.785475][  T496] libbinder.AidlLazyServiceRegistrar: Process has 1 (of 1 available) client(s) in use after notification apexservice has clients: 1
-[  228.785478][  T497] apexd: markBootCompleted() received by ApexService
-[  228.785625][  T496] libbinder.AidlLazyServiceRegistrar: Shutdown prevented by forcePersist override flag.
-[  228.881357][    T1] init: processing action (sys.boot_completed=1) from (/system/etc/init/hw/init.rc:1298)
-[  228.905912][    T1] init: starting service 'exec 18 (/bin/rm -rf /data/per_boot)'...
-[  228.963991][    T1] init: ... started service 'exec 18 (/bin/rm -rf /data/per_boot)' has pid 1742
-[  228.979874][    T1] init: SVC_EXEC service 'exec 18 (/bin/rm -rf /data/per_boot)' pid 1742 (uid 1000 gid 1000+0 context default) started; waiting...
-[  228.989508][    T1] init: Command 'exec - system system -- /bin/rm -rf /data/per_boot' action=sys.boot_completed=1 (/system/etc/init/hw/init.rc:1301) took 88ms and succeeded
-[  229.066315][  T245] type=1400 audit(1797918745.539:174): avc:  denied  { write } for  comm="adbd" path="socket:[8468]" dev="sockfs" ino=8468 scontext=u:r:su:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
-[  229.096011][  T245] logd: HexToBytes: Invalid size: 15
-[  229.108799][  T245] type=1400 audit(1797918745.555:175): avc:  denied  { read } for  comm="adbd" path="socket:[8468]" dev="sockfs" ino=8468 scontext=u:r:su:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
-[  229.135735][  T245] logd: HexToBytes: Invalid size: 15
-[  229.198674][    T1] init: Service 'exec 18 (/bin/rm -rf /data/per_boot)' (pid 1742) exited with status 0 waiting took 0.268000 seconds
-[  229.217381][    T1] init: Sending SIGKILL to service 'exec 18 (/bin/rm -rf /data/per_boot)' (pid 1742) process group...
-[  229.236788][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_1000/pid_1742
-[  229.251669][    T1] init: Encryption policy of /data/per_boot set to 8537db47601b2a690b1192dea8b0407d v2 modes 1/4 flags 0x2
-[  229.259840][    T1] init: processing action (sys.boot_completed=1) from (/system/etc/init/atrace.rc:560)
-[  229.268296][    T1] init: processing action (sys.boot_completed=1 && sys.bootstat.first_boot_completed=0) from (/system/etc/init/bootstat.rc:67)
-[  229.276691][    T1] init: starting service 'exec 19 (/system/bin/bootstat --record_boot_complete --record_boot_reason --record_time_since_factory_reset -l)'...
-[  229.312387][    T1] init: ... started service 'exec 19 (/system/bin/bootstat --record_boot_complete --record_boot_reason --record_time_since_factory_reset -l)' has pid 1762
-[  229.329266][    T1] init: Command 'exec_background - system log -- /system/bin/bootstat --record_boot_complete --record_boot_reason --record_time_since_factory_reset -l' action=sys.boot_completed=1 && sys.bootstat.first_boot_completed=0 (/system/etc/init/bootstat.rc:72) took 53ms and succeeded
-[  229.352777][    T1] init: processing action (sys.boot_completed=1) from (/system/etc/init/dmesgd.rc:4)
-[  229.368995][    T1] init: processing action (sys.boot_completed=1) from (/system/etc/init/flags_health_check.rc:7)
-[  229.411930][    T1] init: processing action (sys.boot_completed=1) from (/system/etc/init/init-mmd-prop.rc:1)
-[  229.426659][    T1] init: processing action (sys.boot_completed=1) from (/system/etc/init/lmkd.rc:13)
-[  229.435773][    T1] init: starting service 'exec 20 (/system/bin/lmkd --boot_completed)'...
-[  229.454568][  T245] type=1400 audit(1797918745.927:176): avc:  denied  { read } for  comm="adbd" path="socket:[8468]" dev="sockfs" ino=8468 scontext=u:r:su:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
-[  229.480061][  T245] logd: HexToBytes: Invalid size: 15
-[  229.488564][  T245] type=1400 audit(1797918745.927:177): avc:  denied  { write } for  comm="adbd" path="socket:[8468]" dev="sockfs" ino=8468 scontext=u:r:su:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
-[  229.502220][  T245] logd: HexToBytes: Invalid size: 15
-[  229.529318][    T1] init: ... started service 'exec 20 (/system/bin/lmkd --boot_completed)' has pid 1766
-[  229.541336][    T1] init: Command 'exec_background /system/bin/lmkd --boot_completed' action=sys.boot_completed=1 (/system/etc/init/lmkd.rc:14) took 106ms and succeeded
-[  229.564232][    T1] init: processing action (sys.boot_completed=1) from (/system/etc/init/logd.rc:34)
-[  229.576505][    T1] init: starting service 'logd-auditctl'...
-[  229.649467][    T1] init: ... started service 'logd-auditctl' has pid 1775
-[  229.658986][    T1] init: Command 'start logd-auditctl' action=sys.boot_completed=1 (/system/etc/init/logd.rc:35) took 83ms and succeeded
-[  229.671494][    T1] init: Service 'exec 19 (/system/bin/bootstat --record_boot_complete --record_boot_reason --record_time_since_factory_reset -l)' (pid 1762) exited with status 0 oneshot service took 0.375000 seconds in background
-[  229.691468][    T1] init: Sending SIGKILL to service 'exec 19 (/system/bin/bootstat --record_boot_complete --record_boot_reason --record_time_since_factory_reset -l)' (pid 1762) process group...
-[  229.716224][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_1000/pid_1762
-[  229.725882][    T1] init: processing action (sys.boot_completed=1 && sys.wifitracing.started=0) from (/system/etc/init/wifi.rc:28)
-[  229.761976][    T1] init: Service 'exec 20 (/system/bin/lmkd --boot_completed)' (pid 1766) exited with status 0 oneshot service took 0.302000 seconds in background
-[  229.779420][    T1] init: Sending SIGKILL to service 'exec 20 (/system/bin/lmkd --boot_completed)' (pid 1766) process group...
-[  229.791743][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_0/pid_1766
-[  229.885599][    T1] init: Command 'write /sys/kernel/tracing/instances/wifi/buffer_size_kb 1' action=sys.boot_completed=1 && sys.wifitracing.started=0 (/system/etc/init/wifi.rc:33) took 68ms and succeeded
-[  229.899966][    T1] init: Service 'logd-auditctl' (pid 1775) exited with status 0 oneshot service took 0.301000 seconds in background
-[  229.907651][    T1] init: Sending SIGKILL to service 'logd-auditctl' (pid 1775) process group...
-[  229.916578][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_1036/pid_1775
-[  229.927888][    T1] init: starting service 'idmap2d'...
-[  229.975718][    T1] init: ... started service 'idmap2d' has pid 1781
-[  229.991399][    T1] init: Control message: Processed ctl.start for 'idmap2d' from pid: 738 (system_server)
-[  230.090481][    T1] init: Command 'write /sys/kernel/tracing/instances/wifi/events/net/filter name==${wifi.interface:-wlan0}' action=sys.boot_completed=1 && sys.wifitracing.started=0 (/system/etc/init/wifi.rc:54) took 59ms and succeeded
-[  230.131240][    T1] init: processing action (sys.boot_completed=1) from (/product/etc/init/device_virt_settings.rc:8)
-[  230.140485][    T1] init: starting service 'device_virt_settings'...
-[  230.165939][  T245] type=1400 audit(1797918746.635:178): avc:  denied  { write } for  comm="adbd" path="socket:[8468]" dev="sockfs" ino=8468 scontext=u:r:su:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
-[  230.193983][    T1] init: ... started service 'device_virt_settings' has pid 1789
-[  230.201338][    T1] init: Command 'start device_virt_settings' action=sys.boot_completed=1 (/product/etc/init/device_virt_settings.rc:9) took 62ms and succeeded
-[  230.204194][  T245] logd: HexToBytes: Invalid size: 15
-[  230.214618][    T1] init: processing action (bootreceiver.enable=1 && dmesgd.start=1 && ro.product.cpu.abilist64=*) from (/system/etc/init/dmesgd.rc:12)
-[  230.227271][    T1] init: starting service 'dmesgd'...
-[  230.247044][  T245] type=1400 audit(1797918746.639:179): avc:  denied  { read } for  comm="adbd" path="socket:[8468]" dev="sockfs" ino=8468 scontext=u:r:su:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
-[  230.261939][    T1] init: ... started service 'dmesgd' has pid 1792
-[  230.271294][    T1] init: processing action (sys.user.0.ce_available=true) from (/system/etc/init/wifi.rc:21)
-[  230.312333][  T245] logd: HexToBytes: Invalid size: 15
-[  230.385837][  T245] type=1400 audit(1797918746.859:180): avc:  denied  { write } for  comm="adbd" path="socket:[8468]" dev="sockfs" ino=8468 scontext=u:r:su:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
-[  230.407832][  T245] logd: HexToBytes: Invalid size: 15
-[  230.423778][  T245] type=1400 audit(1797918746.859:181): avc:  denied  { read } for  comm="adbd" path="socket:[8468]" dev="sockfs" ino=8468 scontext=u:r:su:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
-[  230.446302][  T245] logd: HexToBytes: Invalid size: 15
-[  230.791773][    T1] init: Service 'device_virt_settings' (pid 1789) exited with status 0 oneshot service took 0.638000 seconds in background
-[  230.807950][    T1] init: Sending SIGKILL to service 'device_virt_settings' (pid 1789) process group...
+nding SIGKILL to service 'device_virt_settings' (pid 1789) process group...
 [  230.824014][    T1] libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_0/pid_1789
 [  231.073179][  T234] servicemanager: Caller(pid=1695,uid=1002,sid=u:r:bluetooth:s0) Found android.hardware.bluetooth.IBluetoothHci/default in device VINTF manifest.
 [  231.313681][  T245] type=1400 audit(1797918747.787:182): avc:  denied  { write } for  comm="adbd" path="socket:[8468]" dev="sockfs" ino=8468 scontext=u:r:su:s0 tcontext=u:r:su:s0 tclass=tcp_socket permissive=1
@@ -1783,7 +1714,102 @@ console:/ $ [    3.881992][   T97] SELinux: 		/vendor_service_contexts
 [   31.126644][  T123] fastbootd: Fastboot command: delete-logical-partition:system_ext_b
 [   31.138339][  T123] fastbootd: [liblp] Updated logical partition table at slot 0 on device /dev/block/by-name/super
 [   31.145433][  T123] fastbootd: [liblp] Updated logical partition table at slot 1 on device /dev/block/by-name/super
-
+[   61.214417][  T123] fastbootd: Fastboot command: getvar:has-slot:system
+[   61.225807][  T123] fastbootd: Fastboot command: getvar:max-download-size
+[   66.443036][  T123] fastbootd: Fastboot command: getvar:is-logical:system
+[   66.452396][  T123] fastbootd: Fastboot command: resize-logical-partition:system:2733260800
+[   66.461922][  T123] fastbootd: [liblp] Partition system will resize from 1080586240 bytes to 2733260800 bytes
+[   66.472910][  T123] fastbootd: [liblp] Updated logical partition table at slot 0 on device /dev/block/by-name/super
+[   66.480634][  T123] fastbootd: [liblp] Updated logical partition table at slot 1 on device /dev/block/by-name/super
+[   66.484890][  T123] fastbootd: Fastboot command: getvar:is-logical:system
+[   66.492246][  T123] fastbootd: Fastboot command: download:0fff90d0
+[   69.525342][  T123] fastbootd: Fastboot command: flash:system
+[   69.539743][  T123] fastbootd: [liblp] Updated logical partition table at slot 0 on device /dev/block/by-name/super
+[   69.546215][  T123] fastbootd: [liblp] Updated logical partition table at slot 1 on device /dev/block/by-name/super
+[   69.581390][  T123] fastbootd: [libfs_mgr] Created logical partition system on device /dev/block/dm-0
+[   69.999435][  T123] fastbootd: [libfs_mgr] Unmapped logical partition system
+[   70.003778][  T123] fastbootd: Fastboot command: download:0ffe80f8
+[   73.067537][  T123] fastbootd: Fastboot command: flash:system
+[   73.811627][  T123] fastbootd: [liblp] Updated logical partition table at slot 0 on device /dev/block/by-name/super
+[   73.818820][  T123] fastbootd: [liblp] Updated logical partition table at slot 1 on device /dev/block/by-name/super
+[   73.854018][  T123] fastbootd: [libfs_mgr] Created logical partition system on device /dev/block/dm-0
+[   74.253042][  T123] fastbootd: [libfs_mgr] Unmapped logical partition system
+[   74.257979][  T123] fastbootd: Fastboot command: download:0ffeb1d8
+[   77.273061][  T123] fastbootd: Fastboot command: flash:system
+[   78.022392][  T123] fastbootd: [liblp] Updated logical partition table at slot 0 on device /dev/block/by-name/super
+[   78.029389][  T123] fastbootd: [liblp] Updated logical partition table at slot 1 on device /dev/block/by-name/super
+[   78.067742][  T123] fastbootd: [libfs_mgr] Created logical partition system on device /dev/block/dm-0
+[   78.549777][  T123] fastbootd: [libfs_mgr] Unmapped logical partition system
+[   78.554260][  T123] fastbootd: Fastboot command: download:0ffc12d4
+[   81.610395][  T123] fastbootd: Fastboot command: flash:system
+[   82.352443][  T123] fastbootd: [liblp] Updated logical partition table at slot 0 on device /dev/block/by-name/super
+[   82.359501][  T123] fastbootd: [liblp] Updated logical partition table at slot 1 on device /dev/block/by-name/super
+[   82.394186][  T123] fastbootd: [libfs_mgr] Created logical partition system on device /dev/block/dm-0
+[   82.911371][  T123] fastbootd: [libfs_mgr] Unmapped logical partition system
+[   82.916145][  T123] fastbootd: Fastboot command: download:0ffc9408
+[   85.953955][  T123] fastbootd: Fastboot command: flash:system
+[   86.802665][  T123] fastbootd: [liblp] Updated logical partition table at slot 0 on device /dev/block/by-name/super
+[   86.809725][  T123] fastbootd: [liblp] Updated logical partition table at slot 1 on device /dev/block/by-name/super
+[   86.843915][  T123] fastbootd: [libfs_mgr] Created logical partition system on device /dev/block/dm-0
+[   87.411524][  T123] fastbootd: [libfs_mgr] Unmapped logical partition system
+[   87.416500][  T123] fastbootd: Fastboot command: download:0ffed114
+[   90.441553][  T123] fastbootd: Fastboot command: flash:system
+[   91.182369][  T123] fastbootd: [liblp] Updated logical partition table at slot 0 on device /dev/block/by-name/super
+[   91.189661][  T123] fastbootd: [liblp] Updated logical partition table at slot 1 on device /dev/block/by-name/super
+[   91.224587][  T123] fastbootd: [libfs_mgr] Created logical partition system on device /dev/block/dm-0
+[   91.643667][  T123] fastbootd: [libfs_mgr] Unmapped logical partition system
+[   91.648287][  T123] fastbootd: Fastboot command: download:0ffe4248
+[   94.679891][  T123] fastbootd: Fastboot command: flash:system
+[   94.902820][  T123] fastbootd: [liblp] Updated logical partition table at slot 0 on device /dev/block/by-name/super
+[   94.909660][  T123] fastbootd: [liblp] Updated logical partition table at slot 1 on device /dev/block/by-name/super
+[   94.944004][  T123] fastbootd: [libfs_mgr] Created logical partition system on device /dev/block/dm-0
+[   95.459592][  T123] fastbootd: [libfs_mgr] Unmapped logical partition system
+[   95.464143][  T123] fastbootd: Fastboot command: download:0fff70f8
+[   98.499322][  T123] fastbootd: Fastboot command: flash:system
+[   99.512009][  T123] fastbootd: [liblp] Updated logical partition table at slot 0 on device /dev/block/by-name/super
+[   99.519304][  T123] fastbootd: [liblp] Updated logical partition table at slot 1 on device /dev/block/by-name/super
+[   99.554149][  T123] fastbootd: [libfs_mgr] Created logical partition system on device /dev/block/dm-0
+[   99.999450][  T123] fastbootd: [libfs_mgr] Unmapped logical partition system
+[  100.004000][  T123] fastbootd: Fastboot command: download:0ffe61a0
+[  103.059621][  T123] fastbootd: Fastboot command: flash:system
+[  104.072479][  T123] fastbootd: [liblp] Updated logical partition table at slot 0 on device /dev/block/by-name/super
+[  104.079513][  T123] fastbootd: [liblp] Updated logical partition table at slot 1 on device /dev/block/by-name/super
+[  104.114094][  T123] fastbootd: [libfs_mgr] Created logical partition system on device /dev/block/dm-0
+[  104.571622][  T123] fastbootd: [libfs_mgr] Unmapped logical partition system
+[  104.576107][  T123] fastbootd: Fastboot command: download:0edb9184
+[  107.384432][  T123] fastbootd: Fastboot command: flash:system
+[  108.472597][  T123] fastbootd: [liblp] Updated logical partition table at slot 0 on device /dev/block/by-name/super
+[  108.479769][  T123] fastbootd: [liblp] Updated logical partition table at slot 1 on device /dev/block/by-name/super
+[  108.514267][  T123] fastbootd: [libfs_mgr] Created logical partition system on device /dev/block/dm-0
+[  109.127524][  T123] fastbootd: [libfs_mgr] Unmapped logical partition system
+[  109.145073][  T123] fastbootd: Fastboot command: getvar:has-slot:misc
+[  109.154236][  T123] fastbootd: Fastboot command: getvar:partition-type:misc
+[  109.159064][  T123] fastbootd: Fastboot command: erase:misc
+[  109.167440][   T50] audit: type=1400 audit(109.132:5): avc:  denied  { ioctl } for  pid=123 comm="fastbootd" path="/dev/block/vda3" dev="tmpfs" ino=464 ioctlcmd=0x127d scontext=u:r:fastbootd:s0 tcontext=u:object_r:misc_block_device:s0 tclass=blk_file permissive=1
+[  109.174245][   T50] audit: type=1400 audit(109.132:6): avc:  denied  { ioctl } for  pid=123 comm="fastbootd" path="/dev/block/vda3" dev="tmpfs" ino=464 ioctlcmd=0x1277 scontext=u:r:fastbootd:s0 tcontext=u:object_r:misc_block_device:s0 tclass=blk_file permissive=1
+[  110.006317][  T123] fastbootd: Fastboot command: getvar:has-slot:misc
+[  110.015569][  T123] fastbootd: Fastboot command: getvar:partition-type:misc
+[  110.020703][  T123] fastbootd: Fastboot command: erase:misc
+[  110.034504][  T123] fastbootd: Fastboot command: getvar:has-slot:misc
+[  110.047199][  T123] fastbootd: Fastboot command: getvar:partition-type:misc
+[  110.071597][  T123] fastbootd: Fastboot command: reboot
+[  110.077917][   T87] init: Received sys.powerctl='reboot,from_fastboot' from pid: 123 (/system/bin/fastbootd)
+[  110.083205][    T1] init: Got shutdown_command 'reboot,from_fastboot' Calling HandlePowerctlMessage()
+[  110.087587][    T1] init: Clear action queue and start shutdown trigger
+[  110.092036][    T1] init: Entering shutdown mode
+[  110.096083][    T1] init: processing action (shutdown_done) from (<Builtin Action>:0)
+[  110.100085][    T1] init: Reboot start, reason: reboot,from_fastboot, reboot_target: from_fastboot
+[  110.103872][    T1] init: Clean shutdown timeout: 6000 ms
+[  110.107479][    T1] init: Starting RebootMonitorThread
+[  110.112504][  T135] init: RebootMonitorThread started for 300s
+[  110.114091][    T1] init: Could not open '/metadata/bootstat/persist.sys.boot.reason' to persist reboot reason: No such file or directory
+[  110.121802][    T1] init: powerctl_shutdown_time_ms:20:1
+[  110.125634][    T1] init: Reboot ending, jumping to kernel
+[  110.743365][    T1] reboot: Restarting system with command 'from_fastboot'
+UEFI firmware (version 2024.02-2ubuntu0.10 built at 15:40:28 on Sep 23 2026)
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x1,0x0)
+BdsDxe: starting Boot0001 "UEFI Misc Device" from PciRoot(0x0)/Pci(0x1,0x0)
+[0m[30m[40m[2J[01;01H[0m[37m[40m
 HEARTBEAT seq=1 mono=130.576 utc=2026-12-22T05:46:50Z
 CANARY d414b530c9b24a97 serial
 HEARTBEAT seq=2 mono=132.578 utc=2026-12-22T05:46:52Z
@@ -2014,3 +2040,38 @@ HEARTBEAT seq=208 mono=589.196 utc=2026-12-22T05:54:29Z
 HEARTBEAT seq=209 mono=591.198 utc=2026-12-22T05:54:31Z
 HEARTBEAT seq=210 mono=593.200 utc=2026-12-22T05:54:33Z
 HEARTBEAT seq=211 mono=595.202 utc=2026-12-22T05:54:35Z
+HEARTBEAT seq=212 mono=597.205 utc=2026-12-22T05:54:37Z
+HEARTBEAT seq=213 mono=599.207 utc=2026-12-22T05:54:39Z
+HEARTBEAT seq=214 mono=601.209 utc=2026-12-22T05:54:41Z
+HEARTBEAT seq=215 mono=603.211 utc=2026-12-22T05:54:43Z
+HEARTBEAT seq=216 mono=605.213 utc=2026-12-22T05:54:45Z
+HEARTBEAT seq=217 mono=607.215 utc=2026-12-22T05:54:47Z
+HEARTBEAT seq=218 mono=609.217 utc=2026-12-22T05:54:49Z
+HEARTBEAT seq=219 mono=611.219 utc=2026-12-22T05:54:51Z
+HEARTBEAT seq=220 mono=613.222 utc=2026-12-22T05:54:53Z
+HEARTBEAT seq=221 mono=615.224 utc=2026-12-22T05:54:55Z
+HEARTBEAT seq=222 mono=617.226 utc=2026-12-22T05:54:57Z
+HEARTBEAT seq=223 mono=619.228 utc=2026-12-22T05:54:59Z
+HEARTBEAT seq=224 mono=621.230 utc=2026-12-22T05:55:01Z
+HEARTBEAT seq=225 mono=623.308 utc=2026-12-22T05:55:03Z
+HEARTBEAT seq=226 mono=625.310 utc=2026-12-22T05:55:05Z
+HEARTBEAT seq=227 mono=627.637 utc=2026-12-22T05:55:07Z
+HEARTBEAT seq=228 mono=629.639 utc=2026-12-22T05:55:09Z
+HEARTBEAT seq=229 mono=632.076 utc=2026-12-22T05:55:12Z
+HEARTBEAT seq=230 mono=634.079 utc=2026-12-22T05:55:14Z
+HEARTBEAT seq=231 mono=636.468 utc=2026-12-22T05:55:16Z
+HEARTBEAT seq=232 mono=638.470 utc=2026-12-22T05:55:18Z
+HEARTBEAT seq=233 mono=640.473 utc=2026-12-22T05:55:20Z
+HEARTBEAT seq=234 mono=642.475 utc=2026-12-22T05:55:22Z
+HEARTBEAT seq=235 mono=644.797 utc=2026-12-22T05:55:24Z
+HEARTBEAT seq=236 mono=646.800 utc=2026-12-22T05:55:26Z
+HEARTBEAT seq=237 mono=649.347 utc=2026-12-22T05:55:29Z
+HEARTBEAT seq=238 mono=651.349 utc=2026-12-22T05:55:31Z
+HEARTBEAT seq=239 mono=653.747 utc=2026-12-22T05:55:33Z
+HEARTBEAT seq=240 mono=655.749 utc=2026-12-22T05:55:35Z
+HEARTBEAT seq=241 mono=657.751 utc=2026-12-22T05:55:37Z
+HEARTBEAT seq=242 mono=659.753 utc=2026-12-22T05:55:39Z
+HEARTBEAT seq=243 mono=661.754 utc=2026-12-22T05:55:41Z
+HEARTBEAT seq=244 mono=663.756 utc=2026-12-22T05:55:43Z
+HEARTBEAT seq=245 mono=665.759 utc=2026-12-22T05:55:45Z
+HEARTBEAT seq=246 mono=667.761 utc=2026-12-22T05:55:47Z
